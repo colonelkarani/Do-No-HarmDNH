@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using TMPro;
 
 [RequireComponent(typeof(Rigidbody))]
 public class PlayerMovement : MonoBehaviour
@@ -21,19 +22,24 @@ public class PlayerMovement : MonoBehaviour
     [Header("Input")]
     [SerializeField] private InputActionReference moveAction;
     [SerializeField] private InputActionReference interactAction;
+	[SerializeField] private InputActionReference sitAction;	
 
     [Header("Interact")]
     [SerializeField] private float interactRadius = 2f;
     [SerializeField] private LayerMask interactableLayer;
+    [SerializeField] private TextMeshProUGUI InteractText;
 
     [Header("Animation")]
     [SerializeField] private Animator anim;
+
+
 
     private Rigidbody rb;
     private Vector2 moveInput;
     private Vector3 targetVelocity;
     private float jumpBufferCounter = -1f;
     private float currentSpeed;
+    private bool isSitting = false;
 
     private void Awake()
     {
@@ -51,6 +57,7 @@ public class PlayerMovement : MonoBehaviour
         EnableAction(moveAction);
         EnableAction(jumpAction);
         EnableAction(interactAction);
+	EnableAction(sitAction);
     }
 
     private void OnDisable()
@@ -58,14 +65,16 @@ public class PlayerMovement : MonoBehaviour
         DisableAction(moveAction);
         DisableAction(jumpAction);
         DisableAction(interactAction);
+	DisableAction(sitAction);
     }
 
     private void Update()
     {
         ReadMovementInput();
-      
+    	HandleSit();      
  //       HandleJumpInput();
-//        HandleInteractInput();
+        UpdateInteractUI();
+        HandleInteractInput();
         UpdateAnimation();
     }
 
@@ -73,7 +82,6 @@ public class PlayerMovement : MonoBehaviour
     {
         ApplyMovement();
         ApplyRotation();
-	ApplyJump();
     }
 
     private void ReadMovementInput()
@@ -115,13 +123,7 @@ public class PlayerMovement : MonoBehaviour
         else
             jumpBufferCounter -= Time.deltaTime;
     }
-/*
-    private void HandleInteractInput()
-    {
-        if (interactAction != null && interactAction.action.WasPressedThisFrame())
-            CheckForInteractions();
-    }
-*/
+
     private void ApplyMovement()
     {
         Vector3 vel = rb.linearVelocity;
@@ -148,23 +150,65 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
-  /*  private void CheckForInteractions()
-    {
-        Vector3 sphereCenter = transform.position + Vector3.up;
-        Collider[] hitColliders = Physics.OverlapSphere(sphereCenter, interactRadius, interactableLayer);
+private void UpdateInteractUI()
+{
+    if(InteractText==null)return;
+    InteractText.text = "";
+    Vector3 playerCentre= transform.position + Vector3.up;
+    Collider[] interactableItems = Physics.OverlapSphere(playerCentre, interactRadius, interactableLayer);
 
-        foreach (Collider col in hitColliders)
+    foreach(Collider col in interactableItems)
         {
-            if (col == null) continue;
-
-            if (col.TryGetComponent(out InteractableDoor door))
-            {
-                door.Interact();
-                return;
-            }
+            if(col!=null&&col.TryGetComponent(out IInteractable item))
+                {
+                    InteractText.text =item.GetInteractPrompt();
+                    break;
+                }
         }
-    }*/
+}
 
+private void HandleInteractInput()
+{
+    if (interactAction != null && interactAction.action.WasPressedThisFrame())
+    {
+        PerformInteraction();
+    }
+}
+
+private void PerformInteraction()
+{
+    Vector3 sphereCenter = transform.position + Vector3.up;
+    Collider[] hitColliders = Physics.OverlapSphere(sphereCenter, interactRadius, interactableLayer);
+
+    foreach (Collider col in hitColliders)
+    {
+        if (col == null) continue;
+
+        if (col.TryGetComponent(out IInteractable item))
+        {
+            item.Interact();
+            return; 
+        }
+    }
+}
+
+//Sit Logic
+
+private void HandleSit()
+{
+if(sitAction!=null&&sitAction.action.WasPressedThisFrame())Sit();
+}
+
+
+private void Sit()
+{
+if(anim!=null){
+anim.SetBool("Sit", !isSitting);
+isSitting = !isSitting;
+}
+}
+
+// Animations
     private void UpdateAnimation()
     {
         if (anim != null)
