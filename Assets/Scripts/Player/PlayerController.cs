@@ -3,10 +3,11 @@ using UnityEngine.InputSystem;
 using TMPro;
 
 [RequireComponent(typeof(Rigidbody))]
-public class PlayerMovement : MonoBehaviour
+public class PlayerController : MonoBehaviour
 {
     [Header("Movement")]
     [SerializeField] private float moveSpeed = 4f;
+    [SerializeField] private float currentSpeed;
     [SerializeField] private float acceleration = 12f;
     [SerializeField] private float rotationSpeed = 8f;
     [SerializeField] private Transform cameraTransform;
@@ -34,12 +35,17 @@ public class PlayerMovement : MonoBehaviour
 
 
 
-    private Rigidbody rb;
-    private Vector2 moveInput;
-    private Vector3 targetVelocity;
-    private float jumpBufferCounter = -1f;
-    private float currentSpeed;
-    private bool isSitting = false;
+    [HideInInspector] public Rigidbody rb;
+    [HideInInspector] public Vector2 moveInput;
+    [HideInInspector] public Vector3 targetVelocity;
+    [HideInInspector] public float jumpBufferCounter = -1f;
+    
+    private PlayerStateMachine stateMachine;
+
+    public IdleState idleState{get; private set;}
+    public SittingState sittingState{get; private set;}
+    public MovingState movingState{get; private set;}
+
 
     private void Awake()
     {
@@ -50,6 +56,11 @@ public class PlayerMovement : MonoBehaviour
             cameraTransform = Camera.main.transform;
 
         currentSpeed = moveSpeed;
+        idleState = new IdleState();
+        sittingState = new SittingState();
+        movingState = new MovingState();
+        stateMachine = new PlayerStateMachine();
+        stateMachine.Initialize(this, idleState);
     }
 
     private void OnEnable()
@@ -57,7 +68,7 @@ public class PlayerMovement : MonoBehaviour
         EnableAction(moveAction);
         EnableAction(jumpAction);
         EnableAction(interactAction);
-	EnableAction(sitAction);
+    	EnableAction(sitAction);
     }
 
     private void OnDisable()
@@ -65,26 +76,24 @@ public class PlayerMovement : MonoBehaviour
         DisableAction(moveAction);
         DisableAction(jumpAction);
         DisableAction(interactAction);
-	DisableAction(sitAction);
+	    DisableAction(sitAction);
     }
 
     private void Update()
     {
         ReadMovementInput();
-    	HandleSit();      
- //       HandleJumpInput();
         UpdateInteractUI();
-        HandleInteractInput();
-        UpdateAnimation();
+        stateMachine.Tick();
     }
 
     private void FixedUpdate()
     {
-        ApplyMovement();
-        ApplyRotation();
+        stateMachine.FixedTick();
     }
 
-    private void ReadMovementInput()
+//ToolBox Methods
+
+    public void ReadMovementInput()
     {
         moveInput = moveAction != null ? moveAction.action.ReadValue<Vector2>() : Vector2.zero;
 
@@ -104,7 +113,7 @@ public class PlayerMovement : MonoBehaviour
         targetVelocity = inputDir * currentSpeed;
     }
 
-    private void ApplyRotation()
+    public void ApplyRotation()
     {
         Vector3 flatMove = new Vector3(targetVelocity.x, 0f, targetVelocity.z);
 
@@ -113,7 +122,13 @@ public class PlayerMovement : MonoBehaviour
             Quaternion targetRot = Quaternion.LookRotation(flatMove.normalized, Vector3.up);
             Quaternion newRot = Quaternion.Slerp(transform.rotation, targetRot, rotationSpeed * Time.deltaTime);
 		rb.MoveRotation(newRot);       
- }
+        }
+    }
+
+    public void StopHorizontalMovement()
+    {
+        Vector3 vel = rb.linearVelocity;
+        rb.linearVelocity = new Vector3(0, vel.y, 0);
     }
 
     private void HandleJumpInput()
@@ -124,7 +139,7 @@ public class PlayerMovement : MonoBehaviour
             jumpBufferCounter -= Time.deltaTime;
     }
 
-    private void ApplyMovement()
+    public void ApplyMovement()
     {
         Vector3 vel = rb.linearVelocity;
         Vector3 newHorizontalVel = Vector3.MoveTowards(
@@ -136,8 +151,9 @@ public class PlayerMovement : MonoBehaviour
         rb.linearVelocity = new Vector3(newHorizontalVel.x, vel.y, newHorizontalVel.z);
     }
 
-    private void ApplyJump()
-    {
+    public void ApplyJump()
+    {   
+        HandleJumpInput();
         bool grounded = groundCheck != null &&
                         Physics.CheckSphere(groundCheck.position, groundCheckRadius, groundLayer);
 
@@ -150,8 +166,8 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
-private void UpdateInteractUI()
-{
+    public void UpdateInteractUI()
+    {
     if(InteractText==null)return;
     InteractText.text = "";
     Vector3 playerCentre= transform.position + Vector3.up;
@@ -165,18 +181,20 @@ private void UpdateInteractUI()
                     break;
                 }
         }
-}
-
-private void HandleInteractInput()
-{
-    if (interactAction != null && interactAction.action.WasPressedThisFrame())
-    {
-        PerformInteraction();
     }
-}
 
-private void PerformInteraction()
-{
+    public bool SitWasPressedThisFrame()
+    {
+        return sitAction!=null&&sitAction.action.WasPressedThisFrame();
+    }
+
+    public bool InteractWasPressedThisFrame()
+    {
+    return interactAction != null && interactAction.action.WasPressedThisFrame();
+    }
+
+    public void PerformInteraction()
+    {
     Vector3 sphereCenter = transform.position + Vector3.up;
     Collider[] hitColliders = Physics.OverlapSphere(sphereCenter, interactRadius, interactableLayer);
 
@@ -190,31 +208,26 @@ private void PerformInteraction()
             return; 
         }
     }
-}
-
-//Sit Logic
-
-private void HandleSit()
-{
-if(sitAction!=null&&sitAction.action.WasPressedThisFrame())Sit();
-}
+    }
 
 
-private void Sit()
-{
-if(anim!=null){
-anim.SetBool("Sit", !isSitting);
-isSitting = !isSitting;
-}
-}
 
 // Animations
-    private void UpdateAnimation()
+
+    public void UpdateWalkSpeed()
     {
         if (anim != null)
             anim.SetFloat("Speed", moveInput.magnitude);
     }
+    public bool SetSitAnimation(bool sitting)
+    {
+        if(anim!=null){
+            anim.SetBool("Sit", sitting);
+            return true;}
+        else return false;
+    }
 
+//Input Action References
     private void EnableAction(InputActionReference actionRef)
     {
         if (actionRef != null)
@@ -227,6 +240,7 @@ isSitting = !isSitting;
             actionRef.action.Disable();
     }
 
+// Gizmos
     private void OnDrawGizmosSelected()
     {
         if (groundCheck != null)
