@@ -1,0 +1,92 @@
+using UnityEngine;
+using UnityEngine.AI;
+
+[RequireComponent(typeof(Rigidbody),typeof(NavMeshAgent))]
+public class PatientController : MonoBehaviour
+{
+
+    [Header("Animation")]
+    [SerializeField] private Animator anim;
+
+    [HideInInspector] public Rigidbody rb;
+    
+    [Header("Movement")]
+    [SerializeField] private float Distance = 1;
+    public enum MovementDirection
+    {
+    forward,
+    left,
+    back,
+    right
+    }
+    public MovementDirection chosenDirection = MovementDirection.forward; 
+
+    public NavMeshAgent agent;
+
+    private PatientStateMachine stateMachine;
+
+    public PatientIdleState patientIdleState{get; private set;}
+    public PatientSittingState patientSittingState{get; private set;}
+    public PatientMovingState patientMovingState{get; private set;}
+
+
+    private void Awake()
+    {
+        agent = GetComponent<NavMeshAgent>();
+
+        rb = GetComponent<Rigidbody>();
+        rb.freezeRotation = true;
+
+        patientIdleState = new PatientIdleState();
+        patientSittingState = new PatientSittingState();
+        patientMovingState = new PatientMovingState();
+        stateMachine = new PatientStateMachine();
+        stateMachine.Initialize(this, patientMovingState);
+    }
+
+
+    private void Update()
+    {
+        stateMachine.Tick();
+    }
+
+    private void FixedUpdate()
+    {
+        stateMachine.FixedTick();
+    }
+
+//ToolBox Methods
+
+    public void ApplyPatientMovement()
+    {
+
+        Vector3 currentPosition = transform.position;
+        switch(chosenDirection)
+        {
+            case MovementDirection.forward:
+            agent.SetDestination(currentPosition+Vector3.forward*Distance);break;
+            case MovementDirection.back:
+            agent.SetDestination(currentPosition+Vector3.back*Distance);break;
+            case MovementDirection.left:
+            agent.SetDestination(currentPosition+Vector3.left*Distance);break;
+            case MovementDirection.right:
+            agent.SetDestination(currentPosition+Vector3.right*Distance);break;
+        }
+    }
+
+// Animations
+
+    public void UpdatePatientWalkSpeed()
+    {
+        if (anim != null)
+            anim.SetFloat("Speed", agent.velocity.sqrMagnitude);
+    }
+    public bool SetPatientSitAnimation(bool sitting)
+    {
+        if(anim!=null){
+            anim.SetBool("Sit", sitting);
+            return true;}
+        else return false;
+    }
+
+}
