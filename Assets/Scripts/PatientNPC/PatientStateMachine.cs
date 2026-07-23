@@ -3,7 +3,7 @@ using UnityEngine;
 public class PatientStateMachine
 {
 
-public IPatientState CurrentState{get; private set;}
+public IPatientState CurrentState{get; set;}
 public PatientController PatientController;
 
 //Called in the PatientControllerScript
@@ -19,6 +19,7 @@ public void ChangeState(IPatientState newPatientState)
         CurrentState?.ExitState(this);
         CurrentState = newPatientState;
         CurrentState.EnterState(this);
+        Debug.Log($"Patient has entered {newPatientState} state");
     }
 
 //For the states to access the update function

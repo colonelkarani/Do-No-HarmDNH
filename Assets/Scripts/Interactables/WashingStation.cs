@@ -1,24 +1,40 @@
 using UnityEngine;
+using UnityEngine.UI;
 using System.Collections;
 
 public class WashingStation : MonoBehaviour, IInteractable
 {
-    public float WashHandsDuration = 10;
+    public int WashHandsDuration = 10;
+    public Slider WashingIndicator;
+
+    private void Awake()
+    {
+    WashingIndicator.maxValue =100;
+    WashingIndicator.minValue = 0;
+    WashingIndicator.gameObject.SetActive(false);
+    }
+
     public void Interact()
     {
         StartCoroutine(WashHandsCoroutine(WashHandsDuration));       
     }
 
-    private IEnumerator WashHandsCoroutine(float duration)
+    private IEnumerator WashHandsCoroutine(int duration)
     {
-        float halfway = Mathf.RoundToInt(duration/2);
-        Debug.Log("I am starting to wash my hands");
-        yield return new WaitForSeconds(halfway);
-        Debug.Log("I am halfway washing my hands");
-        yield return new WaitForSeconds(duration);
-        Debug.Log("I am done washing my hands.🥳");
-    }
+        Debug.Log("I am washing my hands");
+        WashingIndicator.gameObject.SetActive(true);
+        float elapsed = 0;
+        while (elapsed<duration)
+        {
+            elapsed += Time.deltaTime;
+            float progress = Mathf.Clamp01(elapsed/duration)*100;
+            WashingIndicator.value = progress;
+            yield return null;
+        }
+        WashingIndicator.value = 100;
+        WashingIndicator.gameObject.SetActive(false);
 
+    }
 
 
     public string GetInteractPrompt()

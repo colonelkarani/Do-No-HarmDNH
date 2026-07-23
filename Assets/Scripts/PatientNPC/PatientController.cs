@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Rigidbody),typeof(NavMeshAgent))]
 public class PatientController : MonoBehaviour
@@ -12,18 +13,15 @@ public class PatientController : MonoBehaviour
     
     [Header("Movement")]
     [SerializeField] private float Distance = 1;
-    public enum MovementDirection
-    {
-    forward,
-    left,
-    back,
-    right
-    }
+    public enum MovementDirection { forward,left,back,right}
     public MovementDirection chosenDirection = MovementDirection.forward; 
-
     public NavMeshAgent agent;
 
-    private PatientStateMachine stateMachine;
+    [Header("Input")]
+    [SerializeField] private InputActionReference moveAction;
+
+
+    public PatientStateMachine stateMachine;
 
     public PatientIdleState patientIdleState{get; private set;}
     public PatientSittingState patientSittingState{get; private set;}
@@ -33,9 +31,11 @@ public class PatientController : MonoBehaviour
     private void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
+        agent.stoppingDistance = 0.03f;
 
         rb = GetComponent<Rigidbody>();
         rb.freezeRotation = true;
+        rb.isKinematic = true;
 
         patientIdleState = new PatientIdleState();
         patientSittingState = new PatientSittingState();
@@ -44,6 +44,15 @@ public class PatientController : MonoBehaviour
         stateMachine.Initialize(this, patientMovingState);
     }
 
+    private void OnEnable()
+    {
+        EnableAction(moveAction);
+    }
+
+    private void OnDisable()
+    {
+        DisableAction(moveAction);
+    }
 
     private void Update()
     {
@@ -74,7 +83,21 @@ public class PatientController : MonoBehaviour
         }
     }
 
-// Animations
+    public bool CheckIfPatientStopped()
+    {
+        if(!agent.pathPending&&agent.remainingDistance<=agent.stoppingDistance&&agent.velocity.sqrMagnitude == 0f){agent.isStopped=true ;return true;}else{return false;}
+    }
+
+    public bool OrderedByBoss()
+    {
+        if (moveAction!=null&&moveAction.action.WasPressedThisFrame())
+        {
+            return true;
+        }
+        else
+        {return false;}
+    }
+    // Animations
 
     public void UpdatePatientWalkSpeed()
     {
@@ -88,5 +111,15 @@ public class PatientController : MonoBehaviour
             return true;}
         else return false;
     }
-
+    // Input Action References
+    private void EnableAction(InputActionReference actionRef)
+    {
+        if(actionRef!=null)
+        {actionRef.action.Enable();}
+    }
+    private void DisableAction(InputActionReference actionRef)
+    {
+        if(actionRef!=null)
+        {actionRef.action.Disable();}
+    }
 }
