@@ -4,12 +4,24 @@ public class PatientMovingState : IPatientState
     {
         var controller = stateMachine.PatientController;
         controller.UpdatePatientWalkSpeed();
-       if(controller.CheckIfPatientStopped()){stateMachine.ChangeState(controller.patientIdleState);};
+       if(controller.CheckIfPatientStopped())
+       {
+            if(controller.station!=null)
+            {
+            HospitalStation station = controller.station;
+            controller.station = null;
+            station.CheckPatientArrived(controller);
+            }
+            else
+            {
+             stateMachine.ChangeState(controller.patientIdleState);
+            }
+       }
     }
     public void EnterState(PatientStateMachine stateMachine)
     {
-        var controller= stateMachine.PatientController;
-        controller.ApplyPatientMovement();
+        // var controller= stateMachine.PatientController;
+        // controller.ApplyPatientMovement();
     }
     public void FixedUpdateState(PatientStateMachine stateMachine)
     {

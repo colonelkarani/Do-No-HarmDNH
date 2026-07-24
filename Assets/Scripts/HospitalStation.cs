@@ -1,0 +1,53 @@
+using UnityEngine;
+
+//First create the different stations  and their position
+public class HospitalStation : MonoBehaviour
+{
+    public enum StationType {Chair, Bed,Billing}
+    
+    public StationType stationType;
+    [SerializeField] private Transform stationPosition;
+
+    public Vector3 TargetPosition ;
+
+    private void Awake()
+    {
+        if (stationPosition!=null)
+        {
+            TargetPosition = stationPosition.position;
+        }
+        else
+        {
+            TargetPosition = transform.position;
+        }
+    }
+
+    public void CheckPatientArrived (PatientController Patient)
+    {
+        //First Align Transform
+        Patient.transform.rotation = transform.rotation;
+
+        switch(stationType)
+        {
+            case StationType.Chair:
+                Debug.Log("I have reached the chair,I am sitting");
+                Patient.TransitionToState(Patient.patientIdleState);
+                break;
+            case StationType.Bed:
+                Debug.Log("I have reached the bed, I am sleeping");
+                Patient.TransitionToState(Patient.patientIdleState);
+                break;
+            case StationType.Billing:
+                Debug.Log("I have reached the counter, I am paying");
+                Patient.TransitionToState(Patient.patientIdleState);
+                break;
+        }
+    }
+
+
+
+}
+
+
+//Call a function when the patient is in that station
+

@@ -9,12 +9,12 @@ public class PatientController : MonoBehaviour
     [Header("Animation")]
     [SerializeField] private Animator anim;
 
+    [HideInInspector] public HospitalStation station;
     [HideInInspector] public Rigidbody rb;
     
-    [Header("Movement")]
-    [SerializeField] private float Distance = 1;
-    public enum MovementDirection { forward,left,back,right}
-    public MovementDirection chosenDirection = MovementDirection.forward; 
+    //[SerializeField] private float Distance = 1;
+   // public enum MovementDirection { forward,left,back,right}
+    //public MovementDirection chosenDirection = MovementDirection.forward; 
     public NavMeshAgent agent;
 
     [Header("Input")]
@@ -68,20 +68,24 @@ public class PatientController : MonoBehaviour
 
     public void ApplyPatientMovement()
     {
-        agent.isStopped = false;
+        //agent.isStopped = false;
 
-        Vector3 currentPosition = transform.position;
-        switch(chosenDirection)
-        {
-            case MovementDirection.forward:
-            agent.SetDestination(currentPosition+Vector3.forward*Distance);break;
-            case MovementDirection.back:
-            agent.SetDestination(currentPosition+Vector3.back*Distance);break;
-            case MovementDirection.left:
-            agent.SetDestination(currentPosition+Vector3.left*Distance);break;
-            case MovementDirection.right:
-            agent.SetDestination(currentPosition+Vector3.right*Distance);break;
-        }
+        //Vector3 currentPosition = transform.position;
+        //switch(chosenDirection)
+        //{
+           // case MovementDirection.forward:
+           // agent.SetDestination(currentPosition+Vector3.forward*Distance);break;
+           // case MovementDirection.back:
+           // agent.SetDestination(currentPosition+Vector3.back*Distance);break;
+           // case MovementDirection.left:
+          //  agent.SetDestination(currentPosition+Vector3.left*Distance);break;
+        //case MovementDirection.right:
+          //  agent.SetDestination(currentPosition+Vector3.right*Distance);break;
+        //}
+        // foreach(Transform target in targetLocations)
+        // {
+        //     agent.SetDestination(target.transform.position);
+        // }
     }
 
     public bool CheckIfPatientStopped()
@@ -89,14 +93,16 @@ public class PatientController : MonoBehaviour
         if(!agent.pathPending&&agent.remainingDistance<=agent.stoppingDistance&&agent.velocity.sqrMagnitude == 0f){agent.isStopped=true ;return true;}else{return false;}
     }
 
-    public bool OrderedByBoss()
+    public void OrderToStation(HospitalStation hospitalStation)
     {
-        if (moveAction!=null&&moveAction.action.WasPressedThisFrame())
-        {
-            return true;
-        }
-        else
-        {return false;}
+        if(hospitalStation == null){return ;}
+
+        station = hospitalStation;
+        agent.isStopped = false;
+        agent.SetDestination(hospitalStation.TargetPosition);
+
+        TransitionToState(patientMovingState);
+
     }
 
     public void TransitionToState(IPatientState newState)

@@ -1,21 +1,31 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class PatientInteract : MonoBehaviour, IInteractable
 {
     public PatientController patientController;
+    [Header("Hospital Stations")]
+    public List<HospitalStation> hospitalStations;
+    private int CurrentStationIndex = 0;
+
     public void Interact()
     {
-          if(patientController.stateMachine.CurrentState!= patientController.patientMovingState)
-          {
-            patientController.TransitionToState(patientController.patientMovingState);
-    
-            patientController.ApplyPatientMovement();
-          }
+          if(hospitalStations == null || hospitalStations.Count ==0)return;
+        HospitalStation target = hospitalStations[CurrentStationIndex];
+
+        Debug.Log($"Ordering patient to: {target.name}");
+        patientController.OrderToStation(target);
+            
+        CurrentStationIndex = (CurrentStationIndex+1)%hospitalStations.Count;        
     }
 
 
     public string GetInteractPrompt()
     {
-        return "Press E to order patient";
+         if (hospitalStations == null || hospitalStations.Count == 0){ return "No stations configured";}
+         else
+         {
+        return $"Press E to order patient to {hospitalStations[CurrentStationIndex].stationType}";
+         }
     }
 }
