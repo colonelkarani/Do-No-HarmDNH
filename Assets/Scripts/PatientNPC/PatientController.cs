@@ -68,6 +68,7 @@ public class PatientController : MonoBehaviour
 
     public void ApplyPatientMovement()
     {
+        agent.isStopped = false;
 
         Vector3 currentPosition = transform.position;
         switch(chosenDirection)
@@ -96,6 +97,12 @@ public class PatientController : MonoBehaviour
         }
         else
         {return false;}
+    }
+
+    public void TransitionToState(IPatientState newState)
+    {
+        if(stateMachine!=null&&newState!=null)
+        {stateMachine.ChangeState(newState);ApplyPatientMovement();}
     }
     // Animations
 

@@ -7,6 +7,8 @@ public class PatientInteract : MonoBehaviour, IInteractable
     {
           if(patientController.stateMachine.CurrentState!= patientController.patientMovingState)
           {
+            patientController.TransitionToState(patientController.patientMovingState);
+    
             patientController.ApplyPatientMovement();
           }
     }
