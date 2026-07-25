@@ -31,7 +31,7 @@ public class HospitalStation : MonoBehaviour
         {
             case StationType.Chair:
                 Debug.Log("I have reached the chair,I am sitting");
-                Patient.TransitionToState(Patient.patientIdleState);
+                Patient.TransitionToState(Patient.patientSittingState);
                 break;
             case StationType.Bed:
                 Debug.Log("I have reached the bed, I am sleeping");

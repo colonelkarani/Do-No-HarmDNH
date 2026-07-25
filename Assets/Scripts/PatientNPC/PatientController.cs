@@ -88,6 +88,12 @@ public class PatientController : MonoBehaviour
         // }
     }
 
+    public void StopPatientHorizontalMovement()
+    {
+        Vector3 vel = rb.linearVelocity;
+        rb.linearVelocity = new Vector3(0, vel.y, 0);
+    }
+
     public bool CheckIfPatientStopped()
     {
         if(!agent.pathPending&&agent.remainingDistance<=agent.stoppingDistance&&agent.velocity.sqrMagnitude == 0f){agent.isStopped=true ;return true;}else{return false;}
