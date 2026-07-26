@@ -35,7 +35,7 @@ public class HospitalStation : MonoBehaviour
                 break;
             case StationType.Bed:
                 Debug.Log("I have reached the bed, I am sleeping");
-                Patient.TransitionToState(Patient.patientIdleState);
+                Patient.TransitionToState(Patient.patientSleepingState);
                 break;
             case StationType.Billing:
                 Debug.Log("I have reached the counter, I am paying");

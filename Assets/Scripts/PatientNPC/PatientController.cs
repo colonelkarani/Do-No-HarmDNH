@@ -26,6 +26,7 @@ public class PatientController : MonoBehaviour
     public PatientIdleState patientIdleState{get; private set;}
     public PatientSittingState patientSittingState{get; private set;}
     public PatientMovingState patientMovingState{get; private set;}
+    public PatientSleepingState patientSleepingState{get; private set;}
 
 
     private void Awake()
@@ -40,6 +41,7 @@ public class PatientController : MonoBehaviour
         patientIdleState = new PatientIdleState();
         patientSittingState = new PatientSittingState();
         patientMovingState = new PatientMovingState();
+        patientSleepingState = new PatientSleepingState();
         stateMachine = new PatientStateMachine();
         stateMachine.Initialize(this, patientMovingState);
     }
@@ -127,6 +129,13 @@ public class PatientController : MonoBehaviour
     {
         if(anim!=null){
             anim.SetBool("Sit", sitting);
+            return true;}
+        else return false;
+    }
+       public bool SetPatientSleepAnimation(bool sleeping)
+    {
+        if(anim!=null){
+            anim.SetBool("Sleep", sleeping);
             return true;}
         else return false;
     }

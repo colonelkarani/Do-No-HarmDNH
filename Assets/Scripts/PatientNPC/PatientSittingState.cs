@@ -16,6 +16,5 @@ public class PatientSittingState : IPatientState
     {
          var controller = stateMachine.PatientController;
         controller.SetPatientSitAnimation(false);
-        stateMachine.ChangeState(controller.patientMovingState);
     }
 }
