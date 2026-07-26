@@ -10,6 +10,7 @@ public class PatientController : MonoBehaviour
     [SerializeField] private Animator anim;
 
     [HideInInspector] public HospitalStation station;
+     [HideInInspector] public HospitalStation currentStation;
     [HideInInspector] public Rigidbody rb;
     
     //[SerializeField] private float Distance = 1;
@@ -17,8 +18,8 @@ public class PatientController : MonoBehaviour
     //public MovementDirection chosenDirection = MovementDirection.forward; 
     public NavMeshAgent agent;
 
-    [Header("Input")]
-    [SerializeField] private InputActionReference moveAction;
+    // [Header("Input")]
+    // [SerializeField] private InputActionReference moveAction;
 
 
     public PatientStateMachine stateMachine;
@@ -36,7 +37,6 @@ public class PatientController : MonoBehaviour
 
         rb = GetComponent<Rigidbody>();
         rb.freezeRotation = true;
-        rb.isKinematic = true;
 
         patientIdleState = new PatientIdleState();
         patientSittingState = new PatientSittingState();
@@ -48,12 +48,12 @@ public class PatientController : MonoBehaviour
 
     private void OnEnable()
     {
-        EnableAction(moveAction);
+      //  EnableAction(moveAction);
     }
 
     private void OnDisable()
     {
-        DisableAction(moveAction);
+       // DisableAction(moveAction);
     }
 
     private void Update()
@@ -98,12 +98,23 @@ public class PatientController : MonoBehaviour
 
     public bool CheckIfPatientStopped()
     {
-        if(!agent.pathPending&&agent.remainingDistance<=agent.stoppingDistance&&agent.velocity.sqrMagnitude == 0f){agent.isStopped=true ;return true;}else{return false;}
+        if(!agent.pathPending&&agent.remainingDistance<=agent.stoppingDistance&&agent.velocity.sqrMagnitude < 0.001f){agent.isStopped=true ;return true;}else{return false;}
     }
 
     public void OrderToStation(HospitalStation hospitalStation)
     {
         if(hospitalStation == null){return ;}
+        if (!hospitalStation.TryReserve(this))
+        {
+            Debug.Log($"{name}: {hospitalStation.name} is already occupied — staying put.");
+            return;
+        }
+        if (currentStation != null)
+        {
+            currentStation.Release(this);
+            currentStation = null;
+        }
+ 
 
         station = hospitalStation;
         agent.isStopped = false;

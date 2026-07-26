@@ -10,6 +10,9 @@ public class HospitalStation : MonoBehaviour
 
     public Vector3 TargetPosition ;
 
+    private PatientController occupyingPatient;
+
+    public bool IsOccupied => occupyingPatient!=null;
     private void Awake()
     {
         if (stationPosition!=null)
@@ -20,6 +23,21 @@ public class HospitalStation : MonoBehaviour
         {
             TargetPosition = transform.position;
         }
+    }
+
+ public bool TryReserve(PatientController patient)
+    {
+        if (occupyingPatient != null && occupyingPatient != patient)
+            return false; // someone else already has it
+ 
+        occupyingPatient = patient;
+        return true;
+    }
+
+     public void Release(PatientController patient)
+    {
+        if (occupyingPatient == patient)
+            occupyingPatient = null;
     }
 
     public void CheckPatientArrived (PatientController Patient)

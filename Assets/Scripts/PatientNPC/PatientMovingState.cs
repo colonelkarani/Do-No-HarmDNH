@@ -10,6 +10,7 @@ public class PatientMovingState : IPatientState
             {
             HospitalStation station = controller.station;
             controller.station = null;
+            controller.currentStation = station;
             station.CheckPatientArrived(controller);
             }
             else

@@ -39,6 +39,9 @@ public class PlayerController : MonoBehaviour
     [HideInInspector] public Vector2 moveInput;
     [HideInInspector] public Vector3 targetVelocity;
     [HideInInspector] public float jumpBufferCounter = -1f;
+
+    private readonly Collider[] interactBuffer = new Collider[8];
+    private IInteractable cachedInteractable; // avoids querying twice per frame
     
     private PlayerStateMachine stateMachine;
 
@@ -120,7 +123,7 @@ public class PlayerController : MonoBehaviour
         if (flatMove.sqrMagnitude > 0.01f)
         {
             Quaternion targetRot = Quaternion.LookRotation(flatMove.normalized, Vector3.up);
-            Quaternion newRot = Quaternion.Slerp(transform.rotation, targetRot, rotationSpeed * Time.deltaTime);
+            Quaternion newRot = Quaternion.Slerp(transform.rotation, targetRot, rotationSpeed * Time.fixedDeltaTime);
 		rb.MoveRotation(newRot);       
         }
     }
@@ -136,7 +139,7 @@ public class PlayerController : MonoBehaviour
         if (jumpAction != null && jumpAction.action.WasPressedThisFrame())
             jumpBufferCounter = jumpBufferTime;
         else
-            jumpBufferCounter -= Time.deltaTime;
+            jumpBufferCounter -= Time.fixedDeltaTime;
     }
 
     public void ApplyMovement()
@@ -166,20 +169,22 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    public void UpdateInteractUI()
+   public void UpdateInteractUI()
     {
-    if(InteractText==null)return;
-    InteractText.text = "";
-    Vector3 playerCentre= transform.position + Vector3.up;
-    Collider[] interactableItems = Physics.OverlapSphere(playerCentre, interactRadius, interactableLayer);
+        cachedInteractable = null;
+        if (InteractText != null) InteractText.text = "";
 
-    foreach(Collider col in interactableItems)
+        Vector3 playerCentre = transform.position + Vector3.up;
+        int count = Physics.OverlapSphereNonAlloc(playerCentre, interactRadius, interactBuffer, interactableLayer);
+
+        for (int i = 0; i < count; i++)
         {
-            if(col!=null&&col.TryGetComponent(out IInteractable item))
-                {
-                    InteractText.text =item.GetInteractPrompt();
-                    break;
-                }
+            if (interactBuffer[i] != null && interactBuffer[i].TryGetComponent(out IInteractable item))
+            {
+                cachedInteractable = item;
+                if (InteractText != null) InteractText.text = item.GetInteractPrompt();
+                break;
+            }
         }
     }
 
@@ -193,21 +198,9 @@ public class PlayerController : MonoBehaviour
     return interactAction != null && interactAction.action.WasPressedThisFrame();
     }
 
-    public void PerformInteraction()
+   public void PerformInteraction()
     {
-    Vector3 sphereCenter = transform.position + Vector3.up;
-    Collider[] hitColliders = Physics.OverlapSphere(sphereCenter, interactRadius, interactableLayer);
-
-    foreach (Collider col in hitColliders)
-    {
-        if (col == null) continue;
-
-        if (col.TryGetComponent(out IInteractable item))
-        {
-            item.Interact();
-            return; 
-        }
-    }
+        cachedInteractable?.Interact();
     }
 
 

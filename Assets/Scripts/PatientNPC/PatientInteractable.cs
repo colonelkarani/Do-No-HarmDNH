@@ -6,17 +6,27 @@ public class PatientInteract : MonoBehaviour, IInteractable
     public PatientController patientController;
     [Header("Hospital Stations")]
     public List<HospitalStation> hospitalStations;
-    private int CurrentStationIndex = 0;
+
+    
+    [Header("UI")]
+    [SerializeField] private StationSelectUI stationSelectUI;
 
     public void Interact()
     {
-          if(hospitalStations == null || hospitalStations.Count ==0)return;
-        HospitalStation target = hospitalStations[CurrentStationIndex];
+        if(hospitalStations == null || hospitalStations.Count ==0)return;
 
-        Debug.Log($"Ordering patient to: {target.name}");
-        patientController.OrderToStation(target);
-            
-        CurrentStationIndex = (CurrentStationIndex+1)%hospitalStations.Count;        
+         if (stationSelectUI == null)
+        {
+            Debug.LogWarning($"{name}: no StationSelectUI assigned.");
+            return;
+        }
+ 
+        stationSelectUI.Show(patientController, hospitalStations);     
+    }
+
+    private void SelectStation(List<HospitalStation> hospitalStations)
+    {
+        
     }
 
 
@@ -25,7 +35,7 @@ public class PatientInteract : MonoBehaviour, IInteractable
          if (hospitalStations == null || hospitalStations.Count == 0){ return "No stations configured";}
          else
          {
-        return $"Press E to order patient to {hospitalStations[CurrentStationIndex].stationType}";
+        return $"Press E to choose station";
          }
     }
 }

@@ -8,7 +8,7 @@ public class PatientIdleState : IPatientState
     {
         var controller= stateMachine.PatientController;
         controller.UpdatePatientWalkSpeed();
-        if(controller.agent.velocity.sqrMagnitude>0.01f){stateMachine.ChangeState(controller.patientMovingState);return;}
+        if(controller.agent.velocity.sqrMagnitude>0.05f){stateMachine.ChangeState(controller.patientMovingState);return;}
     }
     public void FixedUpdateState(PatientStateMachine stateMachine)
     {
