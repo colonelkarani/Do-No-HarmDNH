@@ -48,6 +48,7 @@ public class PlayerController : MonoBehaviour
     public IdleState idleState{get; private set;}
     public SittingState sittingState{get; private set;}
     public MovingState movingState{get; private set;}
+    public WashingHandsState washingHandsState{get; private set;}
 
 
     private void Awake()
@@ -62,6 +63,7 @@ public class PlayerController : MonoBehaviour
         idleState = new IdleState();
         sittingState = new SittingState();
         movingState = new MovingState();
+        washingHandsState = new WashingHandsState();
         stateMachine = new PlayerStateMachine();
         stateMachine.Initialize(this, idleState);
     }
@@ -203,6 +205,11 @@ public class PlayerController : MonoBehaviour
         cachedInteractable?.Interact();
     }
 
+    public void TransitionToState(IPlayerState newState)
+    {
+        if(stateMachine!=null&&newState!=null)
+        {stateMachine.ChangeState(newState);}
+    }
 
 
 // Animations
@@ -218,6 +225,12 @@ public class PlayerController : MonoBehaviour
             anim.SetBool("Sit", sitting);
             return true;}
         else return false;
+    }
+     public void SetWashHandsAnimation(bool washing)
+    {
+        if(anim!=null){
+            anim.SetBool("WashHands", washing);
+        }
     }
 
 //Input Action References

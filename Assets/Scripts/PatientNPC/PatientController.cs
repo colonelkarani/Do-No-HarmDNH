@@ -37,6 +37,7 @@ public class PatientController : MonoBehaviour
 
         rb = GetComponent<Rigidbody>();
         rb.freezeRotation = true;
+        rb.isKinematic = true;
 
         patientIdleState = new PatientIdleState();
         patientSittingState = new PatientSittingState();

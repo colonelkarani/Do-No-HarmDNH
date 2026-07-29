@@ -6,6 +6,7 @@ public class WashingStation : MonoBehaviour, IInteractable
 {
     public int WashHandsDuration = 10;
     public Slider WashingIndicator;
+    [SerializeField] private PlayerController playerController;
 
     private void Awake()
     {
@@ -23,6 +24,7 @@ public class WashingStation : MonoBehaviour, IInteractable
     {
         Debug.Log("I am washing my hands");
         WashingIndicator.gameObject.SetActive(true);
+        playerController.TransitionToState(playerController.washingHandsState);
         float elapsed = 0;
         while (elapsed<duration)
         {
@@ -32,6 +34,7 @@ public class WashingStation : MonoBehaviour, IInteractable
             yield return null;
         }
         WashingIndicator.value = 100;
+        playerController.TransitionToState(playerController.idleState);
         WashingIndicator.gameObject.SetActive(false);
 
     }
