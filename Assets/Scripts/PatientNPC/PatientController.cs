@@ -47,6 +47,11 @@ public class PatientController : MonoBehaviour
         stateMachine.Initialize(this, patientMovingState);
     }
 
+private void OnDestroy()
+{
+    if (currentStation != null)
+        currentStation.Release(this);
+}
     private void OnEnable()
     {
       //  EnableAction(moveAction);

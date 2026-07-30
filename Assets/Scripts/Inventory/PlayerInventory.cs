@@ -20,6 +20,8 @@ public class PlayerInventory : MonoBehaviour
 
     public List<InventorySlot> items = new List<InventorySlot>();
 
+    public event System.Action OnInventoryChanged;
+
     // CHANGED: Checks if the list has anything in it
     public bool IsHoldingItem => items.Count > 0;
 
@@ -49,6 +51,7 @@ public class PlayerInventory : MonoBehaviour
         worldObject.SetActive(false);
 
         Debug.Log($"Picked up: {data.itemName}. Pocket now has {items.Count} item(s).");
+        OnInventoryChanged?.Invoke();
     }
 
     /// <summary>
@@ -71,6 +74,8 @@ public class PlayerInventory : MonoBehaviour
         obj.transform.SetParent(null);
         obj.SetActive(true);
 
+        OnInventoryChanged?.Invoke();
+    
         Debug.Log($"Retrieved: {slotToDrop.data.itemName}. Pocket now has {items.Count} item(s).");
         return obj;
     }
@@ -82,5 +87,14 @@ public class PlayerInventory : MonoBehaviour
     {
         if (!IsHoldingItem) return "";
         return items[items.Count - 1].data.itemName;
+    }
+
+     /// <summary>
+    /// Peeks at the last item added without removing it
+    /// </summary>
+    public ItemData PeekLastItem()
+    {
+        if (!IsHoldingItem) return null;
+        return items[items.Count - 1].data;
     }
 }

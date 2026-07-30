@@ -22,10 +22,20 @@ public class InventoryUI : MonoBehaviour
         GenerateSlots();
     }
 
-    void Update()
+private void OnEnable()
+{
+    if (inventory != null)
     {
-        RefreshVisuals();
+        inventory.OnInventoryChanged += RefreshVisuals;
+        RefreshVisuals(); // catch up immediately in case something changed while this was disabled
     }
+}
+
+private void OnDisable()
+{
+    if (inventory != null)
+        inventory.OnInventoryChanged -= RefreshVisuals;
+}
 
     /// <summary>
     /// Runs once at the start to create the empty boxes

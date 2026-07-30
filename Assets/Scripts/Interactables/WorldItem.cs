@@ -34,7 +34,7 @@ public class WorldItem : MonoBehaviour, IInteractable
 
          if (playerInventory.IsFull)
         {
-            Debug.Log("Hands are full! Drop something first.");
+             WarningUI.Instance.ShowWarning("Hands are full! Drop something first.");
             return;
         }
 
@@ -91,8 +91,9 @@ public class WorldItem : MonoBehaviour, IInteractable
         }
         else
         {
-            // Fallback just in case you didn't assign the scriptable object
-            playerInventory.StoreItem(new ItemData { itemName = "Unknown" }, this.gameObject);
+             ItemData fallback = ScriptableObject.CreateInstance<ItemData>();
+    fallback.itemName = "Unknown";
+    playerInventory.StoreItem(fallback, this.gameObject);
         }
 
         // 6. Blend IK out
