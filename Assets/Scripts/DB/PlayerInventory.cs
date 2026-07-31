@@ -1,13 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-// A simple container to keep the Data and the 3D Object paired together
-[System.Serializable]
-public class InventorySlot
-{
-    public ItemData data;
-    public GameObject worldObject;
-}
+
 
 public class PlayerInventory : MonoBehaviour
 {
@@ -40,7 +34,9 @@ public class PlayerInventory : MonoBehaviour
         InventorySlot newSlot = new InventorySlot
         {
             data = data,
-            worldObject = worldObject
+            worldObject = worldObject,
+            currentState = ItemState.Unused,
+            remainingUses =data.maxUses
         };
 
         items.Add(newSlot); // Add to the list!
@@ -97,4 +93,18 @@ public class PlayerInventory : MonoBehaviour
         if (!IsHoldingItem) return null;
         return items[items.Count - 1].data;
     }
+}
+
+[System.Serializable]
+public class InventorySlot
+{
+    public ItemData data;
+    public GameObject worldObject;
+    
+    // === NEW: INSTANCE STATE TRACKING ===
+    [Tooltip("The current real-time state of this specific item in the player's pocket")]
+    public ItemState currentState = ItemState.Unused;
+    
+    [Tooltip("How many uses this specific item has left")]
+    public int remainingUses;
 }

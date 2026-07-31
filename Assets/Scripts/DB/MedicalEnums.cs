@@ -71,3 +71,42 @@ public enum ExamAction
     AskToWalk,                // MSK
     ListenWithStethoscope     // Auscultation
 }
+
+public enum KitRequirementType 
+{ 
+    RequiredToProceed,   // The test CANNOT happen without this (e.g., the EDTA Tube)
+    SafetyRequired,      // The test happens, but triggers a hygiene penalty if missing (e.g., Gloves)
+    BestPractice         // Optional, but missing it lowers the final score slightly (e.g., using the alcohol swab properly)
+}
+
+public enum ItemUsageType 
+{ 
+    SingleUse,        // Needles, test tubes, syringes (Destroyed/Disposed after 1 use)
+    MultiUse,         // Stethoscopes, thermometers, ophthalmoscopes (Cleaned between patients)
+    Consumable        // Coffee, burgers (Destroyed when used, goes into player's "stomach")
+}
+
+public enum ItemState 
+{ 
+    Unused,           // Fresh out of the cupboard/box
+    InUse,            // Opened or currently equipped
+    Used,             // Finished its purpose (e.g., a needle after drawing blood)
+    Contaminated      // Touched something dirty without gloves, or used on an infectious patient
+}
+
+public enum DisposalMethod 
+{ 
+    None,             // Reusable items don't get disposed
+    GeneralTrash,     // Paper wrappers, empty coffee cups
+    BiohazardBin,     // Used gloves, swabs, soiled dressings
+    SharpsBin         // Needles, scalpel blades, broken glass
+}
+
+public enum ItemCategory
+{
+    Diagnostic,      // BP cuff, thermometer, stethoscope, pulse ox
+    Medication,
+    Consumable,       // coffee, burger, etc.
+    ProcedureTool,
+    Miscellaneous
+}

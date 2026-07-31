@@ -6,4 +6,4 @@ public class LabPanelDatabase : ScriptableObject
 {
     [Tooltip("Add every lab panel your game supports here (e.g., CBC, Urinalysis, LFTs)")]
     public List<LabPanelTemplate> allLabPanels = new List<LabPanelTemplate>();
-}
+} 

@@ -15,3 +15,8 @@ MonoBehaviour:
   system: 2
   diagnosisName: Appendicitis
   shortDescription: 
+  classicPresentation: 
+  redFlagsThatRuleOut: []
+  pathognomonicSigns: []
+  standardInvestigations:
+  - {fileID: 0}

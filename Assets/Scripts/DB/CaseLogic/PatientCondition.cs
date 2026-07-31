@@ -52,6 +52,10 @@ public class DiseaseStage
     public float tempVariance = 0.1f;
     public int rrVariance = 1;
 
+    [Header("History Findings (What the patient tells you)")]
+    [Tooltip("The specific questions the patient will answer positively in this stage")]
+    public List<HistoryClue> historyClues = new List<HistoryClue>();
+
     [Header("Physical Examination Findings")]
     public List<ExaminationClue> examinationClues = new List<ExaminationClue>();
 
@@ -64,11 +68,24 @@ public class DiseaseStage
 }
 
 [System.Serializable]
+public class HistoryClue
+{
+    [Tooltip("LINK: The question the doctor asked")]
+    public HistoryQuestionTemplate questionTemplate;
+
+    [TextArea(2, 4)]
+    [Tooltip("What this specific patient answers (e.g., 'The pain started 2 hours ago after eating a fatty meal.')")]
+    public string patientResponseText;
+
+    [Tooltip("Is this response abnormal/concerning?")]
+    public bool isAbnormalResponse = true;
+}
+
+[System.Serializable]
 public class ExaminationClue
 {
-    public MedicalSystem system; 
-    public ExamType examType;  
-    public string specificBodyPart; 
+    public ExaminationTemplate examTemplate; // NEW!
+    
     [TextArea(3, 5)] public string findingText;
     public bool isCriticalFinding = false;
 
