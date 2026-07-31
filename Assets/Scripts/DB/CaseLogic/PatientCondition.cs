@@ -70,15 +70,11 @@ public class DiseaseStage
 [System.Serializable]
 public class HistoryClue
 {
-    [Tooltip("LINK: The question the doctor asked")]
+    [Tooltip("LINK: Which question from the global list is positive for THIS patient?")]
     public HistoryQuestionTemplate questionTemplate;
-
-    [TextArea(2, 4)]
-    [Tooltip("What this specific patient answers (e.g., 'The pain started 2 hours ago after eating a fatty meal.')")]
-    public string patientResponseText;
-
-    [Tooltip("Is this response abnormal/concerning?")]
-    public bool isAbnormalResponse = true;
+    
+    [Tooltip("Is this a critical red-flag symptom that heavily points to the true diagnosis?")]
+    public bool isCriticalRedFlag = false;
 }
 
 [System.Serializable]

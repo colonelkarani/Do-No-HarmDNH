@@ -5,56 +5,29 @@ using System.Collections.Generic;
 public class InterventionData : ScriptableObject
 {
     [Header("Basic Info")]
-    public string interventionName = "e.g., IV Paracetamol";
+    public string interventionName; 
     public InterventionCategory category;
-    
-    [TextArea(2, 4)]
-    public string description;
+    [TextArea(2, 4)] public string description;
 
-    [Header("Requirements")]
-    [Tooltip("Does the doctor need to be holding a specific item in their pocket to do this? (Leave blank if not)")]
-    public ItemData requiredItem; // Links to the item system we built on Day 1!
+    [Header("Pharmacological Details")]
+    public RouteOfAdministration route;
+    public string dosage;
+    [TextArea(2, 3)] public string safetyPrecautions;
 
-    // ADD:
-    [Header("Safety")]
-    [Tooltip("Tags this drug/procedure contains, matched against a patient's knownAllergies (e.g. \"penicillin\").")]
+    [Header("Primary Item")]
+    [Tooltip("The main item the player must have in their inventory to trigger this action (e.g., the actual drug vial, the syringe)")]
+    public ItemData primaryItem; 
+
+    [Header("Procedural Kit Requirements")]
+    [Tooltip("ALL other items needed to safely perform this intervention (e.g., Gloves, Swab, Tourniquet). Uses the same KitRequirement system as Labs!")]
+    public List<KitRequirement> proceduralKitRequirements = new List<KitRequirement>();
+
+    [Header("Safety & Interactions")]
     public List<string> containsAllergens = new List<string>();
-
-    [Header("Potential Adverse Effects Library")]
-    [Tooltip("List ALL possible bad things this intervention can cause in general")]
     public List<AdverseEffect> possibleAdverseEffects = new List<AdverseEffect>();
 
-    [Header("Physiological Effects (Vital Drifting)")]
-    [Tooltip("How does this intervention dynamically alter the monitor over time?")]
+    [Header("Physiological Effects")]
     public List<VitalModifier> vitalModifiers = new List<VitalModifier>();
-
-    // ADD:
-    /// <summary>
-    /// Returns true if this intervention shares any allergen tag with the
-    /// patient's known allergies — i.e. it should NOT be given.
-    /// </summary>
-    public bool IsContraindicatedFor(List<string> patientAllergies)
-    {
-        if (patientAllergies == null || containsAllergens == null) return false;
-
-        foreach (string allergen in containsAllergens)
-        {
-            if (patientAllergies.Contains(allergen))
-                return true;
-        }
-        return false;
-    }
-
-    [Header("Pharmacological Details (Leave blank for non-drugs)")]
-    [Tooltip("e.g., '1g', '500mg', '10 units'")]
-    public string dosage;
-    
-    [Header("Pharmacological Details")]
-    public RouteOfAdministration route;     
-
-    [Tooltip("e.g., 'Check BP before and after', 'Monitor respiratory rate'")]
-    [TextArea(2, 3)]
-    public string safetyPrecautions;
 }
 
 // =========================================================================
