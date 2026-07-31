@@ -24,6 +24,10 @@ public class InterventionData : ScriptableObject
     [Tooltip("List ALL possible bad things this intervention can cause in general")]
     public List<AdverseEffect> possibleAdverseEffects = new List<AdverseEffect>();
 
+    [Header("Physiological Effects (Vital Drifting)")]
+    [Tooltip("How does this intervention dynamically alter the monitor over time?")]
+    public List<VitalModifier> vitalModifiers = new List<VitalModifier>();
+
     // ADD:
     /// <summary>
     /// Returns true if this intervention shares any allergen tag with the
@@ -70,3 +74,25 @@ public class AdverseEffect
     public bool isFatal = false; // If true, patient dies even if it was the right disease
 }
 
+// Add this inside InterventionData.cs
+[System.Serializable]
+public struct VitalModifier
+{
+    [Header("Heart Rate")]
+    public int heartRateChange;
+    
+    [Header("Blood Pressure")]
+    public int systolicBPChange;
+    public int diastolicBPChange;
+    
+    [Header("Oxygen & Respiration")]
+    public float oxygenSaturationChange;
+    public int respiratoryRateChange;
+    
+    [Header("Timing")]
+    [Tooltip("How many seconds does it take for this drift to fully take effect? (0 = Instant)")]
+    public float timeToPeakEffect;
+    
+    [Tooltip("How long does the effect last before wearing off? (0 = Permanent for this stage)")]
+    public float durationOfEffect;
+}
