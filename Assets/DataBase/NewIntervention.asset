@@ -13,7 +13,13 @@ MonoBehaviour:
   m_Name: NewIntervention
   m_EditorClassIdentifier: Assembly-CSharp::InterventionData
   interventionName: e.g., IV Paracetamol
-  category: 0
+  category: 1
   description: 
   requiredItem: {fileID: 0}
-  possibleAdverseEffects: []
+  containsAllergens: []
+  possibleAdverseEffects:
+  - effectName: 
+    clinicalDescription: 
+    reputationPenalty: 0
+    burnoutIncrease: 0
+    isFatal: 0

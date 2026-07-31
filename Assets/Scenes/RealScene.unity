@@ -440,17 +440,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorldItem
   itemData: {fileID: 11400000, guid: 62a5a1f7f65acaa4aae4a88e2ecb328b, type: 2}
-  armConstraint: {fileID: 2009865335}
-  handIKTarget: {fileID: 578422792}
-  handIKHint: {fileID: 1832032734}
-  shoulderBone: {fileID: 1923690003}
-  pocketAnchor: {fileID: 1386279212}
-  animator: {fileID: 1768348285}
   reachDuration: 0.5
   toPocketSpeed: 2.5
   blendSpeed: 4
   elbowOutwardOffset: 0.3
-  playerInventory: {fileID: 1768348289}
 --- !u!136 &323449013
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -5748,7 +5741,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 111c88100fb60194baa00b880926cb4c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInventory
-  maxSlots: 3
+  maxSlots: 4
   pocketAnchor: {fileID: 1386279212}
   items: []
 --- !u!114 &1768348290
@@ -6098,17 +6091,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorldItem
   itemData: {fileID: 11400000, guid: 62a5a1f7f65acaa4aae4a88e2ecb328b, type: 2}
-  armConstraint: {fileID: 2009865335}
-  handIKTarget: {fileID: 578422792}
-  handIKHint: {fileID: 1832032734}
-  shoulderBone: {fileID: 1923690003}
-  pocketAnchor: {fileID: 1386279212}
-  animator: {fileID: 1768348285}
   reachDuration: 0.5
   toPocketSpeed: 2.5
   blendSpeed: 4
   elbowOutwardOffset: 0.3
-  playerInventory: {fileID: 1768348289}
 --- !u!136 &1898163794
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -6368,17 +6354,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorldItem
   itemData: {fileID: 11400000, guid: 62a5a1f7f65acaa4aae4a88e2ecb328b, type: 2}
-  armConstraint: {fileID: 2009865335}
-  handIKTarget: {fileID: 578422792}
-  handIKHint: {fileID: 1832032734}
-  shoulderBone: {fileID: 1923690003}
-  pocketAnchor: {fileID: 1386279212}
-  animator: {fileID: 1768348285}
   reachDuration: 0.5
   toPocketSpeed: 2.5
   blendSpeed: 4
   elbowOutwardOffset: 0.3
-  playerInventory: {fileID: 1768348289}
 --- !u!1 &1987508966
 GameObject:
   m_ObjectHideFlags: 0

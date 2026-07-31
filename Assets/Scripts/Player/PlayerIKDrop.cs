@@ -4,20 +4,43 @@ using UnityEngine.Animations.Rigging;
 
 public class PlayerIKDrop : MonoBehaviour
 {
+
+// Making this a fucking singleton
+    public static PlayerIKDrop Instance { get; private set; }
+
     [Header("IK Settings (Same as WorldItem)")]
     [SerializeField] private TwoBoneIKConstraint armConstraint; 
     [SerializeField] private Transform handIKTarget;           
     [SerializeField] private Transform handIKHint; 
     [SerializeField] private Transform shoulderBone; 
-    [SerializeField] private Transform pocketAnchor;           
+    [SerializeField] private Transform pocketAnchor;        
+
+    // ADD — public read access so WorldItem can pull these instead of
+    // dragging its own copies:
+    public TwoBoneIKConstraint ArmConstraint => armConstraint;
+    public Transform HandIKTarget => handIKTarget;
+    public Transform HandIKHint => handIKHint;
+    public Transform ShoulderBone => shoulderBone;
+    public Transform PocketAnchor => pocketAnchor;   
 
     [Header("Animation Settings")]
     [SerializeField] private float toDropSpeed = 2.5f;
     [SerializeField] private float blendSpeed = 4f;        
     [SerializeField] private float elbowOutwardOffset = 0.3f;
 
+    public float BlendSpeed => blendSpeed;
+    public float ElbowOutwardOffset => elbowOutwardOffset;
+
     private bool isDropping = false;
     public bool IsDropping => isDropping;
+
+    private void Awake()
+    {
+        if (Instance == null) Instance = this;
+        else Destroy(this);
+
+        Debug.Log($"PlayerIKDrop.Awake ran on {gameObject.name}, Instance set: {Instance != null}");
+    }
 
     /// <summary>
     /// Called by the Bin to start the drop animation
@@ -94,7 +117,7 @@ public class PlayerIKDrop : MonoBehaviour
         isDropping = false;
     }
 
-    private void UpdateHintPosition()
+    public void UpdateHintPosition()
     {
         if (shoulderBone == null || handIKTarget == null || handIKHint == null) return;
 

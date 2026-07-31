@@ -40,6 +40,17 @@ public class InterventionData : ScriptableObject
         }
         return false;
     }
+
+    [Header("Pharmacological Details (Leave blank for non-drugs)")]
+    [Tooltip("e.g., '1g', '500mg', '10 units'")]
+    public string dosage;
+    
+    [Header("Pharmacological Details")]
+    public RouteOfAdministration route;     
+
+    [Tooltip("e.g., 'Check BP before and after', 'Monitor respiratory rate'")]
+    [TextArea(2, 3)]
+    public string safetyPrecautions;
 }
 
 // =========================================================================

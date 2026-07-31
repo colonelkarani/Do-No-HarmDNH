@@ -9,9 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: be1541fd765dc3943bafe0fa49552b0e, type: 3}
-  m_Name: Appendicitis
-  m_EditorClassIdentifier: Assembly-CSharp::PatientCondition
-  conditionName: e.g., Acute Appendicitis
-  differentials: []
-  stages: []
+  m_Script: {fileID: 11500000, guid: 7b045d5fb01b90c4b9c8ee9f90e12804, type: 3}
+  m_Name: Appendicitis 1
+  m_EditorClassIdentifier: Assembly-CSharp::DifferentialData
+  system: 2
+  diagnosisName: Appendicitis
+  shortDescription: 
