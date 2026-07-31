@@ -23,6 +23,23 @@ public class InterventionData : ScriptableObject
     [Header("Potential Adverse Effects Library")]
     [Tooltip("List ALL possible bad things this intervention can cause in general")]
     public List<AdverseEffect> possibleAdverseEffects = new List<AdverseEffect>();
+
+    // ADD:
+    /// <summary>
+    /// Returns true if this intervention shares any allergen tag with the
+    /// patient's known allergies — i.e. it should NOT be given.
+    /// </summary>
+    public bool IsContraindicatedFor(List<string> patientAllergies)
+    {
+        if (patientAllergies == null || containsAllergens == null) return false;
+
+        foreach (string allergen in containsAllergens)
+        {
+            if (patientAllergies.Contains(allergen))
+                return true;
+        }
+        return false;
+    }
 }
 
 // =========================================================================
@@ -42,19 +59,3 @@ public class AdverseEffect
     public bool isFatal = false; // If true, patient dies even if it was the right disease
 }
 
-// ADD:
-    /// <summary>
-    /// Returns true if this intervention shares any allergen tag with the
-    /// patient's known allergies — i.e. it should NOT be given.
-    /// </summary>
-    public bool IsContraindicatedFor(List<string> patientAllergies)
-    {
-        if (patientAllergies == null || containsAllergens == null) return false;
-
-        foreach (string allergen in containsAllergens)
-        {
-            if (patientAllergies.Contains(allergen))
-                return true;
-        }
-        return false;
-    }
