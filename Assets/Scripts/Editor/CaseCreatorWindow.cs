@@ -36,7 +36,7 @@ public class CaseCreatorWindow : EditorWindow
         diffDatabase = (DifferentialDatabase)EditorGUILayout.ObjectField("Differential DB", diffDatabase, typeof(DifferentialDatabase), false);
         labTestDatabase = (LabTestDatabase)EditorGUILayout.ObjectField("Lab Test DB", labTestDatabase, typeof(LabTestDatabase), false);
         // Add your Lab Panel DB here if you made one
-        // labPanelDatabase = (LabPanelDatabase)EditorGUILayout.ObjectField("Lab Panel DB", labPanelDatabase, typeof(LabPanelDatabase), false);
+         labPanelDatabase = (LabPanelDatabase)EditorGUILayout.ObjectField("Lab Panel DB", labPanelDatabase, typeof(LabPanelDatabase), false);
         EditorGUI.EndChangeCheck();
 
         EditorGUI.indentLevel--;
