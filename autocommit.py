@@ -35,7 +35,7 @@ def auto_commit():
 
     # 4. Push to remote
     print("Pushing to remote repository...")
-    run_git_command(["git", "push"])
+    run_git_command(["git", "push", "origin", "main"])
 
 if __name__ == "__main__":
     auto_commit()
