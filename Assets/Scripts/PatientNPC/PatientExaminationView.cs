@@ -1,44 +1,42 @@
 using UnityEngine;
-using Unity.Cinemachine; 
+using Unity.Cinemachine;
 
 public class PatientExaminationView : MonoBehaviour
 {
-    public GameObject ExaminationCameraPrefab; 
-         // 1. Spawn the camera prefab into the scene
-    public Transform patientTransform; // The target you want to track
-    public Transform cameraSpawnLocation;
+    public GameObject ExaminationCameraPrefab;
+    public Transform patientTransform;       // set this before spawning
 
-    private GameObject activeSpawnedCamera;
-    
+    public GameObject activeSpawnedCamera;
 
     public void SpawnExamCamera()
     {
-        Vector3 backwardDirection = -transform.forward;
-        Quaternion backwardRotation = Quaternion.LookRotation(backwardDirection);   
- 
-         // 1. Spawn the camera prefab into the scene
-        activeSpawnedCamera = Instantiate(ExaminationCameraPrefab, cameraSpawnLocation.position,Quaternion.Euler(0,180,0));
-
-        // 2. Assign the tracking targets based on your Cinemachine version
-        
-        if (activeSpawnedCamera.TryGetComponent<CinemachineCamera>(out CinemachineCamera v3Cam))
+        if (patientTransform == null)
         {
-            v3Cam.Follow = null;
-            v3Cam.LookAt = patientTransform;
-            v3Cam.Priority = 1;
+            Debug.LogWarning("No patient transform set. Cannot spawn exam camera.");
+            return;
+        }
+
+        // Destroy any existing camera
+        DestroyExamCamera();
+
+        // Spawn the camera prefab at a good position (behind and above)
+        Vector3 spawnPos = patientTransform.position - patientTransform.forward * 1.5f + Vector3.up * 1.2f;
+        activeSpawnedCamera = Instantiate(ExaminationCameraPrefab, spawnPos, Quaternion.identity);
+
+        if (activeSpawnedCamera.TryGetComponent<CinemachineCamera>(out var v3Cam))
+        {
+            // In Cinemachine 3, use TrackingTarget
+            v3Cam.Target.TrackingTarget = patientTransform;
+            v3Cam.Priority = 100; // activate this camera
         }
     }
 
-    
-          public void DestroyExamCamera()
+    public void DestroyExamCamera()
     {
         if (activeSpawnedCamera != null)
         {
             Destroy(activeSpawnedCamera);
             activeSpawnedCamera = null;
-        }else
-        {
-            Debug.Log("No active spawned camera to destroy");
         }
     }
 }

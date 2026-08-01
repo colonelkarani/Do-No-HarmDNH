@@ -47,7 +47,7 @@ public class PlayerController : MonoBehaviour
     private readonly Collider[] interactBuffer = new Collider[8];
     private IInteractable cachedInteractable; // avoids querying twice per frame
     
-    private PatientController currentPatientTarget;
+    public PatientController currentPatientTarget;
    
     private PlayerStateMachine stateMachine;
 
