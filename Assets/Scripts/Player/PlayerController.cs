@@ -24,6 +24,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private InputActionReference moveAction;
     [SerializeField] private InputActionReference interactAction;
 	[SerializeField] private InputActionReference sitAction;	
+	[SerializeField] private InputActionReference examineAction;	
 
     [Header("Interact")]
     [SerializeField] private float interactRadius = 2f;
@@ -32,6 +33,9 @@ public class PlayerController : MonoBehaviour
 
     [Header("Animation")]
     [SerializeField] private Animator anim;
+
+    [Header("Patient Examination")]
+    public PatientExaminationView patientExaminationView;
 
 
 
@@ -43,19 +47,22 @@ public class PlayerController : MonoBehaviour
     private readonly Collider[] interactBuffer = new Collider[8];
     private IInteractable cachedInteractable; // avoids querying twice per frame
     
+    private PatientController currentPatientTarget;
+   
     private PlayerStateMachine stateMachine;
 
     public IdleState idleState{get; private set;}
     public SittingState sittingState{get; private set;}
     public MovingState movingState{get; private set;}
     public WashingHandsState washingHandsState{get; private set;}
+    public ExaminingPatientState examiningPatientState{get; private set;}
 
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
         rb.freezeRotation = true;
-
+        
         if (cameraTransform == null && Camera.main != null)
             cameraTransform = Camera.main.transform;
 
@@ -64,6 +71,7 @@ public class PlayerController : MonoBehaviour
         sittingState = new SittingState();
         movingState = new MovingState();
         washingHandsState = new WashingHandsState();
+        examiningPatientState = new ExaminingPatientState();
         stateMachine = new PlayerStateMachine();
         stateMachine.Initialize(this, idleState);
     }
@@ -74,6 +82,7 @@ public class PlayerController : MonoBehaviour
         EnableAction(jumpAction);
         EnableAction(interactAction);
     	EnableAction(sitAction);
+    	EnableAction(examineAction);
     }
 
     private void OnDisable()
@@ -82,6 +91,7 @@ public class PlayerController : MonoBehaviour
         DisableAction(jumpAction);
         DisableAction(interactAction);
 	    DisableAction(sitAction);
+	    DisableAction(examineAction);
     }
 
     private void Update()
@@ -200,6 +210,11 @@ public class PlayerController : MonoBehaviour
     return interactAction != null && interactAction.action.WasPressedThisFrame();
     }
 
+    public bool ExamineWasPressedThisFrame()
+    {
+    return examineAction != null && examineAction.action.WasPressedThisFrame();
+    }
+
    public void PerformInteraction()
     {
         cachedInteractable?.Interact();
@@ -212,6 +227,12 @@ public class PlayerController : MonoBehaviour
     }
 
 
+public void StartExaminingPatient(PatientController patient)
+{
+    currentPatientTarget = patient;
+    // Transition to the examining state (it will use currentExamTarget)
+    TransitionToState(examiningPatientState);
+}
 // Animations
 
     public void UpdateWalkSpeed()

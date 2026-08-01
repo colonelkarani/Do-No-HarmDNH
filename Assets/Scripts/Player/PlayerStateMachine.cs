@@ -19,6 +19,7 @@ public void ChangeState(IPlayerState newPlayerState)
         CurrentState?.ExitState(this);
         CurrentState = newPlayerState;
         CurrentState.EnterState(this);
+        Debug.Log($"Doctor has entered {newPlayerState} state");
     }
 
 //For the states to access the update function

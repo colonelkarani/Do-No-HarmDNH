@@ -10,6 +10,7 @@ public class IdleState : IPlayerState
         controller.UpdateWalkSpeed();
         if(controller.InteractWasPressedThisFrame()){controller.PerformInteraction();}
         if(controller.SitWasPressedThisFrame()){stateMachine.ChangeState(controller.sittingState);return;}
+        if(controller.ExamineWasPressedThisFrame()){stateMachine.ChangeState(controller.examiningPatientState);return;}
         if(controller.moveInput.sqrMagnitude>0.01f){stateMachine.ChangeState(controller.movingState);return;}
     }
     public void FixedUpdateState(PlayerStateMachine stateMachine)

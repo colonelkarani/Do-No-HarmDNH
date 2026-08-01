@@ -7,35 +7,39 @@ public class PatientInteract : MonoBehaviour, IInteractable
     [Header("Hospital Stations")]
     public List<HospitalStation> hospitalStations;
 
-    
     [Header("UI")]
     [SerializeField] private StationSelectUI stationSelectUI;
+    [SerializeField] private PatientActionUI patientActionUI;
+
+    private PlayerController playerController; // we'll cache this
 
     public void Interact()
     {
-        if(hospitalStations == null || hospitalStations.Count ==0)return;
+        if (patientController == null) return;
 
-         if (stationSelectUI == null)
-        {
-            Debug.LogWarning($"{name}: no StationSelectUI assigned.");
-            return;
-        }
- 
-        stationSelectUI.Show(patientController, hospitalStations);     
+        // Find the player controller (could be cached)
+        if (playerController == null)
+            playerController = FindFirstObjectByType<PlayerController>();
+
+        if (playerController == null) return;
+
+        // Show the action panel with both choices
+        if (patientActionUI != null)
+            patientActionUI.Show(patientController, playerController);
     }
 
-    private void SelectStation(List<HospitalStation> hospitalStations)
+    // This is called from PatientActionUI when "Send to Station" is chosen
+    public void ShowStationSelection()
     {
-        
+        if (stationSelectUI != null && hospitalStations != null)
+            stationSelectUI.Show(patientController, hospitalStations);
     }
-
 
     public string GetInteractPrompt()
     {
-         if (hospitalStations == null || hospitalStations.Count == 0){ return "No stations configured";}
-         else
-         {
-        return $"Press E to choose station";
-         }
+        if (hospitalStations == null || hospitalStations.Count == 0)
+            return "No stations configured";
+        else
+            return "Press E to interact with patient";
     }
 }
