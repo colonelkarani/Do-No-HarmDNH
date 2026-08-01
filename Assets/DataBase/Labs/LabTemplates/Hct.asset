@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f6050d95518c7a4192e15b786f0e810, type: 3}
+  m_Name: Hct
+  m_EditorClassIdentifier: Assembly-CSharp::LabTestTemplate
+  testComponentName: RBC Count
+  discipline: 0
+  defaultRange:
+    Min: 0
+    Max: 0
+  units: "x 10\xB9\xB2/L"
+  specificRanges:
+  - rangeName: Male
+    range:
+      Min: 4.3
+      Max: 5.9
+  - rangeName: Female
+    range:
+      Min: 3.5
+      Max: 5.5
+  requiredKitItems:
+  - item: {fileID: 11400000, guid: 19c3a317afbf4a54aa55d3147b499fbb, type: 2}
+    requirementType: 1
+  - item: {fileID: 11400000, guid: 19c3a317afbf4a54aa55d3147b499fbb, type: 2}
+    requirementType: 1
