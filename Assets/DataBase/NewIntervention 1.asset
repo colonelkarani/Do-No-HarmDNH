@@ -15,13 +15,25 @@ MonoBehaviour:
   interventionName: e.g., IV Paracetamol
   category: 0
   description: 
-  requiredItem: {fileID: 0}
-  containsAllergens:
-  - 
-  - 
+  route: 0
+  dosage: 
+  safetyPrecautions: 
+  primaryItem: {fileID: 0}
+  proceduralKitRequirements:
+  - item: {fileID: 0}
+    requirementType: 0
+  containsAllergens: []
   possibleAdverseEffects:
   - effectName: 
     clinicalDescription: 
     reputationPenalty: 0
     burnoutIncrease: 0
     isFatal: 0
+  vitalModifiers:
+  - heartRateChange: 0
+    systolicBPChange: 0
+    diastolicBPChange: 0
+    oxygenSaturationChange: 0
+    respiratoryRateChange: 0
+    timeToPeakEffect: 0
+    durationOfEffect: 0

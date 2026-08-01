@@ -18,7 +18,13 @@ MonoBehaviour:
   route: 0
   dosage: 
   safetyPrecautions: 
-  requiredItem: {fileID: 0}
+  primaryItem: {fileID: 0}
+  proceduralKitRequirements: []
   containsAllergens: []
-  possibleAdverseEffects: []
+  possibleAdverseEffects:
+  - effectName: 
+    clinicalDescription: 
+    reputationPenalty: 0
+    burnoutIncrease: 0
+    isFatal: 0
   vitalModifiers: []

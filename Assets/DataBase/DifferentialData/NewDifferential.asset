@@ -17,9 +17,10 @@ MonoBehaviour:
   shortDescription: 'Appendicitis is a condition characterised by inflammation of
     the vermiform appendix that is extending into the free, not contained, inflammation
     of the peritoneum. '
-  classicPresentation: 
-  redFlagsThatRuleOut: []
-  pathognomonicSigns:
-  - 
+  pathognomonicExamSigns: []
+  supportingHistoryQuestions: []
+  redFlagExamRulesOut:
+  - {fileID: 0}
+  redFlagHistoryRulesOut: []
   standardInvestigations:
   - {fileID: 0}

@@ -15,3 +15,9 @@ MonoBehaviour:
   itemName: BloodPressureCuff
   icon: {fileID: 21300000, guid: a5d322fdc1a7a6c49ba2e1cac3f5fb61, type: 3}
   worldPrefab: {fileID: 497618934334788796, guid: 5d71527c9e3df414abbfff81c61893e3, type: 3}
+  category: 0
+  usageType: 1
+  maxUses: 1
+  requiresSterility: 1
+  disposalMethod: 0
+  isConsumable: 0

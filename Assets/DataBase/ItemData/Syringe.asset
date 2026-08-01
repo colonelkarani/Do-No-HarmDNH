@@ -12,8 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f362f97144dffb047bd5f27f30d07eb1, type: 3}
   m_Name: Syringe
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  itemName: Gloves
+  itemName: Syringe
   icon: {fileID: 0}
   worldPrefab: {fileID: 0}
   category: 3
+  usageType: 0
+  maxUses: 1
+  requiresSterility: 1
+  disposalMethod: 3
   isConsumable: 0

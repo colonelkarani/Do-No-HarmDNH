@@ -15,4 +15,57 @@ MonoBehaviour:
   conditionName: e.g., Case 001 - Abdominal Pain
   trueDiagnosis: {fileID: 0}
   urgency: 0
-  stages: []
+  stages:
+  - stageName: 
+    isHealedEndState: 0
+    isFatalEndState: 0
+    durationInSeconds: 0
+    progressionType: 0
+    triggerHeartRateThreshold: 0
+    triggerSystolicBPThreshold: 0
+    heartRate: 0
+    systolicBP: 0
+    diastolicBP: 0
+    oxygenSaturation: 0
+    temperature: 0
+    respiratoryRate: 0
+    heartRateVariance: 0
+    bpVariance: 0
+    spo2Variance: 0
+    tempVariance: 0
+    rrVariance: 0
+    historyClues:
+    - questionTemplate: {fileID: 0}
+      isCriticalRedFlag: 0
+    examinationClues:
+    - examTemplate: {fileID: 0}
+      findingText: 
+      isCriticalFinding: 0
+      auscultationAudio: {fileID: 0}
+      visualEvidence: {fileID: 0}
+      conditionModifier: 0
+      requiredAction: 0
+    labResults:
+    - discipline: 0
+      testTemplate: {fileID: 0}
+      patientValue: 
+      isAbnormal: 0
+      autoInterpretation: 
+      imagingResult: {fileID: 0}
+      imageCaption: 
+    panelResults:
+    - panelTemplate: {fileID: 0}
+      componentResults: []
+      imagingResult: {fileID: 0}
+      imageCaption: 
+    availableInterventions:
+    - intervention: {fileID: 0}
+      outcome: 0
+      targetStageIndex: 0
+      adverseTrigger: 0
+      specificEffectToTrigger:
+        effectName: 
+        clinicalDescription: 
+        reputationPenalty: 0
+        burnoutIncrease: 0
+        isFatal: 0

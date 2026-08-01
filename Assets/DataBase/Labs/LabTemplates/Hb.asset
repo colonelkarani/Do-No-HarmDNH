@@ -27,6 +27,6 @@ MonoBehaviour:
     range:
       Min: 12
       Max: 16
-  requiredKitName: EDTA tube
-  labResults:
-  - 
+  requiredKitItems:
+  - item: {fileID: 0}
+    requirementType: 0
