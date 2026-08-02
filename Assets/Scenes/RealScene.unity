@@ -119,6 +119,11 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!4 &2409765 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -6001507667578753021, guid: cf234e93dc4e8d74aa9378ba19ead072, type: 3}
+  m_PrefabInstance: {fileID: 1361908114}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &32057760
 GameObject:
   m_ObjectHideFlags: 0
@@ -365,8 +370,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PatientActionUI
   panelRoot: {fileID: 86618504}
   buttonContainer: {fileID: 2034815560}
-  buttonPrefab: {fileID: 1901923994055503923, guid: a86722786b226c840a03e3e260fc370d, type: 3}
+  buttonPrefab: {fileID: 7072562858989682312, guid: 164345702611f0a45b510420f504979e, type: 3}
   titleText: {fileID: 2030059227}
+  stationUI: {fileID: 1402226803}
 --- !u!1 &102048200
 GameObject:
   m_ObjectHideFlags: 0
@@ -1912,6 +1918,37 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: -20, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &758647444
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 758647445}
+  m_Layer: 3
+  m_Name: CameraTarget
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &758647445
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 758647444}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
+  m_LocalPosition: {x: 0, y: 1.02, z: 0.94}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2409765}
+  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
 --- !u!1 &771357082
 GameObject:
   m_ObjectHideFlags: 0
@@ -2833,7 +2870,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1361908115}
-  - {fileID: 1776139865}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1204155517
@@ -3543,7 +3579,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: -6001507667578753021, guid: cf234e93dc4e8d74aa9378ba19ead072, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 758647445}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: cf234e93dc4e8d74aa9378ba19ead072, type: 3}
       insertIndex: -1
@@ -3687,7 +3726,8 @@ MonoBehaviour:
   - {fileID: 1522131598}
   - {fileID: 569252939}
   stationSelectUI: {fileID: 1402226803}
-  patientActionUI: {fileID: 0}
+  patientActionUI: {fileID: 86618507}
+  playerController: {fileID: 1768348286}
 --- !u!114 &1361908123
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3700,9 +3740,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0ba2d77a2974a2c41bff9b9840672335, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PatientExaminationView
-  ExaminationCameraPrefab: {fileID: 3302977707162261731, guid: f6aa908a78b60d040a5dac74923321be, type: 3}
+  examinationCameraPrefab: {fileID: 3302977707162261731, guid: f6aa908a78b60d040a5dac74923321be, type: 3}
   patientTransform: {fileID: 1195785811}
-  activeSpawnedCamera: {fileID: 0}
+  chestLocalOffset: {x: 0, y: 1.2, z: 0}
+  distanceFromChest: 1.5
+  verticalOffset: 0.3
+  cameraMountPoint: {fileID: 758647445}
 --- !u!1001 &1376927991
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4414,6 +4457,7 @@ MonoBehaviour:
   - {fileID: 569252939}
   stationSelectUI: {fileID: 1402226803}
   patientActionUI: {fileID: 0}
+  playerController: {fileID: 0}
 --- !u!1 &1386279211
 GameObject:
   m_ObjectHideFlags: 0
@@ -4462,7 +4506,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1402226802
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5510,6 +5554,7 @@ MonoBehaviour:
   - {fileID: 1522131598}
   stationSelectUI: {fileID: 1402226803}
   patientActionUI: {fileID: 0}
+  playerController: {fileID: 0}
 --- !u!114 &1540008446
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6135,37 +6180,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1706851773}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1776139864
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1776139865}
-  m_Layer: 3
-  m_Name: ExaminationCameraPosition
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1776139865
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1776139864}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
-  m_LocalPosition: {x: 0, y: 0.48, z: 1.47}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1195785811}
-  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
 --- !u!1 &1787545462
 GameObject:
   m_ObjectHideFlags: 0
@@ -6231,8 +6245,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 27.207, y: -117.126}
-  m_SizeDelta: {x: -54.414, y: 120.884}
+  m_AnchoredPosition: {x: 27.207, y: -81.728}
+  m_SizeDelta: {x: -54.414, y: 50.087}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1821290051
 MonoBehaviour:
@@ -6320,7 +6334,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0.074546956, w: 3.000076}
+  m_margin: {x: 0, y: 0, z: 5.1060104, w: 1.3203908}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -6818,8 +6832,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 27.207, y: -117.126}
-  m_SizeDelta: {x: -54.414, y: 120.884}
+  m_AnchoredPosition: {x: 27.207, y: -83.658}
+  m_SizeDelta: {x: -54.414, y: 53.948}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2030059227
 MonoBehaviour:

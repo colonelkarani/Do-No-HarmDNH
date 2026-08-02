@@ -3,40 +3,58 @@ using Unity.Cinemachine;
 
 public class PatientExaminationView : MonoBehaviour
 {
-    public GameObject ExaminationCameraPrefab;
-    public Transform patientTransform;       // set this before spawning
+    [Header("Camera Prefab")]
+    public GameObject examinationCameraPrefab; // The Cinemachine camera prefab
 
-    public GameObject activeSpawnedCamera;
+    [Header("Patient Reference")]
+    public Transform patientTransform; // Set this before calling Spawn
+
+    [Header("Examination Offsets")]
+    [Tooltip("Local offset from the patient's pivot to the chest (e.g., (0, 1.2, 0) for an adult)")]
+    public Vector3 chestLocalOffset = new Vector3(0, 1.2f, 0);
+
+    [Tooltip("How far in front of the chest to place the camera (along patient's forward)")]
+    public float distanceFromChest = 1.5f;
+
+    [Tooltip("Extra vertical offset from the chest (along patient's up)")]
+    public float verticalOffset = 0.3f;
+
+    [Header("Mount position to place the chest")]
+    public Transform cameraMountPoint;
+
+    private GameObject activeCamera;
 
     public void SpawnExamCamera()
     {
         if (patientTransform == null)
         {
-            Debug.LogWarning("No patient transform set. Cannot spawn exam camera.");
+            Debug.LogError("PatientTransform is null! Cannot spawn camera.");
             return;
         }
+
 
         // Destroy any existing camera
         DestroyExamCamera();
 
-        // Spawn the camera prefab at a good position (behind and above)
-        Vector3 spawnPos = patientTransform.position - patientTransform.forward * 1.5f + Vector3.up * 1.2f;
-        activeSpawnedCamera = Instantiate(ExaminationCameraPrefab, spawnPos, Quaternion.identity);
-
-        if (activeSpawnedCamera.TryGetComponent<CinemachineCamera>(out var v3Cam))
+        
+        if (cameraMountPoint!=null)
         {
-            // In Cinemachine 3, use TrackingTarget
-            v3Cam.Target.TrackingTarget = patientTransform;
-            v3Cam.Priority = 100; // activate this camera
+            activeCamera = Instantiate(examinationCameraPrefab, cameraMountPoint.position, cameraMountPoint.rotation);
+            // if (activeCamera.TryGetComponent<CinemachineCamera>(out var V3Cam))
+            // {
+            //     V3Cam.
+            // }
         }
+
+        
     }
 
     public void DestroyExamCamera()
     {
-        if (activeSpawnedCamera != null)
+        if (activeCamera != null)
         {
-            Destroy(activeSpawnedCamera);
-            activeSpawnedCamera = null;
+            Destroy(activeCamera);
+            activeCamera = null;
         }
     }
 }

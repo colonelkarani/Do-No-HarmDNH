@@ -11,7 +11,7 @@ public class PatientInteract : MonoBehaviour, IInteractable
     [SerializeField] private StationSelectUI stationSelectUI;
     [SerializeField] private PatientActionUI patientActionUI;
 
-    private PlayerController playerController; // we'll cache this
+    [SerializeField] private PlayerController playerController; // we'll cache this
 
     public void Interact()
     {

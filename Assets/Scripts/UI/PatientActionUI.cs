@@ -9,9 +9,12 @@ public class PatientActionUI : MonoBehaviour
     [SerializeField] private Transform buttonContainer;
     [SerializeField] private GameObject buttonPrefab;
     [SerializeField] private TextMeshProUGUI titleText;
+    [SerializeField] private StationSelectUI stationUI;
 
     private PatientController currentPatient;
     private PlayerController playerController;  // needed to start examination
+
+    
 
     private void Awake()
     {
@@ -50,7 +53,11 @@ public class PatientActionUI : MonoBehaviour
 
     private void OnExamineSelected()
     {
-        if (playerController == null || currentPatient == null) return;
+        if (playerController == null || currentPatient == null)
+         {
+            Debug.Log("PlayerController or patient was not found");
+            return;
+        }
 
         // Tell the player controller to switch to the examining state,
         // passing the patient as the target.
@@ -61,11 +68,13 @@ public class PatientActionUI : MonoBehaviour
 
     private void OnSendToStationSelected()
     {
-        if (currentPatient == null) return;
-
+        if (currentPatient == null) 
+        {
+            Debug.Log("There was no current patient");
+            return;
+        }
         // We need to show the station selection UI.
         // Find the StationSelectUI in the scene (or you could reference it directly).
-        StationSelectUI stationUI = FindFirstObjectByType<StationSelectUI>();
         if (stationUI != null)
         {
             // PatientInteract has a list of stations; but here we don't have it.
@@ -82,6 +91,9 @@ public class PatientActionUI : MonoBehaviour
             {
                 interact.ShowStationSelection();
             }
+        } else
+        {
+            Debug.Log("No station UI was found");
         }
 
         Hide();
