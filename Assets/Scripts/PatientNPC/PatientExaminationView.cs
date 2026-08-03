@@ -3,58 +3,60 @@ using Unity.Cinemachine;
 
 public class PatientExaminationView : MonoBehaviour
 {
-    [Header("Camera Prefab")]
-    public GameObject examinationCameraPrefab; // The Cinemachine camera prefab
+    public static PatientExaminationView Instance { get; private set; }
 
-    [Header("Patient Reference")]
-    public Transform patientTransform; // Set this before calling Spawn
+    [Header("Scene-placed, reused camera — do NOT instantiate")]
+    [SerializeField] private CinemachineCamera examCamera;
+    [SerializeField] private ExamHotspotClickHandler clickHandler;
 
-    [Header("Examination Offsets")]
-    [Tooltip("Local offset from the patient's pivot to the chest (e.g., (0, 1.2, 0) for an adult)")]
-    public Vector3 chestLocalOffset = new Vector3(0, 1.2f, 0);
+    private PatientExamViewpoints currentViewpoints;
 
-    [Tooltip("How far in front of the chest to place the camera (along patient's forward)")]
-    public float distanceFromChest = 1.5f;
-
-    [Tooltip("Extra vertical offset from the chest (along patient's up)")]
-    public float verticalOffset = 0.3f;
-
-    [Header("Mount position to place the chest")]
-    public Transform cameraMountPoint;
-
-    private GameObject activeCamera;
-
-    public void SpawnExamCamera()
+    private void Awake()
     {
-        if (patientTransform == null)
-        {
-            Debug.LogError("PatientTransform is null! Cannot spawn camera.");
-            return;
-        }
+        if (Instance == null) Instance = this;
+        else { Destroy(gameObject); return; }
 
-
-        // Destroy any existing camera
-        DestroyExamCamera();
-
-        
-        if (cameraMountPoint!=null)
-        {
-            activeCamera = Instantiate(examinationCameraPrefab, cameraMountPoint.position, cameraMountPoint.rotation);
-            // if (activeCamera.TryGetComponent<CinemachineCamera>(out var V3Cam))
-            // {
-            //     V3Cam.
-            // }
-        }
-
-        
+        examCamera.gameObject.SetActive(false);
     }
 
-    public void DestroyExamCamera()
+    public void BeginExamination(Transform patientTransform)
     {
-        if (activeCamera != null)
+        currentViewpoints = patientTransform.GetComponent<PatientExamViewpoints>();
+        if (currentViewpoints == null)
         {
-            Destroy(activeCamera);
-            activeCamera = null;
+            Debug.LogError($"{patientTransform.name} has no PatientExamViewpoints!");
+            return;
         }
+         var animator = patientTransform.GetComponent<Animator>();
+    if (animator != null) animator.speed = 0f; // freeze current pose — sitting/sleeping stays correct, idle sway stops
+
+
+        examCamera.gameObject.SetActive(true);
+        clickHandler.enabled = true;
+        MoveCameraToRegion(currentViewpoints.defaultRegion);
+    }
+
+    public void MoveCameraToRegion(BodyRegion region)
+    {
+        var vp = currentViewpoints?.GetViewpoint(region);
+        if (vp == null) return;
+
+        examCamera.Follow = vp.cameraPoint;   // WHERE the camera sits
+        examCamera.LookAt = vp.hotspotMarker; // WHAT it aims at
+    }
+
+    public void EndExamination()
+    {
+         if (currentViewpoints != null)
+        {
+            var animator = currentViewpoints.GetComponent<Animator>();
+            if (animator != null) animator.speed = 1f; // resume
+        }
+
+        examCamera.gameObject.SetActive(false);
+        clickHandler.enabled = false;
+        examCamera.Follow = null;
+        examCamera.LookAt = null;
+        currentViewpoints = null;
     }
 }

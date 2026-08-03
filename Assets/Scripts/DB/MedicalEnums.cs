@@ -110,3 +110,14 @@ public enum ItemCategory
     ProcedureTool,
     Miscellaneous
 }
+
+public enum BodyRegion 
+{ 
+    Chest, 
+    Abdomen, 
+    Head, 
+    Neck, 
+    Back, 
+    LeftArm, 
+    RightArm 
+}
