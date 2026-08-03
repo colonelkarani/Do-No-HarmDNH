@@ -61,9 +61,6 @@ public class HospitalStation : MonoBehaviour
                 break;
         }
     }
-
-
-
 }
 
 

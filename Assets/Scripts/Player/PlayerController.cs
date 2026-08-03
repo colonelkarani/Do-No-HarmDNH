@@ -36,6 +36,8 @@ public class PlayerController : MonoBehaviour
 
     [Header("Patient Examination")]
     public PatientExaminationView patientExaminationView;
+    [Header("UI Link")]
+    [SerializeField] private UIManager uiManager;
 
 
 
@@ -47,7 +49,7 @@ public class PlayerController : MonoBehaviour
     private readonly Collider[] interactBuffer = new Collider[8];
     private IInteractable cachedInteractable; // avoids querying twice per frame
     
-    public PatientController currentPatientTarget;
+    [HideInInspector]public PatientController currentPatientTarget;
    
     private PlayerStateMachine stateMachine;
 
@@ -99,6 +101,7 @@ public class PlayerController : MonoBehaviour
         ReadMovementInput();
         UpdateInteractUI();
         stateMachine.Tick();
+        if (uiManager != null) uiManager.UpdateUI(); 
     }
 
     private void FixedUpdate()

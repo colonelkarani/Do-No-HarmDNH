@@ -4,5 +4,4 @@
      void ExitState(PlayerStateMachine state);
      void UpdateState(PlayerStateMachine state);
      void FixedUpdateState(PlayerStateMachine state);
-
 }

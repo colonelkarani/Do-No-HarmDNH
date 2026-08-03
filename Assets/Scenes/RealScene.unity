@@ -372,7 +372,7 @@ MonoBehaviour:
   buttonContainer: {fileID: 2034815560}
   buttonPrefab: {fileID: 7072562858989682312, guid: 164345702611f0a45b510420f504979e, type: 3}
   titleText: {fileID: 2030059227}
-  stationUI: {fileID: 1402226803}
+  uiManager: {fileID: 2045791398}
 --- !u!1 &102048200
 GameObject:
   m_ObjectHideFlags: 0
@@ -3003,6 +3003,153 @@ MonoBehaviour:
   stationType: 0
   stationPosition: {fileID: 997481007}
   TargetPosition: {x: 0, y: 0, z: 0}
+--- !u!1001 &1229453122
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1402226802}
+    m_Modifications:
+    - target: {fileID: 225383869093988243, guid: 164345702611f0a45b510420f504979e, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 225383869093988243, guid: 164345702611f0a45b510420f504979e, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 225383869093988243, guid: 164345702611f0a45b510420f504979e, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 225383869093988243, guid: 164345702611f0a45b510420f504979e, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 225383869093988243, guid: 164345702611f0a45b510420f504979e, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 225383869093988243, guid: 164345702611f0a45b510420f504979e, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 225383869093988243, guid: 164345702611f0a45b510420f504979e, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 256.149
+      objectReference: {fileID: 0}
+    - target: {fileID: 225383869093988243, guid: 164345702611f0a45b510420f504979e, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 72.924
+      objectReference: {fileID: 0}
+    - target: {fileID: 225383869093988243, guid: 164345702611f0a45b510420f504979e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 225383869093988243, guid: 164345702611f0a45b510420f504979e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 225383869093988243, guid: 164345702611f0a45b510420f504979e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 225383869093988243, guid: 164345702611f0a45b510420f504979e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 225383869093988243, guid: 164345702611f0a45b510420f504979e, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 225383869093988243, guid: 164345702611f0a45b510420f504979e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 225383869093988243, guid: 164345702611f0a45b510420f504979e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 225383869093988243, guid: 164345702611f0a45b510420f504979e, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 532
+      objectReference: {fileID: 0}
+    - target: {fileID: 225383869093988243, guid: 164345702611f0a45b510420f504979e, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 639
+      objectReference: {fileID: 0}
+    - target: {fileID: 225383869093988243, guid: 164345702611f0a45b510420f504979e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 225383869093988243, guid: 164345702611f0a45b510420f504979e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 225383869093988243, guid: 164345702611f0a45b510420f504979e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7072562858989682312, guid: 164345702611f0a45b510420f504979e, type: 3}
+      propertyPath: m_Name
+      value: Btn
+      objectReference: {fileID: 0}
+    - target: {fileID: 7793453745797530812, guid: 164345702611f0a45b510420f504979e, type: 3}
+      propertyPath: m_text
+      value: 'Back
+
+'
+      objectReference: {fileID: 0}
+    - target: {fileID: 7793453745797530812, guid: 164345702611f0a45b510420f504979e, type: 3}
+      propertyPath: m_fontSize
+      value: 25.04
+      objectReference: {fileID: 0}
+    - target: {fileID: 7793453745797530812, guid: 164345702611f0a45b510420f504979e, type: 3}
+      propertyPath: m_fontStyle
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7793453745797530812, guid: 164345702611f0a45b510420f504979e, type: 3}
+      propertyPath: m_fontColor.b
+      value: 0.9411765
+      objectReference: {fileID: 0}
+    - target: {fileID: 7793453745797530812, guid: 164345702611f0a45b510420f504979e, type: 3}
+      propertyPath: m_fontColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7793453745797530812, guid: 164345702611f0a45b510420f504979e, type: 3}
+      propertyPath: m_fontColor.r
+      value: 0.9411765
+      objectReference: {fileID: 0}
+    - target: {fileID: 7793453745797530812, guid: 164345702611f0a45b510420f504979e, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 25.04
+      objectReference: {fileID: 0}
+    - target: {fileID: 7793453745797530812, guid: 164345702611f0a45b510420f504979e, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4293984240
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 164345702611f0a45b510420f504979e, type: 3}
+--- !u!224 &1229453123 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 225383869093988243, guid: 164345702611f0a45b510420f504979e, type: 3}
+  m_PrefabInstance: {fileID: 1229453122}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1229453124 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7391583340393831914, guid: 164345702611f0a45b510420f504979e, type: 3}
+  m_PrefabInstance: {fileID: 1229453122}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!1001 &1287157388
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3725,8 +3872,7 @@ MonoBehaviour:
   - {fileID: 575527994}
   - {fileID: 1522131598}
   - {fileID: 569252939}
-  stationSelectUI: {fileID: 1402226803}
-  patientActionUI: {fileID: 86618507}
+  uiManager: {fileID: 2045791398}
   playerController: {fileID: 1768348286}
 --- !u!114 &1361908123
 MonoBehaviour:
@@ -4455,8 +4601,7 @@ MonoBehaviour:
   - {fileID: 1204155522}
   - {fileID: 1522131598}
   - {fileID: 569252939}
-  stationSelectUI: {fileID: 1402226803}
-  patientActionUI: {fileID: 0}
+  uiManager: {fileID: 0}
   playerController: {fileID: 0}
 --- !u!1 &1386279211
 GameObject:
@@ -4500,6 +4645,7 @@ GameObject:
   - component: {fileID: 1402226802}
   - component: {fileID: 1402226803}
   - component: {fileID: 1402226804}
+  - component: {fileID: 1402226805}
   m_Layer: 5
   m_Name: StationSelectUI
   m_TagString: Untagged
@@ -4522,6 +4668,7 @@ RectTransform:
   - {fileID: 940911308}
   - {fileID: 1987508967}
   - {fileID: 1821290050}
+  - {fileID: 1229453123}
   m_Father: {fileID: 2045791397}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
@@ -4553,6 +4700,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1402226801}
   m_CullTransparentMesh: 1
+--- !u!114 &1402226805
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1402226801}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8151341ae18275458ba0c552d250fa2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIBackButton
+  backButton: {fileID: 1229453124}
+  uiManager: {fileID: 2045791398}
 --- !u!1 &1448852032
 GameObject:
   m_ObjectHideFlags: 0
@@ -5552,8 +5713,7 @@ MonoBehaviour:
   - {fileID: 569252939}
   - {fileID: 575527994}
   - {fileID: 1522131598}
-  stationSelectUI: {fileID: 1402226803}
-  patientActionUI: {fileID: 0}
+  uiManager: {fileID: 0}
   playerController: {fileID: 0}
 --- !u!114 &1540008446
 MonoBehaviour:
@@ -6002,6 +6162,7 @@ MonoBehaviour:
   InteractText: {fileID: 1073039207}
   anim: {fileID: 1768348285}
   patientExaminationView: {fileID: 1361908123}
+  uiManager: {fileID: 2045791398}
   rb: {fileID: 0}
   moveInput: {x: 0, y: 0}
   targetVelocity: {x: 0, y: 0, z: 0}
@@ -6245,8 +6406,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 27.207, y: -81.728}
-  m_SizeDelta: {x: -54.414, y: 50.087}
+  m_AnchoredPosition: {x: -114.545, y: -91.768}
+  m_SizeDelta: {x: -337.918, y: 70.167}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1821290051
 MonoBehaviour:
@@ -7009,6 +7170,7 @@ GameObject:
   - component: {fileID: 2045791396}
   - component: {fileID: 2045791395}
   - component: {fileID: 2045791394}
+  - component: {fileID: 2045791398}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -7073,7 +7235,7 @@ Canvas:
   m_OverrideSorting: 0
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
-  m_VertexColorAlwaysGammaSpace: 0
+  m_VertexColorAlwaysGammaSpace: 1
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -7103,6 +7265,23 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &2045791398
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2045791393}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22ba16f8723183c4cbe69c9d01c2885d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIManager
+  patientActionPanel: {fileID: 86618504}
+  stationSelectPanel: {fileID: 1402226801}
+  contextPatient: {fileID: 0}
+  contextPlayer: {fileID: 0}
+  contextStations: []
 --- !u!1 &2073766424
 GameObject:
   m_ObjectHideFlags: 0

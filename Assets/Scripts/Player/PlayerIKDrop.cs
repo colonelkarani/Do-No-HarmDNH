@@ -39,7 +39,6 @@ public class PlayerIKDrop : MonoBehaviour
         if (Instance == null) Instance = this;
         else Destroy(this);
 
-        Debug.Log($"PlayerIKDrop.Awake ran on {gameObject.name}, Instance set: {Instance != null}");
     }
 
     /// <summary>

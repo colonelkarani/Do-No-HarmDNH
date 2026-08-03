@@ -7,9 +7,9 @@ public class PatientInteract : MonoBehaviour, IInteractable
     [Header("Hospital Stations")]
     public List<HospitalStation> hospitalStations;
 
-    [Header("UI")]
-    [SerializeField] private StationSelectUI stationSelectUI;
-    [SerializeField] private PatientActionUI patientActionUI;
+     [Header("UI ")]
+    [Tooltip("Drag your Canvas (which has the UIManager) here")]
+    public UIManager uiManager;
 
     [SerializeField] private PlayerController playerController; // we'll cache this
 
@@ -23,16 +23,7 @@ public class PatientInteract : MonoBehaviour, IInteractable
 
         if (playerController == null) return;
 
-        // Show the action panel with both choices
-        if (patientActionUI != null)
-            patientActionUI.Show(patientController, playerController);
-    }
-
-    // This is called from PatientActionUI when "Send to Station" is chosen
-    public void ShowStationSelection()
-    {
-        if (stationSelectUI != null && hospitalStations != null)
-            stationSelectUI.Show(patientController, hospitalStations);
+        uiManager.OpenPatientActions(patientController,playerController);
     }
 
     public string GetInteractPrompt()
