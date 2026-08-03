@@ -12,9 +12,7 @@ public class ExaminingPatientState : IPlayerState
         var controller = stateMachine.PlayerController;
         if (controller.ExamineWasPressedThisFrame())
         {
-            PatientExaminationView.Instance.EndExamination();
-            controller.currentPatientTarget = null;
-            stateMachine.ChangeState(controller.idleState);
+            stateMachine.ChangeState(controller.idleState); // ExitState handles all cleanup below
         }
     }
 
@@ -23,7 +21,9 @@ public class ExaminingPatientState : IPlayerState
 
     public void ExitState(PlayerStateMachine stateMachine)
     {
-        PatientExaminationView.Instance.EndExamination();
-        stateMachine.PlayerController.currentPatientTarget = null;
+        var controller = stateMachine.PlayerController;
+        if (controller.currentPatientTarget != null)
+            PatientExaminationView.Instance.EndExamination(controller.currentPatientTarget.transform);
+        controller.currentPatientTarget = null;
     }
 }

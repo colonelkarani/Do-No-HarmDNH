@@ -10,6 +10,12 @@ public class PatientExamViewpoints : MonoBehaviour
         public Transform cameraPoint;   // hand-placed, opposite the body, already facing in
         public Transform hotspotMarker; // hand-placed on the skin — also the click target
     }
+    public GameObject hotspotContainer; // parent of all HotspotMarker objects — assign in Inspector
+
+private void Awake()
+{
+    if (hotspotContainer != null) hotspotContainer.SetActive(false);
+}
 
     public BodyRegion defaultRegion = BodyRegion.Chest;
     [SerializeField] private List<Viewpoint> viewpoints = new List<Viewpoint>();

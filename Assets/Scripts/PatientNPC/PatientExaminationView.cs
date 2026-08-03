@@ -27,6 +27,10 @@ public class PatientExaminationView : MonoBehaviour
             Debug.LogError($"{patientTransform.name} has no PatientExamViewpoints!");
             return;
         }
+
+    if (currentViewpoints.hotspotContainer != null)
+        currentViewpoints.hotspotContainer.SetActive(true);
+
          var animator = patientTransform.GetComponent<Animator>();
     if (animator != null) animator.speed = 0f; // freeze current pose — sitting/sleeping stays correct, idle sway stops
 
@@ -45,18 +49,18 @@ public class PatientExaminationView : MonoBehaviour
         examCamera.LookAt = vp.hotspotMarker; // WHAT it aims at
     }
 
-    public void EndExamination()
-    {
-         if (currentViewpoints != null)
-        {
-            var animator = currentViewpoints.GetComponent<Animator>();
-            if (animator != null) animator.speed = 1f; // resume
-        }
+    public void EndExamination(Transform patientTransform)
+{
+    if (currentViewpoints != null && currentViewpoints.hotspotContainer != null)
+        currentViewpoints.hotspotContainer.SetActive(false); // hide hotspots on exit
 
-        examCamera.gameObject.SetActive(false);
-        clickHandler.enabled = false;
-        examCamera.Follow = null;
-        examCamera.LookAt = null;
-        currentViewpoints = null;
-    }
+    var animator = patientTransform.GetComponent<Animator>();
+    if (animator != null) animator.speed = 1f; // resume
+
+    examCamera.gameObject.SetActive(false);
+    clickHandler.enabled = false;
+    examCamera.Follow = null;
+    examCamera.LookAt = null;
+    currentViewpoints = null;
+}
 }

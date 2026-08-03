@@ -19,9 +19,9 @@ public class ExamHotspotClickHandler : MonoBehaviour
 
         if (Physics.Raycast(ray, out RaycastHit hit, 10f, hotspotLayer))
         {
-            var hotspot = hit.collider.GetComponent<ExamHotspot>();
+            var hotspot = hit.collider.GetComponentInParent<ExamHotspot>();
             if (hotspot != null)
-                PatientExaminationView.Instance.MoveCameraToRegion(hotspot.region);
+                  hotspot.OnClicked();
         }
     }
 }
