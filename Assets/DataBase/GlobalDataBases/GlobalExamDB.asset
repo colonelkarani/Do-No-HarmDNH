@@ -9,11 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 451e2883e3813eb47bf6daaccf6a72b2, type: 3}
-  m_Name: NewLabPanel
-  m_EditorClassIdentifier: Assembly-CSharp::LabPanelTemplate
-  panelName: 
-  discipline: 0
-  includedComponents:
-  - {fileID: 0}
-  requiredKitItem: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: 1c5baf766d958da4baebe9e2ff6c34e2, type: 3}
+  m_Name: GlobalExamDB
+  m_EditorClassIdentifier: Assembly-CSharp::ExaminationDatabase
+  allExaminations: []

@@ -12,7 +12,7 @@ public class LabPanelTemplate : ScriptableObject
     [Tooltip("Drag all the individual LabTestTemplates that this panel outputs (e.g., WBC, Hb, Plt)")]
     public List<LabTestTemplate> includedComponents = new List<LabTestTemplate>();
 
-    [Header("Logistics")]
-    [Tooltip("What physical item must the doctor be holding to run this test? Links to your ItemData inventory.")]
-    public ItemData requiredKitItem; 
+    [Header("Procedural Checklist")]
+    [Tooltip("List EVERY item the doctor needs for this test. Set the rules for missing items.")]
+    public List<KitRequirement> requiredKitItems = new List<KitRequirement>();
 }

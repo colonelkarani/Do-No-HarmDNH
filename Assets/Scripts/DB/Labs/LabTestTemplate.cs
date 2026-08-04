@@ -33,9 +33,7 @@ public class LabTestTemplate : ScriptableObject
         return defaultRange; // Fallback to default
     }
 
-      [Header("Procedural Checklist")]
-    [Tooltip("List EVERY item the doctor needs for this test. Set the rules for missing items.")]
-    public List<KitRequirement> requiredKitItems = new List<KitRequirement>();
+     
 
 }
 
