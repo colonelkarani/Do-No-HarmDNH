@@ -12,7 +12,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 451e2883e3813eb47bf6daaccf6a72b2, type: 3}
   m_Name: CBC Panel
   m_EditorClassIdentifier: Assembly-CSharp::LabPanelTemplate
-  panelName: 
+  panelName: Complete Blood Count
   discipline: 0
-  includedComponents: []
-  requiredKitItem: {fileID: 0}
+  includedComponents:
+  - {fileID: 11400000, guid: a723317a939580f49b84526e00d0adc2, type: 2}
+  - {fileID: 11400000, guid: 2021cd4a037f8a34eab45b591fe77753, type: 2}
+  - {fileID: 11400000, guid: 408c707566099004b8c7403ef9876fbd, type: 2}
+  - {fileID: 11400000, guid: e01b0f0da6d23cb4ab691a7c0fad27e4, type: 2}
+  - {fileID: 11400000, guid: e1ee30ea6026e8449a3be36b0b367b87, type: 2}
+  - {fileID: 11400000, guid: cb8157a9a0d861245a3470b818b466b7, type: 2}
+  - {fileID: 11400000, guid: cb2000c6e26171c44bca645df86ec923, type: 2}
+  - {fileID: 11400000, guid: bbfcd517b58d8554f922ffed4886c018, type: 2}
+  - {fileID: 11400000, guid: f96170c07eb8c394c83ec988b33c72d5, type: 2}
+  - {fileID: 11400000, guid: 7fb2ef4a179455b4cb54605d954228ea, type: 2}
+  requiredKitItems:
+  - item: {fileID: 0}
+    requirementType: 0

@@ -7,7 +7,12 @@ public class PatientCondition : ScriptableObject
     public string conditionName = "e.g., Case 001 - Abdominal Pain";
     
     [Header("The Answer Key (Hidden from player)")]
-    public DifferentialData trueDiagnosis; 
+    public List<DifferentialData> trueDiagnoses =  new List<DifferentialData>(); 
+
+
+    [Header("The Differential Pool (What the player sees)")]
+    [Tooltip("The pool of likely suspects. The true diagnoses MUST exist somewhere in this list.")]
+    public List<DifferentialData> caseSpecificDifferentials = new List<DifferentialData>();
 
     [Header("Triage")]
     public TriageUrgency urgency = TriageUrgency.Routine;

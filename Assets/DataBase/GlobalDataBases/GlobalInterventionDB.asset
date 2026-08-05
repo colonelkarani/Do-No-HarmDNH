@@ -12,4 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1f255ec5540f93845ac53af928f795b5, type: 3}
   m_Name: GlobalInterventionDB
   m_EditorClassIdentifier: Assembly-CSharp::InterventionDatabase
-  allInterventions: []
+  allInterventions:
+  - {fileID: 0}

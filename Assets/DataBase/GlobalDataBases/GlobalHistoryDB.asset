@@ -12,4 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4f322cea6c2b224f8006b51f91bfccb, type: 3}
   m_Name: GlobalHistoryDB
   m_EditorClassIdentifier: Assembly-CSharp::HistoryQuestionDatabase
-  allQuestions: []
+  allQuestions:
+  - {fileID: 0}

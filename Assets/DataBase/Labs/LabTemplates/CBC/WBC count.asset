@@ -12,13 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f6050d95518c7a4192e15b786f0e810, type: 3}
   m_Name: WBC count
   m_EditorClassIdentifier: Assembly-CSharp::LabTestTemplate
-  testComponentName: RBC Distribution Width
+  testComponentName: WBC Count
   discipline: 0
   defaultRange:
-    Min: 11
-    Max: 15
-  units: '%'
+    Min: 4000
+    Max: 11000
+  units: "/mm\xB3"
   specificRanges: []
-  requiredKitItems:
-  - item: {fileID: 11400000, guid: 19c3a317afbf4a54aa55d3147b499fbb, type: 2}
-    requirementType: 1

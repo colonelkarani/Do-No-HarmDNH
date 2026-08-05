@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: NewPatientCondition
   m_EditorClassIdentifier: Assembly-CSharp::PatientCondition
   conditionName: Case 001 - Acute Abdomen
-  trueDiagnosis: {fileID: 0}
-  urgency: 1
+  trueDiagnoses: []
+  caseSpecificDifferentials: []
+  urgency: 0
   stages: []

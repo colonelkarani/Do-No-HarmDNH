@@ -26,6 +26,7 @@ public class PatientActionUI : MonoBehaviour
         if (titleText != null) titleText.text = $"Actions for {patient.name}";
 
         ClearButtons();
+        CreateButton("History", OnHistorySelected);
         CreateButton("Examine", OnExamineSelected);
         CreateButton("Send to Station", OnSendToStationSelected);
 
@@ -43,6 +44,11 @@ public class PatientActionUI : MonoBehaviour
     {
         if (currentPatient == null || uiManager == null) return;
         uiManager.OpenStationSelect(currentPatient, availableStations);
+    }
+
+    void OnHistorySelected()
+    {
+        Debug.Log("I am now asking the patient's history");
     }
 
     public void Hide()
