@@ -7,9 +7,15 @@ public class HistoryQuestionDatabase : ScriptableObject
     [Tooltip("Master list of all questions across every system")]
     public List<HistoryQuestionTemplate> allQuestions = new List<HistoryQuestionTemplate>();
 
+ /// <summary>
+    /// Returns any question that includes the requested MedicalSystem in its list.
+    /// </summary>
     public List<HistoryQuestionTemplate> GetQuestionsBySystem(MedicalSystem targetSystem)
     {
-        // Returns all questions that match the selected medical system
-        return allQuestions.FindAll(q => q != null && q.system == targetSystem);
-    }  
+        return allQuestions.FindAll(q => 
+            q != null && 
+            q.applicableSystems != null && 
+            q.applicableSystems.Contains(targetSystem)
+        );
+    }
 }

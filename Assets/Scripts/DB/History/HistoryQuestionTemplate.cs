@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public enum HistoryCategory 
 { 
@@ -18,7 +19,8 @@ public class HistoryQuestionTemplate : ScriptableObject
 {
     [Header("Identity")]
     public string questionId; // e.g., "Hx_ChestPain_Onset"
-    public MedicalSystem system;
+    [Tooltip("Add all systems where this question makes clinical sense (e.g., Shortness of Breath -> Cardio + Respiratory)")]
+    public List<MedicalSystem> applicableSystems = new List<MedicalSystem>();
     
     [TextArea(2, 3)]
     [Tooltip("The exact question the player selects to ask the patient")]
