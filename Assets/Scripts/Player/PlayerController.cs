@@ -29,7 +29,7 @@ public class PlayerController : MonoBehaviour
 	[SerializeField] private InputActionReference sprintAction;	
 
     [Header("Interact")]
-    [SerializeField] private float interactRadius = 2f;
+    public float interactRadius = 2f;
     [SerializeField] private LayerMask interactableLayer;
     [SerializeField] private TextMeshProUGUI InteractText;
 
@@ -266,6 +266,7 @@ public void StartExaminingPatient(PatientController patient)
             anim.SetBool("WashHands", washing);
         }
     }
+
 
 //Input Action References
     private void EnableAction(InputActionReference actionRef)

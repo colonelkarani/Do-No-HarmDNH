@@ -40,7 +40,22 @@ public class UIManager : MonoBehaviour
         HideAllPanels();
     }
 
-    public void UpdateUI() => stateMachine?.Tick();
+    public void UpdateUI()
+{
+    stateMachine?.Tick();
+
+    // If a patient-related panel is open and the player walks out of range, close it
+    if (stateMachine.CurrentState != hudState && contextPatient != null && contextPlayer != null)
+    {
+        float sqrDist = (contextPatient.transform.position - contextPlayer.transform.position).sqrMagnitude;
+        float radius = contextPlayer.interactRadius;
+
+        if (sqrDist > radius * radius)
+        {
+            CloseUI();
+        }
+    }
+}
 
     public void OpenPatientActions(PatientController patient, PlayerController player)
     {

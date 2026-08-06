@@ -9,6 +9,12 @@ public class PatientController : MonoBehaviour
     [Header("Animation")]
     [SerializeField] private Animator anim;
 
+        [Header("Case Data")]
+    public PatientCondition condition;
+    public int currentStageIndex = 0;
+
+
+
     [HideInInspector] public HospitalStation station;
      [HideInInspector] public HospitalStation currentStation;
     [HideInInspector] public Rigidbody rb;
@@ -167,4 +173,17 @@ private void OnDestroy()
         if(actionRef!=null)
         {actionRef.action.Disable();}
     }
+    
+// Medical Logic Here
+public DiseaseStage CurrentStage
+{
+    get
+    {
+        if (condition == null || condition.stages == null ||
+            currentStageIndex < 0 || currentStageIndex >= condition.stages.Count)
+            return null;
+        return condition.stages[currentStageIndex];
+    }
+}
+
 }
