@@ -9848,6 +9848,7 @@ MonoBehaviour:
   stationSelectPanel: {fileID: 1402226801}
   historySystemSelectPanel: {fileID: 1859134973}
   historyQuestionSelectPanel: {fileID: 204245476}
+  CameraInputController: {fileID: 1448852034}
   globalHistoryDatabase: {fileID: 11400000, guid: b6b646ad7fc254e40986ef8549cdce54, type: 2}
   contextPatient: {fileID: 0}
   contextPlayer: {fileID: 0}

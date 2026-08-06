@@ -1,4 +1,5 @@
 using UnityEngine;
+using Unity.Cinemachine;
 using System.Collections.Generic;
 
 public class UIManager : MonoBehaviour
@@ -10,6 +11,9 @@ public class UIManager : MonoBehaviour
     public GameObject stationSelectPanel;
     public GameObject historySystemSelectPanel;
     public GameObject historyQuestionSelectPanel;
+
+    [Header("Camera")]
+    public CinemachineInputAxisController CameraInputController;
 
     [Header("Databases")]
     public HistoryQuestionDatabase globalHistoryDatabase;
