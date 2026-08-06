@@ -1332,6 +1332,10 @@ PrefabInstance:
       propertyPath: m_WarningMessage
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: cf234e93dc4e8d74aa9378ba19ead072, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -8143,7 +8147,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   moveSpeed: 4
   currentSpeed: 0
-  acceleration: 12
+  sprintMultiplier: 2
+  acceleration: 10
   rotationSpeed: 8
   cameraTransform: {fileID: 0}
   jumpForce: 6
@@ -8158,6 +8163,7 @@ MonoBehaviour:
   interactAction: {fileID: 1781555164194001046, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   sitAction: {fileID: -239417152937489521, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   examineAction: {fileID: 9139398087800189048, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  sprintAction: {fileID: -7471211009204490832, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   interactRadius: 1
   interactableLayer:
     serializedVersion: 2
@@ -8170,6 +8176,7 @@ MonoBehaviour:
   moveInput: {x: 0, y: 0}
   targetVelocity: {x: 0, y: 0, z: 0}
   jumpBufferCounter: -1
+  isSprinting: 0
   currentPatientTarget: {fileID: 1361908119}
 --- !u!54 &1768348287
 Rigidbody:

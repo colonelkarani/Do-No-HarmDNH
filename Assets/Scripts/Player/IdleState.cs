@@ -2,7 +2,7 @@ public class IdleState : IPlayerState
 {
     public void EnterState(PlayerStateMachine stateMachine)
     {
-
+stateMachine.PlayerController.StopHorizontalMovement();
     }
     public void UpdateState(PlayerStateMachine stateMachine)
     {
@@ -16,6 +16,7 @@ public class IdleState : IPlayerState
     public void FixedUpdateState(PlayerStateMachine stateMachine)
     {
         var controller= stateMachine.PlayerController;
+        //controller.ApplyMovement();
         controller.ApplyJump();
     }
     public void ExitState(PlayerStateMachine stateMachine)

@@ -8,6 +8,7 @@ public class PlayerController : MonoBehaviour
     [Header("Movement")]
     [SerializeField] private float moveSpeed = 4f;
     [SerializeField] private float currentSpeed;
+    [SerializeField] private float sprintMultiplier = 2f;
     [SerializeField] private float acceleration = 12f;
     [SerializeField] private float rotationSpeed = 8f;
     [SerializeField] private Transform cameraTransform;
@@ -25,6 +26,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private InputActionReference interactAction;
 	[SerializeField] private InputActionReference sitAction;	
 	[SerializeField] private InputActionReference examineAction;	
+	[SerializeField] private InputActionReference sprintAction;	
 
     [Header("Interact")]
     [SerializeField] private float interactRadius = 2f;
@@ -45,6 +47,7 @@ public class PlayerController : MonoBehaviour
     [HideInInspector] public Vector2 moveInput;
     [HideInInspector] public Vector3 targetVelocity;
     [HideInInspector] public float jumpBufferCounter = -1f;
+    [HideInInspector] public bool isSprinting;
 
     private readonly Collider[] interactBuffer = new Collider[8];
     private IInteractable cachedInteractable; // avoids querying twice per frame
@@ -85,6 +88,7 @@ public class PlayerController : MonoBehaviour
         EnableAction(interactAction);
     	EnableAction(sitAction);
     	EnableAction(examineAction);
+    	EnableAction(sprintAction);
     }
 
     private void OnDisable()
@@ -94,6 +98,7 @@ public class PlayerController : MonoBehaviour
         DisableAction(interactAction);
 	    DisableAction(sitAction);
 	    DisableAction(examineAction);
+	    DisableAction(sprintAction);
     }
 
     private void Update()
@@ -114,6 +119,10 @@ public class PlayerController : MonoBehaviour
     public void ReadMovementInput()
     {
         moveInput = moveAction != null ? moveAction.action.ReadValue<Vector2>() : Vector2.zero;
+
+        isSprinting = sprintAction!=null && sprintAction.action.IsPressed() &&moveInput.sqrMagnitude > 0.01f;
+        currentSpeed = isSprinting ? moveSpeed * sprintMultiplier : moveSpeed;
+
 
         Vector3 inputDir = new Vector3(moveInput.x, 0f, moveInput.y);
 
@@ -242,6 +251,7 @@ public void StartExaminingPatient(PatientController patient)
     {
         if (anim != null)
             anim.SetFloat("Speed", moveInput.magnitude);
+            anim.SetBool("Sprint", isSprinting);
     }
     public bool SetSitAnimation(bool sitting)
     {
