@@ -48,7 +48,8 @@ public class PatientActionUI : MonoBehaviour
 
     void OnHistorySelected()
     {
-        Debug.Log("I am now asking the patient's history");
+        if (currentPatient == null || uiManager == null) return;
+        uiManager.OpenHistorySystems(currentPatient);
     }
 
     public void Hide()

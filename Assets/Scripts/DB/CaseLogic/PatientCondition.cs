@@ -77,6 +77,10 @@ public class HistoryClue
 {
     [Tooltip("LINK: Which question from the global list is positive for THIS patient?")]
     public HistoryQuestionTemplate questionTemplate;
+
+    [TextArea(2, 3)]
+    [Tooltip("What THIS specific patient says when asked this question")]
+    public string patientAnswerText;
     
     [Tooltip("Is this a critical red-flag symptom that heavily points to the true diagnosis?")]
     public bool isCriticalRedFlag = false;

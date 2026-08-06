@@ -8,24 +8,35 @@ public class UIManager : MonoBehaviour
     [Header("UI Panels")]
     public GameObject patientActionPanel;
     public GameObject stationSelectPanel;
+    public GameObject historySystemSelectPanel;
+    public GameObject historyQuestionSelectPanel;
+
+    [Header("Databases")]
+    public HistoryQuestionDatabase globalHistoryDatabase;
 
     // Context data — set right before a transition, read by EnterState
     [HideInInspector] public PatientController contextPatient;
     [HideInInspector] public PlayerController contextPlayer;
     [HideInInspector] public List<HospitalStation> contextStations;
+    [HideInInspector] public MedicalSystem contextSystem;
 
     // Cached states — same pattern as PlayerController/PatientController
     public HUDState hudState { get; private set; }
     public PatientActionUIState patientActionUIState { get; private set; }
     public StationSelectUIState stationSelectUIState { get; private set; }
+    public HistorySystemSelectUIState historySystemSelectUIState { get; private set; }
+    public HistoryQuestionSelectUIState historyQuestionSelectUIState { get; private set; }
 
     private void Awake()
     {
         hudState = new HUDState();
         patientActionUIState = new PatientActionUIState();
         stationSelectUIState = new StationSelectUIState();
+        historySystemSelectUIState = new HistorySystemSelectUIState();
+        historyQuestionSelectUIState = new HistoryQuestionSelectUIState();
 
         stateMachine = new UIStateMachine(this, hudState);
+
         HideAllPanels();
     }
 
@@ -45,6 +56,18 @@ public class UIManager : MonoBehaviour
         stateMachine.ChangeState(stationSelectUIState);
     }
 
+    public void OpenHistorySystems(PatientController patient)
+    {
+        contextPatient = patient;
+        stateMachine.ChangeState(historySystemSelectUIState);
+    }
+
+    public void OpenHistoryQuestions(PatientController patient, MedicalSystem system)
+    {
+        contextPatient = patient;
+        contextSystem = system; // Save the chosen system to context
+        stateMachine.ChangeState(historyQuestionSelectUIState);
+    }
 
     public void GoBack() => stateMachine.GoBack();
     public void CloseUI() => stateMachine.GoToRoot(hudState);
@@ -53,5 +76,7 @@ public class UIManager : MonoBehaviour
     {
         if (patientActionPanel != null) patientActionPanel.SetActive(false);
         if (stationSelectPanel != null) stationSelectPanel.SetActive(false);
+        if (historySystemSelectPanel != null) historySystemSelectPanel.SetActive(false);
+        if (historyQuestionSelectPanel != null) historyQuestionSelectPanel.SetActive(false);
     }
 }

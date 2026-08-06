@@ -18,13 +18,22 @@ public class HistoryQuestionTemplate : ScriptableObject
 {
     [Header("Identity")]
     public string questionId; // e.g., "Hx_ChestPain_Onset"
-    public HistoryCategory category;
+    public MedicalSystem system;
     
     [TextArea(2, 3)]
     [Tooltip("The exact question the player selects to ask the patient")]
     public string questionText; // e.g., "When did the chest pain start?"
 
-    [Header("Hyper-Realistic Details")]
-    [Tooltip("If this is a follow-up question, it only appears if the patient answered a specific way to a previous question. Leave blank if it's a primary question.")]
-    public string conditionalTriggerId; 
+   [Header("Default Response")]
+    [TextArea(2, 3)]
+    [Tooltip("What the patient says if this symptom is NOT present in their case")]
+    public string defaultNegativeAnswer = "No, I've been breathing fine."; 
+
+   
+[Header("Nested / Follow-Up Rules")]
+    [Tooltip("Leave empty for top-level questions. Drag the parent question here for follow-ups.")]
+    public HistoryQuestionTemplate parentQuestionRequirement;
+
+    [Tooltip("If true, this follow-up ONLY unlocks if the parent question returned a POSITIVE finding (not a standard negative response).")]
+    public bool requiresPositiveParentAnswer = true;
 }
