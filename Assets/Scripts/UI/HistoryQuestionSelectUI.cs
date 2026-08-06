@@ -9,11 +9,10 @@ public class HistoryQuestionSelectUI : MonoBehaviour
     [SerializeField] private GameObject panelRoot;
     [SerializeField] private Transform buttonContainer;
     [SerializeField] private GameObject buttonPrefab;
-    [SerializeField] private GameObject answerTextPrefab; // plain TMP text, no button
+    [SerializeField] private GameObject answerEntryPrefab;
     [SerializeField] private TextMeshProUGUI titleText;
 
     [Header("Indentation")]
-    [Tooltip("Pixels of TMP rich-text indent per nesting level (question -> answer -> follow-up)")]
     [SerializeField] private int indentPerLevelPx = 24;
 
     private PatientController currentPatient;
@@ -38,8 +37,7 @@ public class HistoryQuestionSelectUI : MonoBehaviour
         foreach (HistoryQuestionTemplate question in questions)
         {
             if (question == null) continue;
-            // Only show top-level questions up front — follow-ups reveal after their parent is answered
-            if (question.parentQuestionRequirement != null) continue;
+            if (question.parentQuestionRequirement != null) continue; // top-level only up front
 
             SpawnQuestionButton(question, 0, -1);
         }
@@ -59,12 +57,18 @@ public class HistoryQuestionSelectUI : MonoBehaviour
 
         Button btn = buttonObj.GetComponent<Button>();
         btn.onClick.RemoveAllListeners();
-        btn.onClick.AddListener(() => OnQuestionChosen(question, buttonObj, indentLevel, btn));
+        btn.onClick.AddListener(() => AskQuestion(question, buttonObj, indentLevel, btn, false));
+
+        bool alreadyAsked = PlayerTabletHistory.Instance != null && PlayerTabletHistory.Instance.WasAsked(currentPatient, question);
+        if (alreadyAsked)
+        {
+            // Replay: reconstruct the answer + follow-ups + saved button state without re-saving anything
+            AskQuestion(question, buttonObj, indentLevel, btn, true);
+        }
     }
 
-    private void OnQuestionChosen(HistoryQuestionTemplate question, GameObject buttonObj, int indentLevel, Button btn)
+    private void AskQuestion(HistoryQuestionTemplate question, GameObject buttonObj, int indentLevel, Button btn, bool isReplay)
     {
-        // stop double-asking the same question
         btn.interactable = false;
 
         // 1. Resolve this patient's answer from their current stage
@@ -82,15 +86,58 @@ public class HistoryQuestionSelectUI : MonoBehaviour
             }
         }
 
-        // 2. Drop the answer in directly below the question button
-        GameObject answerObj = Instantiate(answerTextPrefab, buttonContainer);
+        if (!isReplay && PlayerTabletHistory.Instance != null)
+            PlayerTabletHistory.Instance.MarkAsked(currentPatient, question);
+
+        // 2. Drop the answer entry (text + save buttons) below the question
+        GameObject answerObj = Instantiate(answerEntryPrefab, buttonContainer);
         answerObj.transform.SetSiblingIndex(buttonObj.transform.GetSiblingIndex() + 1);
 
         TextMeshProUGUI answerLabel = answerObj.GetComponentInChildren<TextMeshProUGUI>();
         if (answerLabel != null)
             answerLabel.text = $"<indent={(indentLevel + 1) * indentPerLevelPx}px><i>{answerText}</i>";
 
-        // 3. Spawn follow-up questions right after the answer
+        Transform buttonHolder = answerObj.transform.Find("ButtonContainer");
+        Button addPositiveBtn = buttonHolder != null ? buttonHolder.Find("AddPositiveBtn")?.GetComponent<Button>() : null;
+        Button addNegativeBtn = buttonHolder != null ? buttonHolder.Find("AddNegativeBtn")?.GetComponent<Button>() : null;
+
+        string capturedQuestionText = question.questionText;
+        string capturedAnswerText = answerText;
+
+        // Restore any prior save state (for replay) or start fresh (for a live click)
+        TabletHistoryEntry savedEntry = PlayerTabletHistory.Instance != null
+            ? PlayerTabletHistory.Instance.GetEntryFor(currentPatient, question)
+            : null;
+
+        if (savedEntry != null)
+        {
+            if (addPositiveBtn != null) addPositiveBtn.interactable = !savedEntry.isPositive;
+            if (addNegativeBtn != null) addNegativeBtn.interactable = savedEntry.isPositive;
+        }
+
+        if (addPositiveBtn != null)
+        {
+            addPositiveBtn.onClick.RemoveAllListeners();
+            addPositiveBtn.onClick.AddListener(() =>
+            {
+                savedEntry = PlayerTabletHistory.Instance?.SetEntry(currentPatient, question, savedEntry, capturedQuestionText, capturedAnswerText, true);
+                addPositiveBtn.interactable = false;
+                if (addNegativeBtn != null) addNegativeBtn.interactable = true;
+            });
+        }
+
+        if (addNegativeBtn != null)
+        {
+            addNegativeBtn.onClick.RemoveAllListeners();
+            addNegativeBtn.onClick.AddListener(() =>
+            {
+                savedEntry = PlayerTabletHistory.Instance?.SetEntry(currentPatient, question, savedEntry, capturedQuestionText, capturedAnswerText, false);
+                addNegativeBtn.interactable = false;
+                if (addPositiveBtn != null) addPositiveBtn.interactable = true;
+            });
+        }
+
+        // 3. Spawn follow-up questions right after the answer (each recursively replays too)
         if (uiManager != null && uiManager.globalHistoryDatabase != null)
         {
             List<HistoryQuestionTemplate> followUps = uiManager.globalHistoryDatabase.allQuestions.FindAll(q =>

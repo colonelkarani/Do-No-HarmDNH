@@ -583,7 +583,7 @@ MonoBehaviour:
   panelRoot: {fileID: 204245476}
   buttonContainer: {fileID: 1174651971}
   buttonPrefab: {fileID: 7072562858989682312, guid: 164345702611f0a45b510420f504979e, type: 3}
-  answerTextPrefab: {fileID: 5608008377114595572, guid: 734a080e520eb1f4483a4f7ba7ff62f6, type: 3}
+  answerEntryPrefab: {fileID: 5903143557190263329, guid: af93f98e53c978948932ec287bba624d, type: 3}
   titleText: {fileID: 1978373481}
   indentPerLevelPx: 24
 --- !u!114 &204245478
@@ -9736,6 +9736,7 @@ GameObject:
   - component: {fileID: 2045791395}
   - component: {fileID: 2045791394}
   - component: {fileID: 2045791398}
+  - component: {fileID: 2045791399}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -9854,6 +9855,21 @@ MonoBehaviour:
   contextPlayer: {fileID: 0}
   contextStations: []
   contextSystem: 0
+--- !u!114 &2045791399
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2045791393}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d59a1d29822081a4f8f45a5d1ee1bbcb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerTabletHistory
+  viewLogAction: {fileID: -1214256432153604741, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  importantPositives: []
+  importantNegatives: []
 --- !u!1 &2065244105
 GameObject:
   m_ObjectHideFlags: 0
