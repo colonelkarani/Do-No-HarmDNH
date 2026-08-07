@@ -12,6 +12,9 @@ public class UIManager : MonoBehaviour
     public GameObject historySystemSelectPanel;
     public GameObject historyQuestionSelectPanel;
 
+    [Header("Examination Checkboxes")]
+    public List<GameObject> ExaminationBoxes = new List<GameObject>();
+
     [Header("Camera")]
     public CinemachineInputAxisController CameraInputController;
 
@@ -42,6 +45,7 @@ public class UIManager : MonoBehaviour
         stateMachine = new UIStateMachine(this, hudState);
 
         HideAllPanels();
+       //ExaminationIconsToggle(false);
     }
 
     public void UpdateUI()
@@ -97,5 +101,32 @@ public class UIManager : MonoBehaviour
         if (stationSelectPanel != null) stationSelectPanel.SetActive(false);
         if (historySystemSelectPanel != null) historySystemSelectPanel.SetActive(false);
         if (historyQuestionSelectPanel != null) historyQuestionSelectPanel.SetActive(false);
+    }
+
+    public void ExaminationIconsToggle(bool isOpened)
+    {
+    //     if (isOpened)
+    //     {
+    //         foreach (GameObject examinationIcon in ExaminationBoxes)
+    //         {
+    //             examinationIcon.SetActive(isOpened);
+    //         }
+    //     }
+    //     else
+    //     {
+    //         foreach (GameObject examinationIcon in ExaminationBoxes)
+    //         {
+    //             examinationIcon.SetActive(isOpened);
+    //         }
+    //     }
+    // }
+    if (isOpened)
+    {
+            Debug.Log("I am toggling examination ON");
+        
+    }else
+        {
+            Debug.Log("I am toggling examination off");
+        }
     }
 }

@@ -9,6 +9,8 @@ public class PatientExaminationView : MonoBehaviour
     [SerializeField] private CinemachineCamera examCamera;
     [SerializeField] private ExamHotspotClickHandler clickHandler;
 
+    [SerializeField] private UIManager uIManager;
+
     private PatientExamViewpoints currentViewpoints;
 
     private void Awake()
@@ -38,6 +40,7 @@ public class PatientExaminationView : MonoBehaviour
         examCamera.gameObject.SetActive(true);
         clickHandler.enabled = true;
         MoveCameraToRegion(currentViewpoints.defaultRegion);
+        uIManager.ExaminationIconsToggle(true);
     }
 
     public void MoveCameraToRegion(BodyRegion region)
@@ -62,5 +65,9 @@ public class PatientExaminationView : MonoBehaviour
     examCamera.Follow = null;
     examCamera.LookAt = null;
     currentViewpoints = null;
+
+    uIManager.ExaminationIconsToggle(false);
+
 }
+
 }
