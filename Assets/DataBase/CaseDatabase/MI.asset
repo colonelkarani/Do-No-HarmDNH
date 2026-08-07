@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1cb7dbcd66beb9b439f0c9b9c0ab84b4, type: 3}
-  m_Name: NewPatientCondition
+  m_Name: MI
   m_EditorClassIdentifier: Assembly-CSharp::PatientCondition
   conditionName: Case 001 - Acute Abdomen
   trueDiagnoses: []

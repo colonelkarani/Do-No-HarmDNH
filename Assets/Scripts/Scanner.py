@@ -1,5 +1,8 @@
+import sys
 import os
 from pathlib import Path
+
+sys.stdout.reconfigure(encoding='utf-8')
 
 def generate_directory_tree(start_dir, max_depth=3):
     """
@@ -31,5 +34,5 @@ def generate_directory_tree(start_dir, max_depth=3):
                 print(f"{file_indent}📄 {file}")
 
 # Change '.' to a specific folder path if you don't want to scan the current directory
-target_directory = '.' 
+target_directory = '../' 
 generate_directory_tree(target_directory, max_depth=3)
