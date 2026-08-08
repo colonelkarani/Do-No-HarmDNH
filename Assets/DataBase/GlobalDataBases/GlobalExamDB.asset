@@ -12,4 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c5baf766d958da4baebe9e2ff6c34e2, type: 3}
   m_Name: GlobalExamDB
   m_EditorClassIdentifier: Assembly-CSharp::ExaminationDatabase
-  allExaminations: []
+  allExaminations:
+  - {fileID: 0}

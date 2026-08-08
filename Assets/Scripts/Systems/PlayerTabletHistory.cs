@@ -7,9 +7,6 @@ public class PlayerTabletHistory : MonoBehaviour
 {
     public static PlayerTabletHistory Instance { get; private set; }
 
-    [Header("Input")]
-    [SerializeField] private InputActionReference viewLogAction; // bind to Tab
-
     private Dictionary<PatientController, PatientTabletRecord> patientRecords = new Dictionary<PatientController, PatientTabletRecord>();
 
     private void Awake()
@@ -18,21 +15,6 @@ public class PlayerTabletHistory : MonoBehaviour
         else { Destroy(gameObject); return; }
     }
 
-    private void OnEnable()
-    {
-        if (viewLogAction != null) viewLogAction.action.Enable();
-    }
-
-    private void OnDisable()
-    {
-        if (viewLogAction != null) viewLogAction.action.Disable();
-    }
-
-    private void Update()
-    {
-        if (viewLogAction != null && viewLogAction.action.WasPressedThisFrame())
-            LogHistory();
-    }
 
     public PatientTabletRecord GetOrCreateRecord(PatientController patient)
     {

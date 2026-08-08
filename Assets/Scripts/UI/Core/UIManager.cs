@@ -12,6 +12,11 @@ public class UIManager : MonoBehaviour
     public GameObject historySystemSelectPanel;
     public GameObject historyQuestionSelectPanel;
 
+    [Header("Examination Panels")]
+    public GameObject examSystemSelectPanel;
+    public GameObject examTypeSelectPanel;
+    public GameObject examSiteSelectPanel;
+
     [Header("Examination Checkboxes")]
     public List<GameObject> ExaminationBoxes = new List<GameObject>();
 
@@ -20,19 +25,24 @@ public class UIManager : MonoBehaviour
 
     [Header("Databases")]
     public HistoryQuestionDatabase globalHistoryDatabase;
+    public ExaminationDatabase globalExamDatabase;
 
     // Context data — set right before a transition, read by EnterState
     [HideInInspector] public PatientController contextPatient;
     [HideInInspector] public PlayerController contextPlayer;
     [HideInInspector] public List<HospitalStation> contextStations;
     [HideInInspector] public MedicalSystem contextSystem;
+    [HideInInspector] public ExamType contextExamType;
 
-    // Cached states — same pattern as PlayerController/PatientController
+    // Cached states
     public HUDState hudState { get; private set; }
     public PatientActionUIState patientActionUIState { get; private set; }
     public StationSelectUIState stationSelectUIState { get; private set; }
     public HistorySystemSelectUIState historySystemSelectUIState { get; private set; }
     public HistoryQuestionSelectUIState historyQuestionSelectUIState { get; private set; }
+    public ExamSystemSelectUIState examSystemSelectUIState { get; private set; }
+    public ExamTypeSelectUIState examTypeSelectUIState { get; private set; }
+    public ExamSiteSelectUIState examSiteSelectUIState { get; private set; }
 
     private void Awake()
     {
@@ -41,29 +51,30 @@ public class UIManager : MonoBehaviour
         stationSelectUIState = new StationSelectUIState();
         historySystemSelectUIState = new HistorySystemSelectUIState();
         historyQuestionSelectUIState = new HistoryQuestionSelectUIState();
+        examSystemSelectUIState = new ExamSystemSelectUIState();
+        examTypeSelectUIState = new ExamTypeSelectUIState();
+        examSiteSelectUIState = new ExamSiteSelectUIState();
 
         stateMachine = new UIStateMachine(this, hudState);
 
         HideAllPanels();
-       //ExaminationIconsToggle(false);
     }
 
     public void UpdateUI()
-{
-    stateMachine?.Tick();
-
-    // If a patient-related panel is open and the player walks out of range, close it
-    if (stateMachine.CurrentState != hudState && contextPatient != null && contextPlayer != null)
     {
-        float sqrDist = (contextPatient.transform.position - contextPlayer.transform.position).sqrMagnitude;
-        float radius = contextPlayer.interactRadius;
+        stateMachine?.Tick();
 
-        if (sqrDist > radius * radius)
+        if (stateMachine.CurrentState != hudState && contextPatient != null && contextPlayer != null)
         {
-            CloseUI();
+            float sqrDist = (contextPatient.transform.position - contextPlayer.transform.position).sqrMagnitude;
+            float radius = contextPlayer.interactRadius;
+
+            if (sqrDist > radius * radius)
+            {
+                CloseUI();
+            }
         }
     }
-}
 
     public void OpenPatientActions(PatientController patient, PlayerController player)
     {
@@ -88,8 +99,30 @@ public class UIManager : MonoBehaviour
     public void OpenHistoryQuestions(PatientController patient, MedicalSystem system)
     {
         contextPatient = patient;
-        contextSystem = system; // Save the chosen system to context
+        contextSystem = system;
         stateMachine.ChangeState(historyQuestionSelectUIState);
+    }
+
+    // === NEW: Examination chart flow ===
+    public void OpenExamSystems(PatientController patient)
+    {
+        contextPatient = patient;
+        stateMachine.ChangeState(examSystemSelectUIState);
+    }
+
+    public void OpenExamTypes(PatientController patient, MedicalSystem system)
+    {
+        contextPatient = patient;
+        contextSystem = system;
+        stateMachine.ChangeState(examTypeSelectUIState);
+    }
+
+    public void OpenExamSites(PatientController patient, MedicalSystem system, ExamType type)
+    {
+        contextPatient = patient;
+        contextSystem = system;
+        contextExamType = type;
+        stateMachine.ChangeState(examSiteSelectUIState);
     }
 
     public void GoBack() => stateMachine.GoBack();
@@ -101,32 +134,13 @@ public class UIManager : MonoBehaviour
         if (stationSelectPanel != null) stationSelectPanel.SetActive(false);
         if (historySystemSelectPanel != null) historySystemSelectPanel.SetActive(false);
         if (historyQuestionSelectPanel != null) historyQuestionSelectPanel.SetActive(false);
+        if (examSystemSelectPanel != null) examSystemSelectPanel.SetActive(false);
+        if (examTypeSelectPanel != null) examTypeSelectPanel.SetActive(false);
+        if (examSiteSelectPanel != null) examSiteSelectPanel.SetActive(false);
     }
 
     public void ExaminationIconsToggle(bool isOpened)
     {
-    //     if (isOpened)
-    //     {
-    //         foreach (GameObject examinationIcon in ExaminationBoxes)
-    //         {
-    //             examinationIcon.SetActive(isOpened);
-    //         }
-    //     }
-    //     else
-    //     {
-    //         foreach (GameObject examinationIcon in ExaminationBoxes)
-    //         {
-    //             examinationIcon.SetActive(isOpened);
-    //         }
-    //     }
-    // }
-    if (isOpened)
-    {
-            Debug.Log("I am toggling examination ON");
-        
-    }else
-        {
-            Debug.Log("I am toggling examination off");
-        }
+        Debug.Log(isOpened ? "I am toggling examination ON" : "I am toggling examination off");
     }
 }

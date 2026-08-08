@@ -4,18 +4,22 @@ using UnityEngine;
 public class ExaminationTemplate : ScriptableObject
 {
     [Header("Identity")]
-    public string findingName; // e.g., "Left Lower Lobe Crackles", "McBurney's Tenderness"
+    [Tooltip("e.g. 'Aortic Area', 'McBurney's Point', 'Costovertebral Angle'")]
     public MedicalSystem system;
-    public ExamType examType; // Inspection, Palpation, Auscultation, Percussion
-    
+    public ExamType examType; // Inspection, Palpation, Auscultation, Percussion — this is your grouping axis
     [Tooltip("Be hyper-specific: 'Left 5th Intercostal Space Midclavicular Line'")]
     public string specificBodyPart;
 
     [Header("Requirements")]
-    [Tooltip("What tool must the player be HOLDING to perform this exam? ")]
-    public ItemData requiredTool; // Stethoscope, Penlight, Ophthalmoscope, etc.
+    [Tooltip("What tool must the player be HOLDING to perform this exam?")]
+    public ItemData requiredTool;
 
     [Header("Examination Nuance")]
     public ExamCondition conditionModifier = ExamCondition.AlwaysPresent;
     public ExamAction requiredAction = ExamAction.None;
+
+    [Header("Default Response")]
+    [TextArea(2, 3)]
+    [Tooltip("What the player sees/hears if THIS patient's case doesn't override it")]
+    public string defaultNegativeFinding = "No abnormality detected.";
 }

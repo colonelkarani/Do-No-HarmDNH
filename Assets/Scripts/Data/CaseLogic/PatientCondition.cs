@@ -89,9 +89,13 @@ public class HistoryClue
 [System.Serializable]
 public class ExaminationClue
 {
-    public ExaminationTemplate examTemplate; // NEW!
-    
-    [TextArea(3, 5)] public string findingText;
+    [Tooltip("LINK: which site from the global list is positive for THIS patient?")]
+    public ExaminationTemplate examTemplate;
+
+    [TextArea(3, 5)]
+    [Tooltip("What THIS specific patient shows/sounds like at this site")]
+    public string positiveFindingText;
+
     public bool isCriticalFinding = false;
 
     [Header("Audio")]
@@ -99,12 +103,6 @@ public class ExaminationClue
 
     [Header("Visual Evidence")]
     public Sprite visualEvidence;
-
-
-    [Header("Examination Nuance")]
-    public ExamCondition conditionModifier = ExamCondition.AlwaysPresent;
-    [Tooltip("What must the doctor DO to reveal this finding?")]
-    public ExamAction requiredAction = ExamAction.None;
 }
 
 // =========================================================================

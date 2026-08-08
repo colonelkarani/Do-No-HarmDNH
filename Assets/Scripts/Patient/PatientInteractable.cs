@@ -10,6 +10,7 @@ public class PatientInteract : MonoBehaviour, IInteractable
      [Header("UI ")]
     [Tooltip("Drag your Canvas (which has the UIManager) here")]
     public UIManager uiManager;
+    [SerializeField] private TabletViewer tabletViewer;
 
     [SerializeField] private PlayerController playerController; // we'll cache this
 
@@ -24,6 +25,7 @@ public class PatientInteract : MonoBehaviour, IInteractable
         if (playerController == null) return;
 
         uiManager.OpenPatientActions(patientController,playerController);
+        tabletViewer?.SetTarget(patientController);
     }
 
     public string GetInteractPrompt()

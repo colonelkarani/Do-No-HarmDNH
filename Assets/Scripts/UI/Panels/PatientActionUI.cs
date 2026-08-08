@@ -27,7 +27,8 @@ public class PatientActionUI : MonoBehaviour
 
         ClearButtons();
         CreateButton("History", OnHistorySelected);
-        CreateButton("Examine", OnExamineSelected);
+        CreateButton("Examine (bedside)", OnExamineSelected);
+        CreateButton("Examination Chart", OnExamChartSelected); 
         CreateButton("Send to Station", OnSendToStationSelected);
 
         panelRoot.SetActive(true);
@@ -50,6 +51,12 @@ public class PatientActionUI : MonoBehaviour
     {
         if (currentPatient == null || uiManager == null) return;
         uiManager.OpenHistorySystems(currentPatient);
+    }
+
+    void OnExamChartSelected()
+    {
+        if (currentPatient == null || uiManager == null) return;
+        uiManager.OpenExamSystems(currentPatient);
     }
 
     public void Hide()
