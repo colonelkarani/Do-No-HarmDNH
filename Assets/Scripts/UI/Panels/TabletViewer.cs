@@ -57,11 +57,13 @@ public class TabletViewer : MonoBehaviour
         {
             sb.AppendLine("<b>History — Important Positives</b>");
             foreach (var e in histRecord.importantPositives)
-                sb.AppendLine($"  {e.questionText}: {e.answerText}");
+                sb.AppendLine($"{e.answerText}");
+               // sb.AppendLine($"  {e.questionText}: {e.answerText}");
 
             sb.AppendLine("\n<b>History — Negatives</b>");
             foreach (var e in histRecord.generalFindings)
-                sb.AppendLine($"  {e.questionText}: {e.answerText}");
+                //sb.AppendLine($"  {e.questionText}: {e.answerText}");
+                sb.AppendLine($"{e.answerText}");
         }
 
         var examRecord = PlayerTabletExam.Instance?.GetOrCreateRecord(currentTarget);

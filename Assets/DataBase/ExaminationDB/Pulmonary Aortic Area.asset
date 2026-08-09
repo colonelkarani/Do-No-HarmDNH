@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ExaminationTemplate
   system: 0
   examType: 1
-  specificBodyPart: Left Lower Sternal border
+  specificBodyPart: Pulmonary Aortic Valve
   requiredTool: {fileID: 0}
   conditionModifier: 0
   requiredAction: 0

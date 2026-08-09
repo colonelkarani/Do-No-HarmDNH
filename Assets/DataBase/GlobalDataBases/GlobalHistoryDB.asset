@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HistoryQuestionDatabase
   allQuestions:
   - {fileID: 11400000, guid: 3e1c3bbe1d8772541a845b512c5cc971, type: 2}
-  - {fileID: 11400000, guid: 32c034b5868a8ee479f8a6b250233b09, type: 2}
   - {fileID: 11400000, guid: 41969de0c68392b42b0ce98042951414, type: 2}
+  - {fileID: 11400000, guid: 32c034b5868a8ee479f8a6b250233b09, type: 2}
   - {fileID: 11400000, guid: c208f926351718a449b39f6e78dec168, type: 2}
+  - {fileID: 11400000, guid: efe300c2680221c449f3fea12c8f7683, type: 2}
+  - {fileID: 11400000, guid: 3f37b62f471180d4d9b9bad71d2b0521, type: 2}

@@ -13,7 +13,38 @@ MonoBehaviour:
   m_Name: MI
   m_EditorClassIdentifier: Assembly-CSharp::PatientCondition
   conditionName: Case 001 - Acute Abdomen
-  trueDiagnoses: []
-  caseSpecificDifferentials: []
+  trueDiagnoses:
+  - {fileID: 0}
+  caseSpecificDifferentials:
+  - {fileID: 0}
   urgency: 0
-  stages: []
+  stages:
+  - stageName: 
+    isHealedEndState: 0
+    isFatalEndState: 0
+    durationInSeconds: 0
+    progressionType: 0
+    triggerHeartRateThreshold: 0
+    triggerSystolicBPThreshold: 0
+    heartRate: 0
+    systolicBP: 0
+    diastolicBP: 0
+    oxygenSaturation: 0
+    temperature: 0
+    respiratoryRate: 0
+    heartRateVariance: 0
+    bpVariance: 0
+    spo2Variance: 0
+    tempVariance: 0
+    rrVariance: 0
+    historyClues:
+    - questionTemplate: {fileID: 11400000, guid: efe300c2680221c449f3fea12c8f7683, type: 2}
+      patientAnswerText: Yes I am feeling pain.
+      isCriticalRedFlag: 0
+    - questionTemplate: {fileID: 11400000, guid: efe300c2680221c449f3fea12c8f7683, type: 2}
+      patientAnswerText: Yes I am feeling pain.
+      isCriticalRedFlag: 0
+    examinationClues: []
+    labResults: []
+    panelResults: []
+    availableInterventions: []
