@@ -42,5 +42,5 @@ public static class LabSampleCollector
         PlayerLabOrders.Instance?.MarkOrdered(patient, panel);
         inventory.NotifyInventoryChanged();
         return true;
-    }
+    } 
 }
