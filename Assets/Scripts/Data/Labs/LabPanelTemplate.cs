@@ -7,6 +7,10 @@ public class LabPanelTemplate : ScriptableObject
     [Header("Panel Identity")]
     public string panelName; // e.g., "Complete Blood Count (CBC)", "Urinalysis"
     public LabDiscipline discipline;
+
+[Header("Sample Requirements")]
+[Tooltip("What kind of sample must be collected to run this panel")]
+public SampleSourceType requiredSampleSource;
     
     [Header("What's Inside This Panel?")]
     [Tooltip("Drag all the individual LabTestTemplates that this panel outputs (e.g., WBC, Hb, Plt)")]

@@ -121,3 +121,23 @@ public enum BodyRegion
     LeftArm, 
     RightArm 
 }
+
+public enum SampleSourceType
+{
+    VenousBlood,
+    ArterialBlood,
+    Urine,
+    Sputum,
+    Stool,
+    CSF,
+    Swab,
+    Other
+}
+
+public enum SampleState
+{
+    Collected,
+    Processing,
+    Processed,
+    Contaminated // e.g. wrong tube, no gloves, dropped — future hook
+}

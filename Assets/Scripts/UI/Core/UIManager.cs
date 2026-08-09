@@ -23,9 +23,13 @@ public class UIManager : MonoBehaviour
     [Header("Camera")]
     public CinemachineInputAxisController CameraInputController;
 
+    [Header("Investigation Panels")]
+    public GameObject investigationsSelectPanel;
+
     [Header("Databases")]
     public HistoryQuestionDatabase globalHistoryDatabase;
     public ExaminationDatabase globalExamDatabase;
+    public LabPanelDatabase globalLabPanelDatabase;
 
     // Context data — set right before a transition, read by EnterState
     [HideInInspector] public PatientController contextPatient;
@@ -33,6 +37,7 @@ public class UIManager : MonoBehaviour
     [HideInInspector] public List<HospitalStation> contextStations;
     [HideInInspector] public MedicalSystem contextSystem;
     [HideInInspector] public ExamType contextExamType;
+    [HideInInspector] public PlayerInventory contextPlayerInventory;
 
     // Cached states
     public HUDState hudState { get; private set; }
@@ -43,6 +48,7 @@ public class UIManager : MonoBehaviour
     public ExamSystemSelectUIState examSystemSelectUIState { get; private set; }
     public ExamTypeSelectUIState examTypeSelectUIState { get; private set; }
     public ExamSiteSelectUIState examSiteSelectUIState { get; private set; }
+    public InvestigationsSelectUIState investigationsSelectUIState { get; private set; }
 
     private void Awake()
     {
@@ -54,6 +60,7 @@ public class UIManager : MonoBehaviour
         examSystemSelectUIState = new ExamSystemSelectUIState();
         examTypeSelectUIState = new ExamTypeSelectUIState();
         examSiteSelectUIState = new ExamSiteSelectUIState();
+        investigationsSelectUIState = new InvestigationsSelectUIState();
 
         stateMachine = new UIStateMachine(this, hudState);
 
@@ -125,6 +132,13 @@ public class UIManager : MonoBehaviour
         stateMachine.ChangeState(examSiteSelectUIState);
     }
 
+    public void OpenInvestigations(PatientController patient, PlayerInventory inventory)
+    {
+        contextPatient = patient;
+        contextPlayerInventory = inventory;
+        stateMachine.ChangeState(investigationsSelectUIState);
+    }
+
     public void GoBack() => stateMachine.GoBack();
     public void CloseUI() => stateMachine.GoToRoot(hudState);
 
@@ -137,6 +151,7 @@ public class UIManager : MonoBehaviour
         if (examSystemSelectPanel != null) examSystemSelectPanel.SetActive(false);
         if (examTypeSelectPanel != null) examTypeSelectPanel.SetActive(false);
         if (examSiteSelectPanel != null) examSiteSelectPanel.SetActive(false);
+        if (investigationsSelectPanel != null) investigationsSelectPanel.SetActive(false);
     }
 
     public void ExaminationIconsToggle(bool isOpened)

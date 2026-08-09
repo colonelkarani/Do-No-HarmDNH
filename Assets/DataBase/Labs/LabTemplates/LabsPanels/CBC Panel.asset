@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LabPanelTemplate
   panelName: Complete Blood Count
   discipline: 0
+  requiredSampleSource: 0
   includedComponents:
   - {fileID: 11400000, guid: a723317a939580f49b84526e00d0adc2, type: 2}
   - {fileID: 11400000, guid: 2021cd4a037f8a34eab45b591fe77753, type: 2}
@@ -26,5 +27,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f96170c07eb8c394c83ec988b33c72d5, type: 2}
   - {fileID: 11400000, guid: 7fb2ef4a179455b4cb54605d954228ea, type: 2}
   requiredKitItems:
-  - item: {fileID: 0}
+  - item: {fileID: 11400000, guid: 23221554d660d944c9584a3ffd762d01, type: 2}
     requirementType: 0
+    isSampleContainer: 1

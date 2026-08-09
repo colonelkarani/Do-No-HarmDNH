@@ -12,4 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e360a3f98beffa4db8f10c833ad735c, type: 3}
   m_Name: GlobalLabPanelDB
   m_EditorClassIdentifier: Assembly-CSharp::LabPanelDatabase
-  allLabPanels: []
+  allLabPanels:
+  - {fileID: 11400000, guid: e047374bd1ebfcd4b86f6fdd720e93e6, type: 2}

@@ -56,4 +56,7 @@ public struct KitRequirement
 
     [Tooltip("What happens if this item is missing when the test is performed?")]
     public KitRequirementType requirementType;
+
+    [Tooltip("Is THIS the item the sample actually goes into? (e.g. the tube, not the gloves)")]
+    public bool isSampleContainer;
 }
