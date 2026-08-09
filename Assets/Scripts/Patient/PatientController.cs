@@ -11,6 +11,7 @@ public class PatientController : MonoBehaviour
 
         [Header("Case Data")]
     public PatientCondition condition;
+    public PatientProfile profile;
     public int currentStageIndex = 0;
 
 

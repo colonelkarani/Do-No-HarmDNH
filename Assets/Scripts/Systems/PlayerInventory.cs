@@ -1,8 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-
-
 public class PlayerInventory : MonoBehaviour
 {
     [Header("Capacity")]
@@ -15,6 +13,10 @@ public class PlayerInventory : MonoBehaviour
     public List<InventorySlot> items = new List<InventorySlot>();
 
     public event System.Action OnInventoryChanged;
+
+    public InventorySlot SelectedSlot { get; private set; }
+
+    public event System.Action OnSelectionChanged;
 
     // CHANGED: Checks if the list has anything in it
     public bool IsHoldingItem => items.Count > 0;
@@ -47,10 +49,11 @@ public class PlayerInventory : MonoBehaviour
         worldObject.SetActive(false);
 
         Debug.Log($"Picked up: {data.itemName}. Pocket now has {items.Count} item(s).");
+        if (SelectedSlot != null && !items.Contains(SelectedSlot)) SelectedSlot = null;
         OnInventoryChanged?.Invoke();
     }
 
-    /// <summary>
+  /// <summary>
     /// Removes the LAST item you picked up from the list
     /// </summary>
     public GameObject RetrieveItem()
@@ -75,6 +78,46 @@ public class PlayerInventory : MonoBehaviour
         Debug.Log($"Retrieved: {slotToDrop.data.itemName}. Pocket now has {items.Count} item(s).");
         return obj;
     }
+
+public GameObject RetrieveSpecificItem(InventorySlot slot)
+{
+    if (!items.Contains(slot)) return null;
+
+    items.Remove(slot);
+    GameObject obj = slot.worldObject;
+    obj.transform.SetParent(null);
+    obj.SetActive(true);
+
+    if (SelectedSlot != null && !items.Contains(SelectedSlot)) SelectedSlot = null;
+    OnInventoryChanged?.Invoke();
+    Debug.Log($"Retrieved: {slot.data.itemName}. Pocket now has {items.Count} item(s).");
+    return obj;
+}
+
+public void SelectSlot(int index)
+{
+    if (index < 0 || index >= items.Count)
+    {
+        SelectedSlot = null;
+    }
+    else
+    {
+        // Clicking the already-selected slot deselects it
+        SelectedSlot = (SelectedSlot == items[index]) ? null : items[index];
+    }
+    OnSelectionChanged?.Invoke();
+}
+
+public void ClearSelection()
+{
+    SelectedSlot = null;
+    OnSelectionChanged?.Invoke();
+}
+
+public void NotifyInventoryChanged()
+{
+    OnInventoryChanged?.Invoke();
+}
 
     /// <summary>
     /// NEW: A helper so the Bin knows what text to show

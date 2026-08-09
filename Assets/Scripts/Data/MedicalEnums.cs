@@ -97,9 +97,12 @@ public enum ItemState
 public enum DisposalMethod 
 { 
     None,             // Reusable items don't get disposed
-    GeneralTrash,     // Paper wrappers, empty coffee cups
-    BiohazardBin,     // Used gloves, swabs, soiled dressings
-    SharpsBin         // Needles, scalpel blades, broken glass
+    BiodegradableOrganicWasteBin,     
+    BiohazardBin, 
+    GeneralWasteBin, 
+    RecyclablesBin, 
+    SanitaryMedicalWasteBin, 
+    SharpsBin        
 }
 
 public enum ItemCategory

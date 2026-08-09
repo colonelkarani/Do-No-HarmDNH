@@ -18,9 +18,13 @@ public class ItemData : ScriptableObject
     [Tooltip("Does this item MUST be sterile to use? (e.g., Needles vs. Stethoscope)")]
     public bool requiresSterility = false;
 
+    [Header("Sample Container Visuals")]
+    [Tooltip("Sprite shown once this container has a sample in it (e.g., filled test tube). Leave empty if this item is never a sample container.")]
+    public Sprite filledIcon;
+
     [Header("Disposal Rules")]
     [Tooltip("Where does this item go when the player is done with it?")]
-    public DisposalMethod disposalMethod = DisposalMethod.GeneralTrash;
+    public DisposalMethod disposalMethod = DisposalMethod.SanitaryMedicalWasteBin;
     
     [Header("Consumable Settings")]
     public bool isConsumable = false; 

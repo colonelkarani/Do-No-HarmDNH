@@ -68,7 +68,6 @@ public class ExamSiteSelectUI : MonoBehaviour
 
         // 1. Resolve this patient's finding from their current stage
         string findingText = site.defaultNegativeFinding;
-        bool isPositive = false;
 
         DiseaseStage stage = currentPatient != null ? currentPatient.CurrentStage : null;
         if (stage != null)
@@ -77,7 +76,6 @@ public class ExamSiteSelectUI : MonoBehaviour
             if (clue != null)
             {
                 findingText = clue.positiveFindingText;
-                isPositive = true;
             }
         }
 

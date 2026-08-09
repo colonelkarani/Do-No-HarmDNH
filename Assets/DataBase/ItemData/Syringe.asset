@@ -13,11 +13,12 @@ MonoBehaviour:
   m_Name: Syringe
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemName: Syringe
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: fe2d29f6efd574a4eb8f0b53ab2bf3fb, type: 3}
   worldPrefab: {fileID: 0}
   category: 3
   usageType: 0
   maxUses: 1
   requiresSterility: 1
-  disposalMethod: 3
+  filledIcon: {fileID: 0}
+  disposalMethod: 6
   isConsumable: 0

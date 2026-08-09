@@ -45,6 +45,21 @@ MonoBehaviour:
       patientAnswerText: Yes I am feeling pain.
       isCriticalRedFlag: 0
     examinationClues: []
-    labResults: []
-    panelResults: []
+    labResults:
+    - discipline: 0
+      testTemplate: {fileID: 11400000, guid: a723317a939580f49b84526e00d0adc2, type: 2}
+      patientValue: 3
+      isAbnormal: 1
+      autoInterpretation: 
+      imagingResult: {fileID: 0}
+      imageCaption: 
+    panelResults:
+    - panelTemplate: {fileID: 11400000, guid: e047374bd1ebfcd4b86f6fdd720e93e6, type: 2}
+      componentResults:
+      - componentTemplate: {fileID: 11400000, guid: a723317a939580f49b84526e00d0adc2, type: 2}
+        patientValue: 4
+        isAbnormal: 1
+        autoInterpretation: The patient has low hemoglobin
+      imagingResult: {fileID: 0}
+      imageCaption: 
     availableInterventions: []

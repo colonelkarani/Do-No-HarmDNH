@@ -13,7 +13,12 @@ MonoBehaviour:
   m_Name: Gloves
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemName: Gloves
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 6caafa32f734e7a43bbf8762a5a2854f, type: 3}
   worldPrefab: {fileID: 0}
   category: 3
+  usageType: 1
+  maxUses: 1
+  requiresSterility: 0
+  filledIcon: {fileID: 0}
+  disposalMethod: 1
   isConsumable: 0

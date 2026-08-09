@@ -30,3 +30,12 @@ MonoBehaviour:
   - item: {fileID: 11400000, guid: 23221554d660d944c9584a3ffd762d01, type: 2}
     requirementType: 0
     isSampleContainer: 1
+  - item: {fileID: 11400000, guid: 18ca4983628371d4dbe9c0959e52afa3, type: 2}
+    requirementType: 0
+    isSampleContainer: 1
+  - item: {fileID: 11400000, guid: c4be7cc8da87b9b40b4bca2e8ae9a168, type: 2}
+    requirementType: 1
+    isSampleContainer: 1
+  - item: {fileID: 11400000, guid: 19c3a317afbf4a54aa55d3147b499fbb, type: 2}
+    requirementType: 1
+    isSampleContainer: 1

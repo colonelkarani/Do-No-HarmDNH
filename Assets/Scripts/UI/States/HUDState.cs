@@ -8,8 +8,10 @@ public class HUDState : IUIState
         if (manager.CameraInputController != null)
             manager.CameraInputController.enabled = true;
 
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
+        // Cursor.lockState = CursorLockMode.Locked;
+        // Cursor.visible = false;
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
         // Later, we will turn ON the pocket slots UI here
         Debug.Log("[UI] Entered HUD State (Walking around)");
     }
@@ -24,7 +26,7 @@ public class HUDState : IUIState
         var manager = stateMachine.UIManager;
 
         if (manager.CameraInputController != null)
-            manager.CameraInputController.enabled = false;
+            manager.CameraInputController.enabled = false; 
 
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;

@@ -19,5 +19,6 @@ MonoBehaviour:
   usageType: 0
   maxUses: 1
   requiresSterility: 1
+  filledIcon: {fileID: 21300000, guid: b00a00661a1d5a845b899d581c7aa982, type: 3}
   disposalMethod: 1
   isConsumable: 0

@@ -5,84 +5,85 @@ using System.Collections.Generic;
 public class InventoryUI : MonoBehaviour
 {
     [Header("References")]
-    [Tooltip("Drag your Player object here (it has the PlayerInventory script)")]
     public PlayerInventory inventory;
-    
-    [Tooltip("Drag an empty UI GameObject here to act as the container. Add a HorizontalLayoutGroup to it!")]
     public Transform slotContainer;
-    
-    [Tooltip("Drag the SlotPrefab you made from the Project window here")]
     public GameObject slotPrefab;
 
-    // Keeps track of the UI images we generate
+    [Header("Selection Highlight")]
+    [SerializeField] private Color normalColor = Color.white;
+    [SerializeField] private Color selectedColor = new Color(1f, 0.85f, 0.2f); // amber highlight
+    [SerializeField] private Color emptyColor = new Color(0.2f, 0.2f, 0.2f, 1f);
+
     private List<Image> generatedSlots = new List<Image>();
+    private List<Button> generatedButtons = new List<Button>();
 
     void Start()
     {
         GenerateSlots();
     }
 
-private void OnEnable()
-{
-    if (inventory != null)
+    private void OnEnable()
     {
-        inventory.OnInventoryChanged += RefreshVisuals;
-        RefreshVisuals(); // catch up immediately in case something changed while this was disabled
+        if (inventory != null)
+        {
+            inventory.OnInventoryChanged += RefreshVisuals;
+            inventory.OnSelectionChanged += RefreshVisuals;
+            RefreshVisuals();
+        }
     }
-}
 
-private void OnDisable()
-{
-    if (inventory != null)
-        inventory.OnInventoryChanged -= RefreshVisuals;
-}
+    private void OnDisable()
+    {
+        if (inventory != null)
+        {
+            inventory.OnInventoryChanged -= RefreshVisuals;
+            inventory.OnSelectionChanged -= RefreshVisuals;
+        }
+    }
 
-    /// <summary>
-    /// Runs once at the start to create the empty boxes
-    /// </summary>
     private void GenerateSlots()
     {
-        // Clear out any old slots if we restart
-        foreach (Transform child in slotContainer) 
-        {
+        foreach (Transform child in slotContainer)
             Destroy(child.gameObject);
-        }
         generatedSlots.Clear();
+        generatedButtons.Clear();
 
-        // Create exactly as many slots as the inventory allows
         for (int i = 0; i < inventory.maxSlots; i++)
         {
             GameObject newSlot = Instantiate(slotPrefab, slotContainer);
             Image slotImage = newSlot.GetComponent<Image>();
+            Button slotButton = newSlot.GetComponent<Button>();
+
+            int capturedIndex = i; // avoid the foreach-lambda gotcha
+            if (slotButton != null)
+                slotButton.onClick.AddListener(() => inventory.SelectSlot(capturedIndex));
+
             generatedSlots.Add(slotImage);
+            generatedButtons.Add(slotButton);
         }
     }
 
-    /// <summary>
-    /// Runs every frame to update the icons based on what's in our pocket
-    /// </summary>
     private void RefreshVisuals()
     {
-        // Loop through all the UI slots we made
         for (int i = 0; i < generatedSlots.Count; i++)
         {
-            // If we have an item for this slot index, show its icon
             if (i < inventory.items.Count)
             {
-                ItemData data = inventory.items[i].data;
-                generatedSlots[i].sprite = data.icon; // Shows the icon from ScriptableObject
-                
-                // Optional: Make it bright white if it has an item
-                generatedSlots[i].color = Color.white; 
+                InventorySlot slot = inventory.items[i];
+                SampleInstance sample = slot.worldObject != null ? slot.worldObject.GetComponent<SampleInstance>() : null;
+
+                generatedSlots[i].sprite = (sample != null && slot.data.filledIcon != null) ? slot.data.filledIcon : slot.data.icon;
+                generatedSlots[i].color = (inventory.SelectedSlot == slot) ? selectedColor : normalColor;
             }
             else
             {
-                // If the slot is empty, remove the icon
                 generatedSlots[i].sprite = null;
-                
-                // Optional: Make it darker to show it's empty
-                generatedSlots[i].color = new Color(0.2f, 0.2f, 0.2f, 1f); 
+                generatedSlots[i].color = emptyColor;
+                if (generatedButtons[i] != null) generatedButtons[i].interactable = false;
+                continue;
             }
+
+            if (generatedButtons[i] != null) generatedButtons[i].interactable = true;
         }
     }
 }

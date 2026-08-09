@@ -78,6 +78,27 @@ public class TabletViewer : MonoBehaviour
                 sb.AppendLine($"  {e.bodyPart}: {e.findingText}");
         }
 
+    var labResults = PlayerLabResults.Instance?.GetResultsFor(currentTarget);
+    if (labResults != null && labResults.Count > 0)
+    {
+        sb.AppendLine("\n<b>Investigations</b>");
+        foreach (var panelResult in labResults)
+        {
+            sb.AppendLine($"\n<b><u>{panelResult.panelTemplate.panelName}</u></b>");
+            foreach (var component in panelResult.componentResults)
+            {
+                string testName = component.componentTemplate.testComponentName;
+                string units = component.componentTemplate.units;
+                string valueWithUnits = string.IsNullOrEmpty(units) ? component.patientValue : $"{component.patientValue} {units}";
+
+                if (component.isAbnormal)
+                    sb.AppendLine($"  {testName}: <color=red>{valueWithUnits} ⚠</color>");
+                else
+                    sb.AppendLine($"  {testName}: {valueWithUnits}");
+            }
+        }
+    }
+
         tabletText.text = sb.ToString();
     }
 }
