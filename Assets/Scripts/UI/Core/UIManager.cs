@@ -17,14 +17,18 @@ public class UIManager : MonoBehaviour
     public GameObject examTypeSelectPanel;
     public GameObject examSiteSelectPanel;
 
+
+    [Header("Draw Sample Panels")]
+    public GameObject drawSampleSourceSelectPanel;
+    public GameObject drawSamplePanelSelectPanel;
+
+
     [Header("Examination Checkboxes")]
     public List<GameObject> ExaminationBoxes = new List<GameObject>();
 
     [Header("Camera")]
     public CinemachineInputAxisController CameraInputController;
 
-    [Header("Investigation Panels")]
-    public GameObject investigationsSelectPanel;
 
     [Header("Databases")]
     public HistoryQuestionDatabase globalHistoryDatabase;
@@ -37,6 +41,7 @@ public class UIManager : MonoBehaviour
     [HideInInspector] public List<HospitalStation> contextStations;
     [HideInInspector] public MedicalSystem contextSystem;
     [HideInInspector] public ExamType contextExamType;
+    [HideInInspector] public SampleSourceType contextSampleSource;
     [HideInInspector] public PlayerInventory contextPlayerInventory;
 
     // Cached states
@@ -48,7 +53,8 @@ public class UIManager : MonoBehaviour
     public ExamSystemSelectUIState examSystemSelectUIState { get; private set; }
     public ExamTypeSelectUIState examTypeSelectUIState { get; private set; }
     public ExamSiteSelectUIState examSiteSelectUIState { get; private set; }
-    public InvestigationsSelectUIState investigationsSelectUIState { get; private set; }
+    public DrawSampleSourceSelectUIState drawSampleSourceSelectUIState { get; private set; }
+    public DrawSamplePanelSelectUIState drawSamplePanelSelectUIState { get; private set; }
 
     private void Awake()
     {
@@ -60,7 +66,8 @@ public class UIManager : MonoBehaviour
         examSystemSelectUIState = new ExamSystemSelectUIState();
         examTypeSelectUIState = new ExamTypeSelectUIState();
         examSiteSelectUIState = new ExamSiteSelectUIState();
-        investigationsSelectUIState = new InvestigationsSelectUIState();
+        drawSampleSourceSelectUIState = new DrawSampleSourceSelectUIState();
+        drawSamplePanelSelectUIState = new DrawSamplePanelSelectUIState();        
 
         stateMachine = new UIStateMachine(this, hudState);
 
@@ -132,11 +139,19 @@ public class UIManager : MonoBehaviour
         stateMachine.ChangeState(examSiteSelectUIState);
     }
 
-    public void OpenInvestigations(PatientController patient, PlayerInventory inventory)
+    public void OpenDrawSampleSources(PatientController patient, PlayerInventory inventory)
     {
         contextPatient = patient;
         contextPlayerInventory = inventory;
-        stateMachine.ChangeState(investigationsSelectUIState);
+        stateMachine.ChangeState(drawSampleSourceSelectUIState);
+    }
+
+    public void OpenDrawSamplePanels(PatientController patient, PlayerInventory inventory, SampleSourceType source)
+    {
+        contextPatient = patient;
+        contextPlayerInventory = inventory;
+        contextSampleSource = source;
+        stateMachine.ChangeState(drawSamplePanelSelectUIState);
     }
 
     public void GoBack() => stateMachine.GoBack();
@@ -151,7 +166,8 @@ public class UIManager : MonoBehaviour
         if (examSystemSelectPanel != null) examSystemSelectPanel.SetActive(false);
         if (examTypeSelectPanel != null) examTypeSelectPanel.SetActive(false);
         if (examSiteSelectPanel != null) examSiteSelectPanel.SetActive(false);
-        if (investigationsSelectPanel != null) investigationsSelectPanel.SetActive(false);
+        if (drawSampleSourceSelectPanel != null) drawSampleSourceSelectPanel.SetActive(false);
+        if (drawSamplePanelSelectPanel != null) drawSamplePanelSelectPanel.SetActive(false);
     }
 
     public void ExaminationIconsToggle(bool isOpened)

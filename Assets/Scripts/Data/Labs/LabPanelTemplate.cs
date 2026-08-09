@@ -11,6 +11,7 @@ public class LabPanelTemplate : ScriptableObject
 [Header("Sample Requirements")]
 [Tooltip("What kind of sample must be collected to run this panel")]
 public SampleSourceType requiredSampleSource;
+public SampleCollectionMethod collectionMethod;
     
     [Header("What's Inside This Panel?")]
     [Tooltip("Drag all the individual LabTestTemplates that this panel outputs (e.g., WBC, Hb, Plt)")]

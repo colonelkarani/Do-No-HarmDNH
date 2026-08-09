@@ -22,6 +22,14 @@ public class ItemData : ScriptableObject
     [Tooltip("Sprite shown once this container has a sample in it (e.g., filled test tube). Leave empty if this item is never a sample container.")]
     public Sprite filledIcon;
 
+    [Header("Used/Worn Visuals")]
+[Tooltip("Sprite shown once this item is marked Used. Optional — leave empty to just tint the normal icon instead.")]
+public Sprite usedIcon;
+[Tooltip("Tint applied when Used and no usedIcon is set (e.g. dirty brown for a used swab/needle).")]
+public Color usedTint = new Color(0.55f, 0.4f, 0.25f); // brownish default
+[Tooltip("Tint applied when Contaminated and no dedicated sprite is set.")]
+public Color contaminatedTint = new Color(0.8f, 0.2f, 0.2f); // reddish default
+
     [Header("Disposal Rules")]
     [Tooltip("Where does this item go when the player is done with it?")]
     public DisposalMethod disposalMethod = DisposalMethod.SanitaryMedicalWasteBin;

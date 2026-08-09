@@ -30,6 +30,15 @@ public static class LabSampleCollector
         sample.stageIndexAtCollection = patient.currentStageIndex;
         sample.currentState = SampleState.Collected;
 
+        foreach (var req in panel.requiredKitItems)
+        {
+            if (req.isSampleContainer) continue; // the tube stays "filled", not "used"
+
+            InventorySlot usedSlot = inventory.items.Find(s => s.data == req.item && s.currentState == ItemState.Unused);
+            if (usedSlot != null)
+                usedSlot.currentState = ItemState.Used;
+        }
+
         PlayerLabOrders.Instance?.MarkOrdered(patient, panel);
         inventory.NotifyInventoryChanged();
         return true;

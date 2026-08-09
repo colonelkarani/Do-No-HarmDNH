@@ -72,18 +72,41 @@ public class InventoryUI : MonoBehaviour
                 InventorySlot slot = inventory.items[i];
                 SampleInstance sample = slot.worldObject != null ? slot.worldObject.GetComponent<SampleInstance>() : null;
 
-                generatedSlots[i].sprite = (sample != null && slot.data.filledIcon != null) ? slot.data.filledIcon : slot.data.icon;
-                generatedSlots[i].color = (inventory.SelectedSlot == slot) ? selectedColor : normalColor;
+                // 1. Pick the sprite: used icon > filled icon > default icon
+                if (slot.currentState == ItemState.Used && slot.data.usedIcon != null)
+                    generatedSlots[i].sprite = slot.data.usedIcon;
+                else if (sample != null && slot.data.filledIcon != null)
+                    generatedSlots[i].sprite = slot.data.filledIcon;
+                else
+                    generatedSlots[i].sprite = slot.data.icon;
+
+                // 2. Pick the tint: selection overrides everything (needs to stay visible/clickable feedback)
+                if (inventory.SelectedSlot == slot)
+                {
+                    generatedSlots[i].color = selectedColor;
+                }
+                else if (slot.currentState == ItemState.Contaminated)
+                {
+                    generatedSlots[i].color = slot.data.contaminatedTint;
+                }
+                else if (slot.currentState == ItemState.Used && slot.data.usedIcon == null)
+                {
+                    // No dedicated used sprite — fall back to tinting the normal/filled icon brown
+                    generatedSlots[i].color = slot.data.usedTint;
+                }
+                else
+                {
+                    generatedSlots[i].color = normalColor;
+                }
+
+                if (generatedButtons[i] != null) generatedButtons[i].interactable = true;
             }
             else
             {
                 generatedSlots[i].sprite = null;
                 generatedSlots[i].color = emptyColor;
                 if (generatedButtons[i] != null) generatedButtons[i].interactable = false;
-                continue;
             }
-
-            if (generatedButtons[i] != null) generatedButtons[i].interactable = true;
         }
     }
 }

@@ -30,7 +30,7 @@ public class PatientActionUI : MonoBehaviour
         CreateButton("Examine (bedside)", OnExamineSelected);
         CreateButton("Examination Chart", OnExamChartSelected); 
         CreateButton("Send to Station", OnSendToStationSelected);
-        CreateButton("Investigations", OnInvestigationsSelected);
+        CreateButton("Draw Sample", OnDrawSampleSelected);
 
         panelRoot.SetActive(true);
     }
@@ -60,11 +60,11 @@ public class PatientActionUI : MonoBehaviour
         uiManager.OpenExamSystems(currentPatient);
     }
 
-    void OnInvestigationsSelected()
+    void OnDrawSampleSelected()
     {
         if (currentPatient == null || uiManager == null || playerController == null) return;
         var inventory = playerController.GetComponent<PlayerInventory>();
-        uiManager.OpenInvestigations(currentPatient, inventory);
+        uiManager.OpenDrawSampleSources(currentPatient, inventory);
     }
 
     public void Hide()

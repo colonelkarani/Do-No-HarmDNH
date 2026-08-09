@@ -144,3 +144,15 @@ public enum SampleState
     Processed,
     Contaminated // e.g. wrong tube, no gloves, dropped — future hook
 }
+
+public enum SampleCollectionMethod
+{
+    Venipuncture,
+    ArterialPuncture,
+    CleanCatchUrine,
+    CatheterUrine,
+    Swab,
+    SputumCollection,
+    StoolCollection,
+    LumbarPuncture
+}
