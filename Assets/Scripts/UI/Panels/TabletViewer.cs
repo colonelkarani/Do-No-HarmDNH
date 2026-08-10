@@ -1,23 +1,42 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-using TMPro;
 using System.Text;
+using System.Collections.Generic;
 
 public class TabletViewer : MonoBehaviour
 {
-    [SerializeField] private InputActionReference viewLogAction; // bind to Tab
+    [SerializeField] private InputActionReference viewLogAction;
     [SerializeField] private GameObject tabletPanel;
-    [SerializeField] private TextMeshProUGUI tabletText;
+    [SerializeField] private TMPro.TextMeshProUGUI patientNameHeader;
+
+    [Header("Sections")]
+    [SerializeField] private TabletSectionView historySection;
+    [SerializeField] private TabletSectionView examSection;
+    [SerializeField] private TabletSectionView labsSection;
+    [SerializeField] private TabletSectionView imagingSection;
+
+    [Header("Section Root GameObjects (for SetActive toggling)")]
+    [SerializeField] private GameObject historySectionRoot;
+    [SerializeField] private GameObject examSectionRoot;
+    [SerializeField] private GameObject labsSectionRoot;
+    [SerializeField] private GameObject imagingSectionRoot;
+
+    [Header("Tab Buttons")]
+    [SerializeField] private List<TabletTabButton> tabButtons;
 
     private PatientController currentTarget;
     private bool isOpen = false;
+    private TabletTab currentTab = TabletTab.History;
 
     private void Awake()
     {
         if (tabletPanel != null) tabletPanel.SetActive(false);
+
+        foreach (var tabButton in tabButtons)
+            tabButton.Initialize(this);
     }
 
-    private void OnEnable()  { if (viewLogAction != null) viewLogAction.action.Enable(); }
+    private void OnEnable() { if (viewLogAction != null) viewLogAction.action.Enable(); }
     private void OnDisable() { if (viewLogAction != null) viewLogAction.action.Disable(); }
 
     private void Update()
@@ -39,52 +58,93 @@ public class TabletViewer : MonoBehaviour
         if (isOpen) Refresh();
     }
 
+    public void SwitchTab(TabletTab tab)
+    {
+        currentTab = tab;
+        Refresh();
+    }
+
     private void Refresh()
     {
-        if (tabletText == null) return;
+        if (patientNameHeader != null)
+            patientNameHeader.text = currentTarget != null ? currentTarget.name : "No patient selected";
+
+        // Show only the active section
+        historySectionRoot.SetActive(currentTab == TabletTab.History);
+        examSectionRoot.SetActive(currentTab == TabletTab.Exam);
+        labsSectionRoot.SetActive(currentTab == TabletTab.Labs);
+        imagingSectionRoot.SetActive(currentTab == TabletTab.Imaging);
 
         if (currentTarget == null)
         {
-            tabletText.text = "No patient selected.";
+            historySection.SetText("No patient selected.");
             return;
         }
 
-        StringBuilder sb = new StringBuilder();
-        sb.AppendLine($"=== {currentTarget.name} ===\n");
-
-        var histRecord = PlayerTabletHistory.Instance?.GetOrCreateRecord(currentTarget);
-        if (histRecord != null)
+        switch (currentTab)
         {
-            sb.AppendLine("<b>History — Important Positives</b>");
-            foreach (var e in histRecord.importantPositives)
-                sb.AppendLine($"{e.answerText}");
-               // sb.AppendLine($"  {e.questionText}: {e.answerText}");
-
-            sb.AppendLine("\n<b>History — Negatives</b>");
-            foreach (var e in histRecord.generalFindings)
-                //sb.AppendLine($"  {e.questionText}: {e.answerText}");
-                sb.AppendLine($"{e.answerText}");
+            case TabletTab.History:
+                historySection.SetText(BuildHistoryText());
+                historySection.ResetScroll();
+                break;
+            case TabletTab.Exam:
+                examSection.SetText(BuildExamText());
+                examSection.ResetScroll();
+                break;
+            case TabletTab.Labs:
+                labsSection.SetText(BuildLabsText());
+                labsSection.ResetScroll();
+                break;
+            case TabletTab.Imaging:
+                BuildImagingSection();
+                imagingSection.ResetScroll();
+                break;
         }
+    }
 
-        var examRecord = PlayerTabletExam.Instance?.GetOrCreateRecord(currentTarget);
-        if (examRecord != null)
-        {
-            sb.AppendLine("\n<b>Examination — Important Positives</b>");
-            foreach (var e in examRecord.importantPositives)
-                sb.AppendLine($"  {e.bodyPart}: {e.findingText}");
-
-            sb.AppendLine("\n<b>Examination — Negatives</b>");
-            foreach (var e in examRecord.generalFindings)
-                sb.AppendLine($"  {e.bodyPart}: {e.findingText}");
-        }
-
-    var labResults = PlayerLabResults.Instance?.GetResultsFor(currentTarget);
-    if (labResults != null && labResults.Count > 0)
+    private string BuildHistoryText()
     {
-        sb.AppendLine("\n<b>Investigations</b>");
+        var record = PlayerTabletHistory.Instance?.GetOrCreateRecord(currentTarget);
+        if (record == null) return "No history taken yet.";
+
+        StringBuilder sb = new StringBuilder();
+        sb.AppendLine("<b>Important Positives</b>");
+        foreach (var e in record.importantPositives)
+            sb.AppendLine(e.answerText);
+
+        sb.AppendLine("\n<b>Negatives</b>");
+        foreach (var e in record.generalFindings)
+            sb.AppendLine(e.answerText);
+
+        return sb.ToString();
+    }
+
+    private string BuildExamText()
+    {
+        var record = PlayerTabletExam.Instance?.GetOrCreateRecord(currentTarget);
+        if (record == null) return "No examination performed yet.";
+
+        StringBuilder sb = new StringBuilder();
+        sb.AppendLine("<b>Important Positives</b>");
+        foreach (var e in record.importantPositives)
+            sb.AppendLine($"{e.bodyPart}: {e.findingText}");
+
+        sb.AppendLine("\n<b>Negatives</b>");
+        foreach (var e in record.generalFindings)
+            sb.AppendLine($"{e.bodyPart}: {e.findingText}");
+
+        return sb.ToString();
+    }
+
+    private string BuildLabsText()
+    {
+        var labResults = PlayerLabResults.Instance?.GetResultsFor(currentTarget);
+        if (labResults == null || labResults.Count == 0) return "No lab results yet.";
+
+        StringBuilder sb = new StringBuilder();
         foreach (var panelResult in labResults)
         {
-            sb.AppendLine($"\n<b><u>{panelResult.panelTemplate.panelName}</u></b>");
+            sb.AppendLine($"<b><u>{panelResult.panelTemplate.panelName}</u></b>");
             foreach (var component in panelResult.componentResults)
             {
                 string testName = component.componentTemplate.testComponentName;
@@ -96,21 +156,36 @@ public class TabletViewer : MonoBehaviour
                 else
                     sb.AppendLine($"  {testName}: {valueWithUnits}");
             }
+            sb.AppendLine();
         }
+
+        return sb.ToString();
     }
 
-    var imagingResults = PlayerImagingResults.Instance?.GetResultsFor(currentTarget);
-    if (imagingResults != null && imagingResults.Count > 0)
+    private void BuildImagingSection()
     {
-        sb.AppendLine("\n<b>Imaging</b>");
+        var imagingResults = PlayerImagingResults.Instance?.GetResultsFor(currentTarget);
+        if (imagingResults == null || imagingResults.Count == 0)
+        {
+            imagingSection.SetText("No imaging ordered yet.");
+            imagingSection.ClearImage();
+            return;
+        }
+
+        // Placeholder: show the most recent study's text + image.
+        // (A real UI would list all studies with one selectable per entry — fine for now.)
+        var latest = imagingResults[imagingResults.Count - 1];
+
+        StringBuilder sb = new StringBuilder();
         foreach (var img in imagingResults)
         {
             string flag = img.isAbnormal ? " <color=red>[ABNORMAL]</color>" : "";
-            sb.AppendLine($"\n<b><u>{img.requestTemplate.requestName}</u></b>{flag}");
-            sb.AppendLine($"  {img.radiologyReport}");
+            sb.AppendLine($"<b><u>{img.requestTemplate.requestName}</u></b>{flag}");
+            sb.AppendLine(img.radiologyReport);
+            sb.AppendLine();
         }
-    }
 
-        tabletText.text = sb.ToString();
+        imagingSection.SetText(sb.ToString());
+        imagingSection.SetImage(latest.resultImage);
     }
-}
+} 
