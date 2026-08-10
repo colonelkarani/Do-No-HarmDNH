@@ -88,8 +88,11 @@ public class UIManager : MonoBehaviour
     public void UpdateUI()
     {
         stateMachine?.Tick();
+         bool isOperatingRemoteMachine = 
+        stateMachine.CurrentState == imagingRegionSelectUIState || 
+        stateMachine.CurrentState == imagingRequestSelectUIState;
 
-        if (stateMachine.CurrentState != hudState && contextPatient != null && contextPlayer != null)
+        if (!isOperatingRemoteMachine && stateMachine.CurrentState != hudState && contextPatient != null && contextPlayer != null)
         {
             float sqrDist = (contextPatient.transform.position - contextPlayer.transform.position).sqrMagnitude;
             float radius = contextPlayer.interactRadius;

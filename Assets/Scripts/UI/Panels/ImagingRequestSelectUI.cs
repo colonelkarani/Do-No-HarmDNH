@@ -53,7 +53,7 @@ public class ImagingRequestSelectUI : MonoBehaviour
     {
         ImagingProcessor.Instance?.StartImaging(currentPatient, request);
         btn.interactable = false;
-        if (label != null) label.text = $"{request.requestName} (Processing...)";
+        if (label != null) label.text = $"{request.requestName} ";
     }
 
     public void Hide()

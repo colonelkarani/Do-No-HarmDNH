@@ -57,7 +57,7 @@ public class DrawSamplePanelSelectUI : MonoBehaviour
         if (success)
         {
             btn.interactable = false;
-            if (label != null) label.text = $"{panel.panelName} (Ordered)";
+            if (label != null) label.text = $"{panel.panelName} ";
         }
     }
 

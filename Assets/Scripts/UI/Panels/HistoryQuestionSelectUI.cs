@@ -37,7 +37,7 @@ public class HistoryQuestionSelectUI : MonoBehaviour
         foreach (HistoryQuestionTemplate question in questions)
         {
             if (question == null) continue;
-            if (question.parentQuestionRequirement != null) continue; // top-level only up front
+            if (question.parentQuestionRequirement != null) continue; // top-level only up front 
 
             SpawnQuestionButton(question, 0, -1);
         }
