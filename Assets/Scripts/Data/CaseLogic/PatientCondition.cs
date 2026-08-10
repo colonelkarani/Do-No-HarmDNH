@@ -68,6 +68,9 @@ public class DiseaseStage
     public List<LabResult> labResults = new List<LabResult>();
     public List<LabPanelResult> panelResults = new List<LabPanelResult>();
 
+    [Header("Imaging")]
+    public List<ImagingResult> imagingResults = new List<ImagingResult>();
+
     [Header("Treatment & Interventions")]
     public List<StageIntervention> availableInterventions = new List<StageIntervention>();
 }
@@ -119,4 +122,13 @@ public class StageIntervention
     [Header("Risk Assessment")]
     public AdverseTrigger adverseTrigger;
     public AdverseEffect specificEffectToTrigger;
+}
+
+[System.Serializable]
+public class ImagingResult
+{
+    public ImagingRequestTemplate requestTemplate;
+    public Sprite resultImage;
+    [TextArea(2, 4)] public string radiologyReport;
+    public bool isAbnormal = false;
 }

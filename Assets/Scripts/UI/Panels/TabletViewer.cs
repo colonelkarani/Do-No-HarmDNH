@@ -99,6 +99,18 @@ public class TabletViewer : MonoBehaviour
         }
     }
 
+    var imagingResults = PlayerImagingResults.Instance?.GetResultsFor(currentTarget);
+    if (imagingResults != null && imagingResults.Count > 0)
+    {
+        sb.AppendLine("\n<b>Imaging</b>");
+        foreach (var img in imagingResults)
+        {
+            string flag = img.isAbnormal ? " <color=red>[ABNORMAL]</color>" : "";
+            sb.AppendLine($"\n<b><u>{img.requestTemplate.requestName}</u></b>{flag}");
+            sb.AppendLine($"  {img.radiologyReport}");
+        }
+    }
+
         tabletText.text = sb.ToString();
     }
 }

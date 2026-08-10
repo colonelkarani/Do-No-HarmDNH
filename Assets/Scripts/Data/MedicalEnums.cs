@@ -156,3 +156,19 @@ public enum SampleCollectionMethod
     StoolCollection,
     LumbarPuncture
 }
+
+public enum ImagingModality
+{
+    XRay,
+    CT,
+    Ultrasound,
+    MRI
+}
+
+public enum StationType 
+{
+    Chair,
+    Bed,
+    Billing,
+    ImagingBay
+}

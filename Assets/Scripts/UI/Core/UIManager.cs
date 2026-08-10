@@ -22,6 +22,10 @@ public class UIManager : MonoBehaviour
     public GameObject drawSampleSourceSelectPanel;
     public GameObject drawSamplePanelSelectPanel;
 
+    [Header("Imaging Panels")]
+    public GameObject imagingRegionSelectPanel;
+    public GameObject imagingRequestSelectPanel;
+
 
     [Header("Examination Checkboxes")]
     public List<GameObject> ExaminationBoxes = new List<GameObject>();
@@ -34,6 +38,7 @@ public class UIManager : MonoBehaviour
     public HistoryQuestionDatabase globalHistoryDatabase;
     public ExaminationDatabase globalExamDatabase;
     public LabPanelDatabase globalLabPanelDatabase;
+    public ImagingRequestDatabase globalImagingDatabase;
 
     // Context data — set right before a transition, read by EnterState
     [HideInInspector] public PatientController contextPatient;
@@ -43,6 +48,8 @@ public class UIManager : MonoBehaviour
     [HideInInspector] public ExamType contextExamType;
     [HideInInspector] public SampleSourceType contextSampleSource;
     [HideInInspector] public PlayerInventory contextPlayerInventory;
+    [HideInInspector] public ImagingModality contextImagingModality; // NEW
+    [HideInInspector] public BodyRegion contextImagingRegion;        // NEW
 
     // Cached states
     public HUDState hudState { get; private set; }
@@ -55,6 +62,8 @@ public class UIManager : MonoBehaviour
     public ExamSiteSelectUIState examSiteSelectUIState { get; private set; }
     public DrawSampleSourceSelectUIState drawSampleSourceSelectUIState { get; private set; }
     public DrawSamplePanelSelectUIState drawSamplePanelSelectUIState { get; private set; }
+    public ImagingRegionSelectUIState imagingRegionSelectUIState { get; private set; }
+    public ImagingRequestSelectUIState imagingRequestSelectUIState { get; private set; }
 
     private void Awake()
     {
@@ -67,7 +76,9 @@ public class UIManager : MonoBehaviour
         examTypeSelectUIState = new ExamTypeSelectUIState();
         examSiteSelectUIState = new ExamSiteSelectUIState();
         drawSampleSourceSelectUIState = new DrawSampleSourceSelectUIState();
-        drawSamplePanelSelectUIState = new DrawSamplePanelSelectUIState();        
+        drawSamplePanelSelectUIState = new DrawSamplePanelSelectUIState(); 
+        imagingRegionSelectUIState = new ImagingRegionSelectUIState();
+        imagingRequestSelectUIState = new ImagingRequestSelectUIState();       
 
         stateMachine = new UIStateMachine(this, hudState);
 
@@ -154,6 +165,21 @@ public class UIManager : MonoBehaviour
         stateMachine.ChangeState(drawSamplePanelSelectUIState);
     }
 
+    public void OpenImagingRegionSelect(PatientController patient, ImagingModality modality)
+    {
+        Debug.Log("I am opening up imaging region select");
+        contextPatient = patient;
+        contextImagingModality = modality;
+        stateMachine.ChangeState(imagingRegionSelectUIState);
+    }
+
+    public void OpenImagingRequestSelect(PatientController patient, BodyRegion region)
+    {
+        contextPatient = patient;
+        contextImagingRegion = region;
+        stateMachine.ChangeState(imagingRequestSelectUIState);
+    }
+
     public void GoBack() => stateMachine.GoBack();
     public void CloseUI() => stateMachine.GoToRoot(hudState);
 
@@ -168,6 +194,8 @@ public class UIManager : MonoBehaviour
         if (examSiteSelectPanel != null) examSiteSelectPanel.SetActive(false);
         if (drawSampleSourceSelectPanel != null) drawSampleSourceSelectPanel.SetActive(false);
         if (drawSamplePanelSelectPanel != null) drawSamplePanelSelectPanel.SetActive(false);
+        if (imagingRegionSelectPanel != null) imagingRegionSelectPanel.SetActive(false);   // NEW
+        if (imagingRequestSelectPanel != null) imagingRequestSelectPanel.SetActive(false); // NEW
     }
 
     public void ExaminationIconsToggle(bool isOpened)

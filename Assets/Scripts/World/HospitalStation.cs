@@ -3,14 +3,13 @@ using UnityEngine;
 //First create the different stations  and their position
 public class HospitalStation : MonoBehaviour
 {
-    public enum StationType {Chair, Bed,Billing}
     
     public StationType stationType;
     [SerializeField] private Transform stationPosition;
 
     public Vector3 TargetPosition ;
 
-    private PatientController occupyingPatient;
+    public PatientController occupyingPatient;
 
     public bool IsOccupied => occupyingPatient!=null;
     private void Awake()
