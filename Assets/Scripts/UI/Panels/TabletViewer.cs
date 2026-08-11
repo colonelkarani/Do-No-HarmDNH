@@ -2,6 +2,8 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Text;
 using System.Collections.Generic;
+using TMPro;
+using UnityEngine.UI;
 
 public class TabletViewer : MonoBehaviour
 {
@@ -24,9 +26,14 @@ public class TabletViewer : MonoBehaviour
     [Header("Tab Buttons")]
     [SerializeField] private List<TabletTabButton> tabButtons;
 
+    [Header("List Item Prefab (for Imaging study list)")]
+    [SerializeField] private GameObject listItemButtonPrefab;
+
     private PatientController currentTarget;
     private bool isOpen = false;
     private TabletTab currentTab = TabletTab.History;
+    private List<ImagingResult> currentImagingResults;
+    private int selectedImagingIndex = -1;
 
     private void Awake()
     {
@@ -162,30 +169,48 @@ public class TabletViewer : MonoBehaviour
         return sb.ToString();
     }
 
+
     private void BuildImagingSection()
     {
-        var imagingResults = PlayerImagingResults.Instance?.GetResultsFor(currentTarget);
-        if (imagingResults == null || imagingResults.Count == 0)
+        currentImagingResults = PlayerImagingResults.Instance?.GetResultsFor(currentTarget);
+        imagingSection.ClearList();
+
+        if (currentImagingResults == null || currentImagingResults.Count == 0)
         {
             imagingSection.SetText("No imaging ordered yet.");
             imagingSection.ClearImage();
             return;
         }
 
-        // Placeholder: show the most recent study's text + image.
-        // (A real UI would list all studies with one selectable per entry — fine for now.)
-        var latest = imagingResults[imagingResults.Count - 1];
-
-        StringBuilder sb = new StringBuilder();
-        foreach (var img in imagingResults)
+        for (int i = 0; i < currentImagingResults.Count; i++)
         {
-            string flag = img.isAbnormal ? " <color=red>[ABNORMAL]</color>" : "";
-            sb.AppendLine($"<b><u>{img.requestTemplate.requestName}</u></b>{flag}");
-            sb.AppendLine(img.radiologyReport);
-            sb.AppendLine();
+            int capturedIndex = i;
+            ImagingResult study = currentImagingResults[i];
+
+            GameObject buttonObj = Instantiate(listItemButtonPrefab, imagingSection.ListContainer);
+            TextMeshProUGUI label = buttonObj.GetComponentInChildren<TextMeshProUGUI>();
+
+            string flag = study.isAbnormal ? " ⚠" : "";
+            if (label != null) label.text = $"{study.requestTemplate.requestName}{flag}";
+
+            Button btn = buttonObj.GetComponent<Button>();
+            btn.onClick.RemoveAllListeners();
+            btn.onClick.AddListener(() => SelectImagingStudy(capturedIndex));
         }
 
-        imagingSection.SetText(sb.ToString());
-        imagingSection.SetImage(latest.resultImage);
+        // Default to showing the most recent study, same as before, but now it's just the initial selection
+        SelectImagingStudy(currentImagingResults.Count - 1);
+    }
+
+    private void SelectImagingStudy(int index)
+    {
+        if (currentImagingResults == null || index < 0 || index >= currentImagingResults.Count) return;
+
+        selectedImagingIndex = index;
+        ImagingResult study = currentImagingResults[index];
+
+        string flag = study.isAbnormal ? " <color=red>[ABNORMAL]</color>" : "";
+        imagingSection.SetText($"<b><u>{study.requestTemplate.requestName}</u></b>{flag}\n\n{study.radiologyReport}");
+        imagingSection.SetImage(study.resultImage);
     }
 } 

@@ -11,7 +11,9 @@ public ImagingNormalDatabase normalDatabase;
 private IEnumerator ProcessRoutine(PatientController patient, ImagingRequestTemplate request)
 {
     int stageIndex = patient.currentStageIndex;
+    ProcessingIndicatorUI.Instance?.Show($"Processing {request.requestName} ...");
     yield return new WaitForSeconds(request.processingDuration);
+    ProcessingIndicatorUI.Instance?.Hide();
 
     if (patient == null || patient.condition == null) yield break;
     if (stageIndex < 0 || stageIndex >= patient.condition.stages.Count) yield break;

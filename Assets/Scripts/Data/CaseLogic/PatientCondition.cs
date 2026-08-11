@@ -85,6 +85,9 @@ public class HistoryClue
     [Tooltip("What THIS specific patient says when asked this question")]
     public string patientAnswerText;
     
+    [Tooltip("Short chart-note version for the tablet. Leave empty to reuse the full answer above.")]
+    public string chartNote;
+
     [Tooltip("Is this a critical red-flag symptom that heavily points to the true diagnosis?")]
     public bool isCriticalRedFlag = false;
 }

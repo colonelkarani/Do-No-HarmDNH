@@ -31,7 +31,9 @@ public class HistoryQuestionTemplate : ScriptableObject
     [Tooltip("What the patient says if this symptom is NOT present in their case")]
     public string defaultNegativeAnswer = "No, I've been breathing fine."; 
 
-   
+   [Tooltip("Short chart-note version for the tablet (e.g. 'No chest pain'). Leave empty to just reuse the answer above.")]
+public string defaultNegativeChartNote;
+
 [Header("Nested / Follow-Up Rules")]
     [Tooltip("Leave empty for top-level questions. Drag the parent question here for follow-ups.")]
     public HistoryQuestionTemplate parentQuestionRequirement;

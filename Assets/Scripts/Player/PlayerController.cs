@@ -193,7 +193,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-   public void UpdateInteractUI()
+    public void UpdateInteractUI()
     {
         cachedInteractable = null;
         if (InteractText != null) InteractText.text = "";
@@ -201,15 +201,25 @@ public class PlayerController : MonoBehaviour
         Vector3 playerCentre = transform.position + Vector3.up;
         int count = Physics.OverlapSphereNonAlloc(playerCentre, interactRadius, interactBuffer, interactableLayer);
 
+        float closestDistSqr = float.MaxValue;
+        IInteractable closestInteractable = null;
+
         for (int i = 0; i < count; i++)
         {
-            if (interactBuffer[i] != null && interactBuffer[i].TryGetComponent(out IInteractable item))
+            if (interactBuffer[i] == null) continue;
+            if (!interactBuffer[i].TryGetComponent(out IInteractable item)) continue;
+
+            float distSqr = (interactBuffer[i].transform.position - playerCentre).sqrMagnitude;
+            if (distSqr < closestDistSqr)
             {
-                cachedInteractable = item;
-                if (InteractText != null) InteractText.text = item.GetInteractPrompt();
-                break;
+                closestDistSqr = distSqr;
+                closestInteractable = item;
             }
         }
+
+        cachedInteractable = closestInteractable;
+        if (cachedInteractable != null && InteractText != null)
+            InteractText.text = cachedInteractable.GetInteractPrompt();
     }
 
     public bool SitWasPressedThisFrame()
