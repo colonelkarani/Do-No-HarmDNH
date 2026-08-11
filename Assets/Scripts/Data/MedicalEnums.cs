@@ -172,3 +172,17 @@ public enum StationType
     Billing,
     ImagingBay
 }
+
+public enum HistoryCategory 
+{ 
+    ChiefComplaint,
+    HistoryOfPresentingIllness,
+    PastMedicalHistory,
+    PastSurgicalHistory,
+    DrugHistory,
+    AllergyHistory,
+    FamilyHistory,
+    SocialHistory,
+    ObstetricGynecological,
+    ReviewOfSystems
+}

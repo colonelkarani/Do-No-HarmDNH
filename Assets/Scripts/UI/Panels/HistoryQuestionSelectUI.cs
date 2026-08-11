@@ -2,7 +2,6 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using System.Collections.Generic;
-using System.Text.RegularExpressions;
 
 public class HistoryQuestionSelectUI : MonoBehaviour
 {
@@ -20,24 +19,22 @@ public class HistoryQuestionSelectUI : MonoBehaviour
 
     private void Awake()
     {
-        if (panelRoot != null)
-            panelRoot.SetActive(false);
+        if (panelRoot != null) panelRoot.SetActive(false);
     }
 
-    public void Show(PatientController patient, UIManager manager, MedicalSystem system, List<HistoryQuestionTemplate> questions)
+    public void Show(PatientController patient, UIManager manager, string title, List<HistoryQuestionTemplate> questions)
     {
         currentPatient = patient;
         uiManager = manager;
 
-        if (titleText != null)
-            titleText.text = FormatEnumName(system.ToString()) + " Questions";
+        if (titleText != null) titleText.text = title;
 
         ClearButtons();
 
         foreach (HistoryQuestionTemplate question in questions)
         {
             if (question == null) continue;
-            if (question.parentQuestionRequirement != null) continue; // top-level only up front 
+            if (question.parentQuestionRequirement != null) continue; // top-level only up front
 
             SpawnQuestionButton(question, 0, -1);
         }
@@ -62,7 +59,6 @@ public class HistoryQuestionSelectUI : MonoBehaviour
         bool alreadyAsked = PlayerTabletHistory.Instance != null && PlayerTabletHistory.Instance.WasAsked(currentPatient, question);
         if (alreadyAsked)
         {
-            // Replay: reconstruct the answer + follow-ups + saved button state without re-saving anything
             AskQuestion(question, buttonObj, indentLevel, btn, true);
         }
     }
@@ -71,17 +67,19 @@ public class HistoryQuestionSelectUI : MonoBehaviour
     {
         btn.interactable = false;
 
-        // 1. Resolve this patient's answer from their current stage
         string answerText = question.defaultNegativeAnswer;
+        string chartNote = !string.IsNullOrEmpty(question.defaultNegativeChartNote) ? question.defaultNegativeChartNote : question.defaultNegativeAnswer;
         bool isPositive = false;
 
         DiseaseStage stage = currentPatient != null ? currentPatient.CurrentStage : null;
+        HistoryClue clue = null;
         if (stage != null)
         {
-            HistoryClue clue = stage.historyClues.Find(c => c.questionTemplate == question);
+            clue = stage.historyClues.Find(c => c.questionTemplate == question);
             if (clue != null)
             {
                 answerText = clue.patientAnswerText;
+                chartNote = !string.IsNullOrEmpty(clue.chartNote) ? clue.chartNote : clue.patientAnswerText;
                 isPositive = true;
             }
         }
@@ -89,7 +87,6 @@ public class HistoryQuestionSelectUI : MonoBehaviour
         if (!isReplay && PlayerTabletHistory.Instance != null)
             PlayerTabletHistory.Instance.MarkAsked(currentPatient, question);
 
-        // 2. Drop the answer entry (text + save buttons) below the question
         GameObject answerObj = Instantiate(answerEntryPrefab, buttonContainer);
         answerObj.transform.SetSiblingIndex(buttonObj.transform.GetSiblingIndex() + 1);
 
@@ -102,9 +99,8 @@ public class HistoryQuestionSelectUI : MonoBehaviour
         Button addNegativeBtn = buttonHolder != null ? buttonHolder.Find("AddNegativeBtn")?.GetComponent<Button>() : null;
 
         string capturedQuestionText = question.questionText;
-        string capturedAnswerText = answerText;
+        string capturedChartNote = chartNote;
 
-        // Restore any prior save state (for replay) or start fresh (for a live click)
         TabletHistoryEntry savedEntry = PlayerTabletHistory.Instance != null
             ? PlayerTabletHistory.Instance.GetEntryFor(currentPatient, question)
             : null;
@@ -120,7 +116,7 @@ public class HistoryQuestionSelectUI : MonoBehaviour
             addPositiveBtn.onClick.RemoveAllListeners();
             addPositiveBtn.onClick.AddListener(() =>
             {
-                savedEntry = PlayerTabletHistory.Instance?.SetEntry(currentPatient, question, savedEntry, capturedQuestionText, capturedAnswerText, true);
+                savedEntry = PlayerTabletHistory.Instance?.SetEntry(currentPatient, question, savedEntry, capturedQuestionText, capturedChartNote, true);
                 addPositiveBtn.interactable = false;
                 if (addNegativeBtn != null) addNegativeBtn.interactable = true;
             });
@@ -131,13 +127,12 @@ public class HistoryQuestionSelectUI : MonoBehaviour
             addNegativeBtn.onClick.RemoveAllListeners();
             addNegativeBtn.onClick.AddListener(() =>
             {
-                savedEntry = PlayerTabletHistory.Instance?.SetEntry(currentPatient, question, savedEntry, capturedQuestionText, capturedAnswerText, false);
+                savedEntry = PlayerTabletHistory.Instance?.SetEntry(currentPatient, question, savedEntry, capturedQuestionText, capturedChartNote, false);
                 addNegativeBtn.interactable = false;
                 if (addPositiveBtn != null) addPositiveBtn.interactable = true;
             });
         }
 
-        // 3. Spawn follow-up questions right after the answer (each recursively replays too)
         if (uiManager != null && uiManager.globalHistoryDatabase != null)
         {
             List<HistoryQuestionTemplate> followUps = uiManager.globalHistoryDatabase.allQuestions.FindAll(q =>
@@ -159,18 +154,12 @@ public class HistoryQuestionSelectUI : MonoBehaviour
         currentPatient = null;
         uiManager = null;
         ClearButtons();
-        if (panelRoot != null)
-            panelRoot.SetActive(false);
+        if (panelRoot != null) panelRoot.SetActive(false);
     }
 
     private void ClearButtons()
     {
         for (int i = buttonContainer.childCount - 1; i >= 0; i--)
             Destroy(buttonContainer.GetChild(i).gameObject);
-    }
-
-    private string FormatEnumName(string rawName)
-    {
-        return Regex.Replace(rawName, "([a-z])([A-Z])", "$1 $2");
     }
 }

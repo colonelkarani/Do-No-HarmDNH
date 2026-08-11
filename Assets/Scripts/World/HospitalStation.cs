@@ -58,6 +58,10 @@ public class HospitalStation : MonoBehaviour
                 Debug.Log("I have reached the counter, I am paying");
                 Patient.TransitionToState(Patient.patientIdleState);
                 break;
+            case StationType.ImagingBay:
+                Debug.Log("I have reached the imaging bay, I am paying");
+                Patient.TransitionToState(Patient.patientIdleState);
+                break;
         }
     }
 }

@@ -1,19 +1,13 @@
-using System.Collections.Generic;
-
 public class HistoryQuestionSelectUIState : IUIState
 {
     public void EnterState(UIStateMachine stateMachine)
     {
         var manager = stateMachine.UIManager;
-
-        if (manager.historyQuestionSelectPanel == null || manager.globalHistoryDatabase == null) return;
-
-        // Fetch the questions for the chosen system
-        List<HistoryQuestionTemplate> questionsForSystem = manager.globalHistoryDatabase.GetQuestionsBySystem(manager.contextSystem);
+        if (manager.historyQuestionSelectPanel == null) return;
 
         manager.historyQuestionSelectPanel.SetActive(true);
         manager.historyQuestionSelectPanel.GetComponent<HistoryQuestionSelectUI>()
-            ?.Show(manager.contextPatient, manager, manager.contextSystem, questionsForSystem);
+            ?.Show(manager.contextPatient, manager, manager.contextQuestionListTitle, manager.contextQuestionList);
     }
 
     public void UpdateState(UIStateMachine stateMachine) { }

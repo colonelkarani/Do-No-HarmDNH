@@ -51,7 +51,7 @@ public class PatientActionUI : MonoBehaviour
     void OnHistorySelected()
     {
         if (currentPatient == null || uiManager == null) return;
-        uiManager.OpenHistorySystems(currentPatient);
+        uiManager.OpenHistoryCategories(currentPatient);
     }
 
     void OnExamChartSelected()

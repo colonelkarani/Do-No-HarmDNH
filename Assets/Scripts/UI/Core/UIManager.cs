@@ -9,6 +9,7 @@ public class UIManager : MonoBehaviour
     [Header("UI Panels")]
     public GameObject patientActionPanel;
     public GameObject stationSelectPanel;
+    public GameObject historyCategorySelectPanel;
     public GameObject historySystemSelectPanel;
     public GameObject historyQuestionSelectPanel;
 
@@ -48,13 +49,16 @@ public class UIManager : MonoBehaviour
     [HideInInspector] public ExamType contextExamType;
     [HideInInspector] public SampleSourceType contextSampleSource;
     [HideInInspector] public PlayerInventory contextPlayerInventory;
-    [HideInInspector] public ImagingModality contextImagingModality; // NEW
-    [HideInInspector] public BodyRegion contextImagingRegion;        // NEW
+    [HideInInspector] public ImagingModality contextImagingModality; 
+    [HideInInspector] public BodyRegion contextImagingRegion;     
+    [HideInInspector] public string contextQuestionListTitle;       
+[HideInInspector] public List<HistoryQuestionTemplate> contextQuestionList;
 
     // Cached states
     public HUDState hudState { get; private set; }
     public PatientActionUIState patientActionUIState { get; private set; }
     public StationSelectUIState stationSelectUIState { get; private set; }
+    public HistoryCategorySelectUIState historyCategorySelectUIState { get; private set; }
     public HistorySystemSelectUIState historySystemSelectUIState { get; private set; }
     public HistoryQuestionSelectUIState historyQuestionSelectUIState { get; private set; }
     public ExamSystemSelectUIState examSystemSelectUIState { get; private set; }
@@ -70,6 +74,7 @@ public class UIManager : MonoBehaviour
         hudState = new HUDState();
         patientActionUIState = new PatientActionUIState();
         stationSelectUIState = new StationSelectUIState();
+        historyCategorySelectUIState = new HistoryCategorySelectUIState();
         historySystemSelectUIState = new HistorySystemSelectUIState();
         historyQuestionSelectUIState = new HistoryQuestionSelectUIState();
         examSystemSelectUIState = new ExamSystemSelectUIState();
@@ -118,10 +123,24 @@ public class UIManager : MonoBehaviour
         stateMachine.ChangeState(stationSelectUIState);
     }
 
+    public void OpenHistoryCategories(PatientController patient) // NEW — replaces old direct entry
+    {
+        contextPatient = patient;
+        stateMachine.ChangeState(historyCategorySelectUIState);
+    }
+
     public void OpenHistorySystems(PatientController patient)
     {
         contextPatient = patient;
         stateMachine.ChangeState(historySystemSelectUIState);
+    }
+
+    public void OpenHistoryQuestionList(PatientController patient, string title, List<HistoryQuestionTemplate> questions) // NEW — single generic entry point
+    {
+        contextPatient = patient;
+        contextQuestionListTitle = title;
+        contextQuestionList = questions;
+        stateMachine.ChangeState(historyQuestionSelectUIState);
     }
 
     public void OpenHistoryQuestions(PatientController patient, MedicalSystem system)
@@ -190,6 +209,7 @@ public class UIManager : MonoBehaviour
     {
         if (patientActionPanel != null) patientActionPanel.SetActive(false);
         if (stationSelectPanel != null) stationSelectPanel.SetActive(false);
+        if (historyCategorySelectPanel != null) historyCategorySelectPanel.SetActive(false);
         if (historySystemSelectPanel != null) historySystemSelectPanel.SetActive(false);
         if (historyQuestionSelectPanel != null) historyQuestionSelectPanel.SetActive(false);
         if (examSystemSelectPanel != null) examSystemSelectPanel.SetActive(false);
@@ -197,8 +217,8 @@ public class UIManager : MonoBehaviour
         if (examSiteSelectPanel != null) examSiteSelectPanel.SetActive(false);
         if (drawSampleSourceSelectPanel != null) drawSampleSourceSelectPanel.SetActive(false);
         if (drawSamplePanelSelectPanel != null) drawSamplePanelSelectPanel.SetActive(false);
-        if (imagingRegionSelectPanel != null) imagingRegionSelectPanel.SetActive(false);   // NEW
-        if (imagingRequestSelectPanel != null) imagingRequestSelectPanel.SetActive(false); // NEW
+        if (imagingRegionSelectPanel != null) imagingRegionSelectPanel.SetActive(false);   
+        if (imagingRequestSelectPanel != null) imagingRequestSelectPanel.SetActive(false); 
     }
 
     public void ExaminationIconsToggle(bool isOpened)

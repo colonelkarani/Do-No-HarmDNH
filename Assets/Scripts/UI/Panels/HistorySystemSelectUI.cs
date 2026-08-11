@@ -3,6 +3,7 @@ using UnityEngine.UI;
 using TMPro;
 using System;
 using System.Text.RegularExpressions;
+using System.Collections.Generic;
 
 public class HistorySystemSelectUI : MonoBehaviour
 {
@@ -51,13 +52,13 @@ public class HistorySystemSelectUI : MonoBehaviour
         panelRoot.SetActive(true);
     }
 
-    private void OnSystemChosen(MedicalSystem selectedSystem)
-    {
-        Debug.Log($"Chosen System: {selectedSystem}");
-        
-        // Pass the chosen system into your next UI state or question list UI here
-        uiManager.OpenHistoryQuestions(currentPatient, selectedSystem);
-    }
+private void OnSystemChosen(MedicalSystem selectedSystem)
+{
+    List<HistoryQuestionTemplate> questions = uiManager.globalHistoryDatabase.GetQuestionsBySystem(selectedSystem);
+    Debug.Log($"[ROS] {selectedSystem} → {questions.Count} questions found");
+    string title = $"Review of Systems — {FormatEnumName(selectedSystem.ToString())}";
+    uiManager.OpenHistoryQuestionList(currentPatient, title, questions);
+}
 
     public void Hide()
     {
