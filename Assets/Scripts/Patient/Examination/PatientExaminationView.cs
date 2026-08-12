@@ -9,7 +9,6 @@ public class PatientExaminationView : MonoBehaviour
     [SerializeField] private CinemachineCamera examCamera;
     [SerializeField] private ExamHotspotClickHandler clickHandler;
 
-    [SerializeField] private UIManager uIManager;
 
     private PatientExamViewpoints currentViewpoints;
 
@@ -40,7 +39,6 @@ public class PatientExaminationView : MonoBehaviour
         examCamera.gameObject.SetActive(true);
         clickHandler.enabled = true;
         MoveCameraToRegion(currentViewpoints.defaultRegion);
-        uIManager.ExaminationIconsToggle(true);
     }
 
     public void MoveCameraToRegion(BodyRegion region)
@@ -53,21 +51,17 @@ public class PatientExaminationView : MonoBehaviour
     }
 
     public void EndExamination(Transform patientTransform)
-{
-    if (currentViewpoints != null && currentViewpoints.hotspotContainer != null)
-        currentViewpoints.hotspotContainer.SetActive(false); // hide hotspots on exit
+    {
+        if (currentViewpoints != null && currentViewpoints.hotspotContainer != null)
+            currentViewpoints.hotspotContainer.SetActive(false); // hide hotspots on exit
 
-    var animator = patientTransform.GetComponent<Animator>();
-    if (animator != null) animator.speed = 1f; // resume
+        var animator = patientTransform.GetComponent<Animator>();
+        if (animator != null) animator.speed = 1f; // resume
 
-    examCamera.gameObject.SetActive(false);
-    clickHandler.enabled = false;
-    examCamera.Follow = null;
-    examCamera.LookAt = null;
-    currentViewpoints = null;
-
-    uIManager.ExaminationIconsToggle(false);
-
-}
-
+        examCamera.gameObject.SetActive(false);
+        clickHandler.enabled = false;
+        examCamera.Follow = null;
+        examCamera.LookAt = null;
+        currentViewpoints = null;
+    }
 }

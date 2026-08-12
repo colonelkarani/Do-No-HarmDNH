@@ -39,7 +39,7 @@ public static class LabSampleCollector
                 usedSlot.currentState = ItemState.Used;
         }
 
-        PlayerLabOrders.Instance?.MarkOrdered(patient, panel);
+        PlayerLabOrders.Instance?.MarkOrdered(patient, panel, patient.currentStageIndex);
         inventory.NotifyInventoryChanged();
         return true;
     } 

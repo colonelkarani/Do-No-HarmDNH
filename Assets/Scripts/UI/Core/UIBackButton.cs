@@ -4,7 +4,12 @@ using UnityEngine.UI;
 public class UIBackButton : MonoBehaviour
 {
     [SerializeField] private Button backButton;
-    [SerializeField] private UIManager uiManager;
+    private UINavigator navigator;
+
+    private void Start()
+    {
+        navigator = GetComponentInParent<UINavigator>();
+    }
 
     private void OnEnable()
     {
@@ -18,5 +23,5 @@ public class UIBackButton : MonoBehaviour
             backButton.onClick.RemoveListener(HandleBack);
     }
 
-    private void HandleBack() => uiManager.GoBack();
+    private void HandleBack() => navigator.Back();
 }

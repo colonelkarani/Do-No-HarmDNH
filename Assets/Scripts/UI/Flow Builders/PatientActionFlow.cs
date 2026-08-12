@@ -1,0 +1,66 @@
+using System.Collections.Generic;
+
+public static class PatientActionFlow
+{
+    public static ListScreenRequest BuildRequest(PatientController patient, PlayerController player, UINavigator nav, UIManager uiManager)
+    {
+        var interact = patient.GetComponent<PatientInteract>();
+        var stations = interact != null ? interact.hospitalStations : new List<HospitalStation>();
+        var inventory = player.GetComponent<PlayerInventory>();
+
+        var options = new List<ListOption>
+        {
+            new ListOption
+            {
+                Label = "History",
+                OnSelected = () => nav.Push(ScreenIds.HistoryCategorySelect,
+                    HistoryFlowBuilder.BuildCategoryRequest(patient, nav, uiManager.globalHistoryDatabase))
+            },
+            new ListOption
+            {
+                Label = "Examine (bedside)",
+                OnSelected = () =>
+                {
+                    nav.CloseAll();
+                    player.StartExaminingPatient(patient);
+                }
+            },
+            new ListOption
+            {
+                Label = "Examination Chart",
+                OnSelected = () => nav.Push(ScreenIds.ExamSystemSelect,
+                    ExamFlowBuilder.BuildSystemRequest(patient, nav, uiManager.globalExamDatabase))
+            },
+            new ListOption
+            {
+                Label = "Draw Sample",
+                OnSelected = () => nav.Push(ScreenIds.DrawSampleSourceSelect,
+                    DrawSampleFlowBuilder.BuildSourceRequest(patient, inventory, nav, uiManager.globalLabPanelDatabase))
+            },
+            new ListOption
+            {
+                Label = "Send to Station",
+                OnSelected = () => nav.Push(ScreenIds.StationSelect, BuildStationRequestWithClose(patient, stations, nav))
+            }
+        };
+
+        return new ListScreenRequest { Title = $"Actions for {patient.name}", Options = options };
+    }
+
+    // Wraps StationFlowBuilder's options so picking a station also closes the whole menu —
+    // ordering a patient to a station is a terminal action, unlike every other option above.
+    private static ListScreenRequest BuildStationRequestWithClose(PatientController patient, List<HospitalStation> stations, UINavigator nav)
+    {
+        var request = StationFlowBuilder.BuildRequest(patient, stations);
+        foreach (var option in request.Options)
+        {
+            var originalAction = option.OnSelected;
+            option.OnSelected = () =>
+            {
+                originalAction?.Invoke();
+                nav.CloseAll();
+            };
+        }
+        return request;
+    }
+}

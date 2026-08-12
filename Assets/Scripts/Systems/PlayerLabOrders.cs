@@ -5,8 +5,7 @@ public class PlayerLabOrders : MonoBehaviour
 {
     public static PlayerLabOrders Instance { get; private set; }
 
-    private Dictionary<PatientController, HashSet<LabPanelTemplate>> orderedPanels 
-        = new Dictionary<PatientController, HashSet<LabPanelTemplate>>();
+    private HashSet<(PatientController patient, LabPanelTemplate panel, int stageIndex)> orderedKeys = new();
 
     private void Awake()
     {
@@ -14,18 +13,18 @@ public class PlayerLabOrders : MonoBehaviour
         else { Destroy(gameObject); return; }
     }
 
-    public bool WasOrdered(PatientController patient, LabPanelTemplate panel)
+    public bool WasOrderedThisStage(PatientController patient, LabPanelTemplate panel, int stageIndex)
     {
-        return orderedPanels.TryGetValue(patient, out var set) && set.Contains(panel);
+        return orderedKeys.Contains((patient, panel, stageIndex));
     }
 
-    public void MarkOrdered(PatientController patient, LabPanelTemplate panel)
+    public void MarkOrdered(PatientController patient, LabPanelTemplate panel, int stageIndex)
     {
-        if (!orderedPanels.TryGetValue(patient, out var set))
-        {
-            set = new HashSet<LabPanelTemplate>();
-            orderedPanels[patient] = set;
-        }
-        set.Add(panel);
+        orderedKeys.Add((patient, panel, stageIndex));
+    }
+
+    public void ClearForPatient(PatientController patient)
+    {
+        orderedKeys.RemoveWhere(k => k.patient == patient);
     }
 }

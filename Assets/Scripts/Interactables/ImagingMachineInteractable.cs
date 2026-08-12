@@ -20,7 +20,7 @@ public class ImagingMachineInteract : MonoBehaviour, IInteractable
             return;
         }
 
-        uiManager.OpenImagingRegionSelect(linkedStation.occupyingPatient, modality);
+        uiManager.OpenImagingFlow(linkedStation.occupyingPatient, modality);
     }
 
     public string GetInteractPrompt()

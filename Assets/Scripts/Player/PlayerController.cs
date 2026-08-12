@@ -106,13 +106,13 @@ public class PlayerController : MonoBehaviour
         ReadMovementInput();
         UpdateInteractUI();
         stateMachine.Tick();
-        if (uiManager != null) uiManager.UpdateUI(); 
     }
 
     private void FixedUpdate()
     {
         stateMachine.FixedTick();
     }
+
 
 //ToolBox Methods
 
