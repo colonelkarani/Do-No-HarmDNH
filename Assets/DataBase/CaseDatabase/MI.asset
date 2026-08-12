@@ -19,30 +19,11 @@ MonoBehaviour:
   - {fileID: 0}
   urgency: 0
   stages:
-  - stageName: 
-    isHealedEndState: 0
-    isFatalEndState: 0
-    durationInSeconds: 0
-    progressionType: 0
-    triggerHeartRateThreshold: 0
-    triggerSystolicBPThreshold: 0
-    heartRate: 0
-    systolicBP: 0
-    diastolicBP: 0
-    oxygenSaturation: 0
-    temperature: 0
-    respiratoryRate: 0
-    heartRateVariance: 0
-    bpVariance: 0
-    spo2Variance: 0
-    tempVariance: 0
-    rrVariance: 0
+  - template: {fileID: 11400000, guid: 69fc7b845102eaa4cac3ff4da6367e8a, type: 2}
     historyClues:
     - questionTemplate: {fileID: 11400000, guid: efe300c2680221c449f3fea12c8f7683, type: 2}
       patientAnswerText: Yes I am feeling pain.
-      isCriticalRedFlag: 0
-    - questionTemplate: {fileID: 11400000, guid: efe300c2680221c449f3fea12c8f7683, type: 2}
-      patientAnswerText: Yes I am feeling pain.
+      chartNote: 
       isCriticalRedFlag: 0
     examinationClues: []
     labResults:
@@ -69,4 +50,3 @@ MonoBehaviour:
       radiologyReport: The lungs and pleural spaces are clear. Cardiomediastinal
         contours are normal.
       isAbnormal: 0
-    availableInterventions: []

@@ -13035,6 +13035,7 @@ GameObject:
   - component: {fileID: 2045791410}
   - component: {fileID: 2045791411}
   - component: {fileID: 2045791412}
+  - component: {fileID: 2045791413}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -13375,6 +13376,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4435dd19bb7470f4d8a0fb1faf87ad49, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InterventionProcessor
+--- !u!114 &2045791413
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2045791393}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc5fc618cf95f8642a78027ee5e68a21, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInterventionHistory
 --- !u!1 &2073766424
 GameObject:
   m_ObjectHideFlags: 0

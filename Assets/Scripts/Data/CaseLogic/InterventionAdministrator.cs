@@ -108,7 +108,10 @@ public static class InterventionAdministrator
 
     private static StageInterventionLookup FindStageIntervention(PatientController patient, InterventionData intervention)
     {
-        var current = patient.CurrentStage?.template.availableInterventions.Find(si => si.intervention == intervention);
+        var currentStage = patient.CurrentStage;
+        var current = currentStage?.template != null
+            ? currentStage.template.availableInterventions.Find(si => si.intervention == intervention)
+            : null;
         if (current != null) return new StageInterventionLookup { foundInCurrentStage = true, rule = current };
 
         if (patient.condition != null)
@@ -116,7 +119,9 @@ public static class InterventionAdministrator
             for (int i = 0; i < patient.condition.stages.Count; i++)
             {
                 if (i == patient.currentStageIndex) continue;
-                var match = patient.condition.stages[i].template.availableInterventions.Find(si => si.intervention == intervention);
+                var stage = patient.condition.stages[i];
+                if (stage?.template == null) continue; // guard here too
+                var match = stage.template.availableInterventions.Find(si => si.intervention == intervention);
                 if (match != null) return new StageInterventionLookup { foundInOtherStage = true, rule = match };
             }
         }
@@ -128,7 +133,7 @@ public static class InterventionAdministrator
         switch (rule.outcome)
         {
             case InterventionOutcome.CuresPatient:
-                int healedIndex = patient.condition.stages.FindIndex(s => s.template.isHealedEndState);
+                int healedIndex = patient.condition.stages.FindIndex(s => s.template != null && s.template.isHealedEndState);
                 if (healedIndex >= 0) vitals.AdvanceToStage(healedIndex);
                 break;
             case InterventionOutcome.HaltsProgression:

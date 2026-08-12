@@ -30,4 +30,14 @@ MonoBehaviour:
   spo2Variance: 0.5
   tempVariance: 0.1
   rrVariance: 1
-  availableInterventions: []
+  availableInterventions:
+  - intervention: {fileID: 11400000, guid: cd58620df3b78714690b3477066a2144, type: 2}
+    outcome: 0
+    targetStageIndex: 0
+    adverseTrigger: 0
+    specificEffectToTrigger:
+      effectName: 
+      clinicalDescription: 
+      reputationPenalty: 0
+      burnoutIncrease: 0
+      isFatal: 0
