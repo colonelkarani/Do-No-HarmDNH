@@ -27,6 +27,15 @@ public class UIManager : MonoBehaviour
         SetHudInputEnabled(false);
     }
 
+    public void OpenCupboard(Cupboard cupboard, PlayerController player)
+    {
+        navigator.SetContext(null, player); // no patient context - skips the proximity auto-close check, same as imaging
+        var inventory = player.GetComponent<PlayerInventory>();
+        var request = CupboardFlowBuilder.BuildRequest(cupboard, inventory, navigator);
+        navigator.Push(ScreenIds.CupboardSelect, request);
+        SetHudInputEnabled(false);
+    }
+
     // Called by ImagingMachineInteract — not reached via Patient Actions.
     public void OpenImagingFlow(PatientController patient, ImagingModality modality)
     {

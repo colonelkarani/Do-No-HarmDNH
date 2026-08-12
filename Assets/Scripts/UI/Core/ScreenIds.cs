@@ -12,4 +12,5 @@ public static class ScreenIds
     public const string DrawSamplePanelSelect = "DrawSamplePanelSelect";
     public const string ImagingRegionSelect = "ImagingRegionSelect";
     public const string ImagingRequestSelect = "ImagingRequestSelect";
+    public const string CupboardSelect = "CupboardSelect";
 }
