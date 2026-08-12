@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ea1af15341cd0b4eb1a8d76deca48ad, type: 3}
+  m_Name: NewDiseaseStage
+  m_EditorClassIdentifier: Assembly-CSharp::DiseaseStageTemplate
+  stageName: e.g., Early Inflammation
+  isHealedEndState: 0
+  isFatalEndState: 0
+  durationInSeconds: 120
+  progressionType: 0
+  triggerHeartRateThreshold: -1
+  triggerSystolicBPThreshold: -1
+  heartRate: 75
+  systolicBP: 120
+  diastolicBP: 80
+  oxygenSaturation: 98
+  temperature: 37
+  respiratoryRate: 16
+  heartRateVariance: 2
+  bpVariance: 3
+  spo2Variance: 0.5
+  tempVariance: 0.1
+  rrVariance: 1
+  availableInterventions:
+  - intervention: {fileID: 0}
+    outcome: 0
+    targetStageIndex: 0
+    adverseTrigger: 0
+    specificEffectToTrigger:
+      effectName: 
+      clinicalDescription: 
+      reputationPenalty: 0
+      burnoutIncrease: 0
+      isFatal: 0
