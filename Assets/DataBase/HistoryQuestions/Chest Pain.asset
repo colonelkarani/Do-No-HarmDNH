@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Chest Pain
   m_EditorClassIdentifier: Assembly-CSharp::HistoryQuestionTemplate
   questionId: Hx_CVS_ChestPain
-  system: 0
+  category: 9
+  applicableSystems: 0000000001000000
   questionText: Have you been experiencing any chest pain or tightness?
   defaultNegativeAnswer: No, I haven't had any chest pain at all.
+  defaultNegativeChartNote: no chest pain
   parentQuestionRequirement: {fileID: 0}
   requiresPositiveParentAnswer: 0

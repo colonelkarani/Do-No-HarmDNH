@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Palpitations
   m_EditorClassIdentifier: Assembly-CSharp::HistoryQuestionTemplate
   questionId: Hx_CVS_Palpitations
+  category: 9
   applicableSystems: 00000000
   questionText: Have you felt your heart racing, fluttering, or skipping beats?
   defaultNegativeAnswer: No, my heartbeat feels steady and normal.
+  defaultNegativeChartNote: 
   parentQuestionRequirement: {fileID: 0}
   requiresPositiveParentAnswer: 0
