@@ -20,6 +20,7 @@ public class InventoryUI : MonoBehaviour
     void Start()
     {
         GenerateSlots();
+        RefreshVisuals();
     }
 
     private void OnEnable()

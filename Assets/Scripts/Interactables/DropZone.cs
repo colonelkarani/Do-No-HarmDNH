@@ -19,7 +19,7 @@ public class DropZone : MonoBehaviour, IInteractable
         if (playerIKDrop.IsDropping) return;
 
         InventorySlot selected = playerInventory.SelectedSlot;
-        if (selected == null)
+        if (selected == null || selected.data == null)
         {
             WarningUI.Instance?.ShowWarning("Select an item from your pocket first.");
             return;
@@ -38,7 +38,7 @@ public class DropZone : MonoBehaviour, IInteractable
     public string GetInteractPrompt()
     {
         InventorySlot selected = playerInventory != null ? playerInventory.SelectedSlot : null;
-        if (selected != null)
+        if (selected != null && selected.data != null)
         {
             string action = destroyItemWhenDropped ? "Throw away" : "Place";
             return $"Press E to {action} {selected.data.itemName}";

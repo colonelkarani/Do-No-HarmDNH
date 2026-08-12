@@ -58,12 +58,21 @@ public class TabletViewer : MonoBehaviour
         if (isOpen) Refresh();
     }
 
-    private void Toggle()
+private void Toggle()
+{
+    isOpen = !isOpen;
+    if (tabletPanel != null) tabletPanel.SetActive(isOpen);
+
+    if (isOpen)
     {
-        isOpen = !isOpen;
-        if (tabletPanel != null) tabletPanel.SetActive(isOpen);
-        if (isOpen) Refresh();
+        GameplayInputLock.Instance?.RequestUnlock();
+        Refresh();
     }
+    else
+    {
+        GameplayInputLock.Instance?.Release();
+    }
+}
 
     public void SwitchTab(TabletTab tab)
     {

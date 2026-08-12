@@ -108,6 +108,19 @@ public void SelectSlot(int index)
     OnSelectionChanged?.Invoke();
 }
 
+public void ClearInventory()
+{
+    for (int i = items.Count - 1; i >= 0; i--)
+    {
+        if (items[i].worldObject != null)
+            Destroy(items[i].worldObject);
+    }
+    items.Clear();
+    SelectedSlot = null;
+    OnInventoryChanged?.Invoke();
+    OnSelectionChanged?.Invoke();
+}
+
 public void ClearSelection()
 {
     SelectedSlot = null;
