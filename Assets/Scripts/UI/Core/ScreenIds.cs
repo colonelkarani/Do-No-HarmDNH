@@ -13,4 +13,6 @@ public static class ScreenIds
     public const string ImagingRegionSelect = "ImagingRegionSelect";
     public const string ImagingRequestSelect = "ImagingRequestSelect";
     public const string CupboardSelect = "CupboardSelect";
+    public const string InterventionGroupSelect = "InterventionGroupSelect";
+    public const string InterventionListSelect = "InterventionListSelect";
 }

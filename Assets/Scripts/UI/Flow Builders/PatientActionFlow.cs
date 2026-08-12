@@ -41,6 +41,12 @@ public static class PatientActionFlow
             {
                 Label = "Send to Station",
                 OnSelected = () => nav.Push(ScreenIds.StationSelect, BuildStationRequestWithClose(patient, stations, nav))
+            },
+            new ListOption
+            {
+                Label = "Interventions",
+                OnSelected = () => nav.Push(ScreenIds.InterventionGroupSelect,
+                    InterventionFlowBuilder.BuildGroupRequest(patient, inventory, uiManager.globalInterventionDatabase, uiManager.globalInteractionDatabase, nav))
             }
         };
 

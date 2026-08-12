@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ea1af15341cd0b4eb1a8d76deca48ad, type: 3}
   m_Name: NewDiseaseStage
   m_EditorClassIdentifier: Assembly-CSharp::DiseaseStageTemplate
-  stageName: e.g., Early Inflammation
+  stageName: STEMI Stage 1
   isHealedEndState: 0
   isFatalEndState: 0
   durationInSeconds: 120
@@ -30,14 +30,4 @@ MonoBehaviour:
   spo2Variance: 0.5
   tempVariance: 0.1
   rrVariance: 1
-  availableInterventions:
-  - intervention: {fileID: 0}
-    outcome: 0
-    targetStageIndex: 0
-    adverseTrigger: 0
-    specificEffectToTrigger:
-      effectName: 
-      clinicalDescription: 
-      reputationPenalty: 0
-      burnoutIncrease: 0
-      isFatal: 0
+  availableInterventions: []

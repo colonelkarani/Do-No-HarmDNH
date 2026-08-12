@@ -25,7 +25,22 @@ public class InterventionData : ScriptableObject
     [Header("Safety & Interactions")]
     [Tooltip("Which allergens this intervention contains. Cross-checked against PatientProfile.knownAllergies by asset reference, not by name.")]
     public List<AllergenData> containsAllergens = new List<AllergenData>();
+
+    [Tooltip("Fires if the patient is allergic to any entry in containsAllergens above. Explicit — never inferred from list order.")]
+    public AdverseEffect allergicReactionEffect;
+
+    [Tooltip("Fires if this intervention is given to a patient whose current disease has NO StageIntervention entry for it anywhere in its stage list (i.e., it isn't indicated for this condition at all).")]
+    public AdverseEffect inappropriateUseEffect;
+
     public List<AdverseEffect> possibleAdverseEffects = new List<AdverseEffect>();
+
+    [Header("Availability")]
+    [Tooltip("If true, the player must be holding primaryItem to perform this. False = always available from the action menu (counselling, handoff, CPR without equipment, etc).")]
+    public bool requiresPrimaryItem = true;
+
+    [Header("Timing")]
+    [Tooltip("How long this takes to perform, e.g. a counselling conversation or a minor procedure. 0 = instant.")]
+    public float performDuration = 0f;
 
     [Header("Interaction Timing")]
     [Tooltip("How many seconds after administration this drug still counts as 'in the patient's system' for DrugInteractionRule checks. " +

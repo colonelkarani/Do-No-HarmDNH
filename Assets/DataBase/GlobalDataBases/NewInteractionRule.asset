@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f953c55d08613854ab431ec1a3a58ec9, type: 3}
+  m_Name: NewInteractionRule
+  m_EditorClassIdentifier: Assembly-CSharp::DrugInteractionRule
+  drugAlreadyInSystem: {fileID: 0}
+  newlyAdministeredDrug: {fileID: 0}
+  interactionEffect:
+    effectName: e.g., Anaphylaxis, Fluid Overload
+    clinicalDescription: e.g., Patient develops sudden shortness of breath and urticaria.
+    reputationPenalty: -10
+    burnoutIncrease: 5
+    isFatal: 0
+  clinicalExplanation: 

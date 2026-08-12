@@ -9,6 +9,8 @@ public class UIManager : MonoBehaviour
     public ExaminationDatabase globalExamDatabase;
     public LabPanelDatabase globalLabPanelDatabase;
     public ImagingRequestDatabase globalImagingDatabase;
+    public InterventionDatabase globalInterventionDatabase;
+    public DrugInteractionRuleDatabase globalInteractionDatabase;
 
     public UINavigator Navigator => navigator;
 

@@ -17,14 +17,33 @@ MonoBehaviour:
   description: Antiplatelet, first-line for suspected ACS. Chewed, not swallowed,
     for faster absorption.
   route: 0
-  dosage: 
-  safetyPrecautions: 
-  primaryItem: {fileID: 0}
+  dosage: 300mg, chewed
+  safetyPrecautions: Withhold if active GI bleed or known aspirin/NSAID allergy.
+  primaryItem: {fileID: 11400000, guid: 67768cbdff87790418c2653cc00eedce, type: 2}
   proceduralKitRequirements: []
   containsAllergens:
-  - {fileID: 0}
-  possibleAdverseEffects: []
-  remainsActiveForSeconds: 0
+  - {fileID: 11400000, guid: b7c56b6c15529184ab2ff0508fc43b85, type: 2}
+  allergicReactionEffect:
+    effectName: Anaphylaxis
+    clinicalDescription: Patient develops sudden shortness of breath and urticaria.
+    reputationPenalty: -10
+    burnoutIncrease: 5
+    isFatal: 1
+  inappropriateUseEffect:
+    effectName: e.g., Anaphylaxis, Fluid Overload
+    clinicalDescription: e.g., Patient develops sudden shortness of breath and urticaria.
+    reputationPenalty: -10
+    burnoutIncrease: 5
+    isFatal: 0
+  possibleAdverseEffects:
+  - effectName: GI Bleed
+    clinicalDescription: Aspirin worsens an active GI bleed
+    reputationPenalty: 0
+    burnoutIncrease: 0
+    isFatal: 0
+  requiresPrimaryItem: 1
+  performDuration: 1.32
+  remainsActiveForSeconds: 600
   vitalModifiers:
   - heartRateChange: 0
     systolicBPChange: 0
