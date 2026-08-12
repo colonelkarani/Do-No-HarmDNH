@@ -606,11 +606,11 @@ public interface IInteractable
 | # | Issue | Impact |
 |---|-------|--------|
 | 6 | **Singleton proliferation** (10+) | Hard to test, hard to support multi-scene, no DI/service locator |
-| 7 | **UIManager is a god object** | Holds 4 databases, 12+ panel refs, 12+ state refs, 10+ context fields. High coupling |
+| 7 | **UIManager is a god object (✅Fixed)**| Holds 4 databases, 12+ panel refs, 12+ state refs, 10+ context fields. High coupling |
 | 8 | **Duplicate per-patient dictionary pattern** | `PlayerLabOrders`, `PlayerLabResults`, `PlayerImagingResults`, `PlayerTabletHistory`, `PlayerTabletExam` all repeat the same `Dictionary<PatientController, …>` pattern with no shared base |
-| 9 | **Duplicate UI logic** | `HistoryQuestionSelectUI` and `ExamSiteSelectUI` share nearly identical "ask → answer → +/- buttons" flow with no shared base class or component |
-| 10 | **UIStateMachine stack bug potential** | `ChangeState` always pushes, including re-entering same flow; deep navigation may produce unexpected back behavior |
-| 11 | **Orphaned `InvestigationsSelectUI`** | Not registered in `UIManager`; superseded by `DrawSamplePanelSelectUI` |
+| 9 | **Duplicate UI logic (✅Fixed)** | `HistoryQuestionSelectUI` and `ExamSiteSelectUI` share nearly identical "ask → answer → +/- buttons" flow with no shared base class or component |
+| 10 | **UIStateMachine stack bug potential(✅Fixed by removing state machine)** | `ChangeState` always pushes, including re-entering same flow; deep navigation may produce unexpected back behavior |
+| 11 | **Orphaned `InvestigationsSelectUI`(✅Fixed by removing state machine)** | Not registered in `UIManager`; superseded by `DrawSamplePanelSelectUI` |
 | 12 | **`ExaminationIconsToggle` is a stub** | Only logs to console; `UIManager.ExaminationBoxes` list unused |
 
 ### 10.3 Code Quality Issues
