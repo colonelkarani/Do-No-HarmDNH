@@ -1,14 +1,13 @@
-using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine;
 
 [CreateAssetMenu(fileName = "NewPatientCondition", menuName = "DoNoHarm/Database/Patient Condition")]
 public class PatientCondition : ScriptableObject
 {
     public string conditionName = "e.g., Case 001 - Abdominal Pain";
-    
-    [Header("The Answer Key (Hidden from player)")]
-    public List<DifferentialData> trueDiagnoses =  new List<DifferentialData>(); 
 
+    [Header("The Answer Key (Hidden from player)")]
+    public List<DifferentialData> trueDiagnoses = new List<DifferentialData>();
 
     [Header("The Differential Pool (What the player sees)")]
     [Tooltip("The pool of likely suspects. The true diagnoses MUST exist somewhere in this list.")]
@@ -18,44 +17,21 @@ public class PatientCondition : ScriptableObject
     public TriageUrgency urgency = TriageUrgency.Routine;
 
     [Header("Disease Progression (Stages)")]
-    public List<DiseaseStage> stages = new List<DiseaseStage>();
+    [Tooltip("Each entry pairs a reusable DiseaseStageTemplate with THIS patient's specific answers and findings for that stage.")]
+    public List<PatientStage> stages = new List<PatientStage>();
 }
 
-// =========================================================================
-// DISEASE STAGES & EXAMINATIONS
-// =========================================================================
-
+/// <summary>
+/// One stage of THIS patient's journey through their condition. Points at a reusable
+/// DiseaseStageTemplate for the physiology/timing/treatment-response (see DiseaseStageTemplate.cs),
+/// and adds only what's unique to this specific patient at this stage: what they say, what you
+/// find on exam, their lab/imaging results.
+/// </summary>
 [System.Serializable]
-public class DiseaseStage
+public class PatientStage
 {
-    public string stageName = "e.g., Early Inflammation";
-
-    [Header("Stage Type")]
-    public bool isHealedEndState = false;
-    public bool isFatalEndState = false;
-    
-    [Header("Time & Baseline Vitals")]
-    public float durationInSeconds = 120f;
-
-    [Header("Progression Rules")]
-    public StageProgressionType progressionType = StageProgressionType.TimeOnly;
-    public int triggerHeartRateThreshold = -1; 
-    public int triggerSystolicBPThreshold = -1;
-    
-    [Tooltip("The BASELINE values the monitor will hover around")]
-    public int heartRate = 75;
-    public int systolicBP = 120;
-    public int diastolicBP = 80;
-    public float oxygenSaturation = 98f;
-    public float temperature = 37.0f;
-    public int respiratoryRate = 16;
-
-    [Header("Monitor Realism (Physiological Variance)")]
-    public int heartRateVariance = 2;
-    public int bpVariance = 3;
-    public float spo2Variance = 0.5f;
-    public float tempVariance = 0.1f;
-    public int rrVariance = 1;
+    [Tooltip("The reusable disease-stage definition this patient's stage is based on")]
+    public DiseaseStageTemplate template;
 
     [Header("History Findings (What the patient tells you)")]
     [Tooltip("The specific questions the patient will answer positively in this stage")]
@@ -70,9 +46,6 @@ public class DiseaseStage
 
     [Header("Imaging")]
     public List<ImagingResult> imagingResults = new List<ImagingResult>();
-
-    [Header("Treatment & Interventions")]
-    public List<StageIntervention> availableInterventions = new List<StageIntervention>();
 }
 
 [System.Serializable]
@@ -80,14 +53,11 @@ public class HistoryClue
 {
     [Tooltip("LINK: Which question from the global list is positive for THIS patient?")]
     public HistoryQuestionTemplate questionTemplate;
-
     [TextArea(2, 3)]
     [Tooltip("What THIS specific patient says when asked this question")]
     public string patientAnswerText;
-    
     [Tooltip("Short chart-note version for the tablet. Leave empty to reuse the full answer above.")]
     public string chartNote;
-
     [Tooltip("Is this a critical red-flag symptom that heavily points to the true diagnosis?")]
     public bool isCriticalRedFlag = false;
 }
@@ -97,11 +67,9 @@ public class ExaminationClue
 {
     [Tooltip("LINK: which site from the global list is positive for THIS patient?")]
     public ExaminationTemplate examTemplate;
-
     [TextArea(3, 5)]
     [Tooltip("What THIS specific patient shows/sounds like at this site")]
     public string positiveFindingText;
-
     public bool isCriticalFinding = false;
 
     [Header("Audio")]
@@ -109,22 +77,6 @@ public class ExaminationClue
 
     [Header("Visual Evidence")]
     public Sprite visualEvidence;
-}
-
-// =========================================================================
-// INTERVENTIONS BRIDGE
-// =========================================================================
-
-[System.Serializable]
-public class StageIntervention
-{
-    public InterventionData intervention;
-    public InterventionOutcome outcome;
-    public int targetStageIndex = -1; // -1 = default linear advance
-
-    [Header("Risk Assessment")]
-    public AdverseTrigger adverseTrigger;
-    public AdverseEffect specificEffectToTrigger;
 }
 
 [System.Serializable]

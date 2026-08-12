@@ -176,7 +176,7 @@ private void OnDestroy()
     }
     
 // Medical Logic Here
-public DiseaseStage CurrentStage
+public PatientStage CurrentStage
 {
     get
     {

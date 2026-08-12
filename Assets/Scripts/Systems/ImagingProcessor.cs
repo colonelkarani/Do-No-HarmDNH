@@ -18,7 +18,7 @@ private IEnumerator ProcessRoutine(PatientController patient, ImagingRequestTemp
     if (patient == null || patient.condition == null) yield break;
     if (stageIndex < 0 || stageIndex >= patient.condition.stages.Count) yield break;
 
-    DiseaseStage stage = patient.condition.stages[stageIndex];
+    PatientStage stage = patient.condition.stages[stageIndex];
     ImagingResult authoredResult = stage.imagingResults.Find(r => r.requestTemplate == request);
 
     ImagingResult finalResult = authoredResult ?? BuildNormalResult(request);

@@ -50,7 +50,7 @@ private void ProcessSample(SampleInstance sample)
     int stageIndex = sample.stageIndexAtCollection;
     if (stageIndex < 0 || stageIndex >= patient.condition.stages.Count) return;
 
-    DiseaseStage stage = patient.condition.stages[stageIndex];
+    PatientStage stage = patient.condition.stages[stageIndex];
     LabPanelTemplate panel = sample.targetPanel;
 
     // Authored abnormal result for this panel, if any (may be entirely absent)

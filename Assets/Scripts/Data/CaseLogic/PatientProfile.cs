@@ -1,5 +1,5 @@
-using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine;
 
 [CreateAssetMenu(fileName = "NewPatientProfile", menuName = "DoNoHarm/Database/Patient Profile")]
 public class PatientProfile : ScriptableObject
@@ -14,10 +14,12 @@ public class PatientProfile : ScriptableObject
     [TextArea(1, 2)] public string chiefComplaint;
 
     [Header("Patient Safety Data")]
-    public List<string> knownAllergies = new List<string>();
+    [Tooltip("Cross-checked against InterventionData.containsAllergens by asset reference, not by name.")]
+    public List<AllergenData> knownAllergies = new List<AllergenData>();
 
     [Header("Clinical Background")]
     public List<string> pastMedicalHistory;
+
     [Header("Current Home Medications")]
     [Tooltip("Link to the InterventionData database so the game can check for drug interactions.")]
     public List<HomeMedication> currentHomeMedications = new List<HomeMedication>();
@@ -33,7 +35,6 @@ public class HomeMedication
 {
     [Tooltip("The actual drug from your database")]
     public InterventionData medication;
-    
     [Tooltip("How much they take at home (e.g., '500mg Twice Daily')")]
     public string dosageRegimen;
 }
