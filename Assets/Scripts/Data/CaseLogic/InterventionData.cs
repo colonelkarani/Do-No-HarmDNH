@@ -22,12 +22,21 @@ public class InterventionData : ScriptableObject
     [Tooltip("ALL other items needed to safely perform this intervention (e.g., Gloves, Swab, Tourniquet). Uses the same KitRequirement system as Labs!")]
     public List<KitRequirement> proceduralKitRequirements = new List<KitRequirement>();
 
-    [Header("Safety & Interactions")]
-    public List<string> containsAllergens = new List<string>();
+ [Header("Allergen Cross-Reference")]
+    [Tooltip("Which allergen tags apply to this drug? Matched against PatientProfile.knownAllergies at runtime. Enum — not free text.")]
+    public List<AllergenTag> containsAllergens = new List<AllergenTag>();
+
+    [Header("Known Adverse Effects")]
+    [Tooltip("The complete side-effect profile for this drug. Authored ONCE here. StageIntervention references INTO this list by index.")]
     public List<AdverseEffect> possibleAdverseEffects = new List<AdverseEffect>();
 
     [Header("Physiological Effects")]
     public List<VitalModifier> vitalModifiers = new List<VitalModifier>();
+
+    [Header("Redosing")]
+    [Tooltip("Minimum real-time seconds before this can be given again to the same patient. 0 = no limit. Prevents spam-clicking GTN/epinephrine.")]
+    [Min(0f)]
+    public float minRedoseIntervalSeconds = 0f;
 }
 
 // =========================================================================

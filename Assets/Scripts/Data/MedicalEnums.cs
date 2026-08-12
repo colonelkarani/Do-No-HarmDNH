@@ -17,19 +17,32 @@ public enum ExamType { Inspection, Auscultation, Percussion, Palpation }
 
 public enum InterventionCategory 
 { 
-    Pharmacological_Oral, Pharmacological_IV, Pharmacological_IM, 
-    Pharmacological_Topical, Procedure_Surgical, Procedure_Minor, 
-    LifeSupport, Counseling, Handoff, Administrative 
+    Pharmacological,       // ALL drugs — sub-filter by RouteOfAdministration in UI if needed
+    Procedure_Surgical, 
+    Procedure_Minor, 
+    LifeSupport, 
+    Counseling, 
+    Handoff, 
+    Administrative 
 }
 
+// Outcome describes effect on DISEASE PROGRESSION, not on vitals/symptoms.
+// A drug can be SymptomaticOnly (doesn't change the stage) while still
+// having real physiological effects via VitalModifier.
 public enum InterventionOutcome 
 { 
-    CuresPatient, HaltsProgression, WorsensCondition, NoEffect 
+    CuresPatient,       // Disease resolved — jump to healed end state
+    HaltsProgression,   // Disease stabilized — advance to a "safe" stage but not cured
+    WorsensCondition,   // Disease accelerated — stay or jump to a worse stage
+    SymptomaticOnly     // Symptoms/vitals affected but disease progression unchanged
 }
 
 public enum AdverseTrigger 
 { 
-    Never, Always, IfUnnecessary, IfWrongStage 
+    Never,           // This intervention never triggers its adverse effects in this stage
+    Always,          // Always roll for adverse effect regardless of outcome
+    IfUnnecessary,   // Only trigger if the drug was SymptomaticOnly (wrong disease)
+    IfWrongStage     // Only trigger if the drug WorsensCondition (right drug, wrong timing)
 }
 
 public enum TriageUrgency { Routine, Urgent, Critical }
@@ -185,4 +198,19 @@ public enum HistoryCategory
     SocialHistory,
     ObstetricGynecological,
     ReviewOfSystems
+}
+
+public enum AllergenTag 
+{ 
+    Penicillin, 
+    Cephalosporins,   // Cross-reacts with penicillin ~10% — clinically important to track separately
+    Sulfa, 
+    NSAIDs, 
+    Aspirin,          // Separate from NSAIDs because aspirin-exacerbated respiratory disease is a distinct clinical entity
+    Opioids, 
+    Latex, 
+    Iodine, 
+    ContrastDye,      // Separate from iodine — many "iodine allergy" labels are actually contrast reactions
+    LocalAnesthetics, 
+    Other 
 }

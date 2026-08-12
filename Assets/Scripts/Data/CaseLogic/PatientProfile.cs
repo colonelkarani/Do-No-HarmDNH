@@ -13,8 +13,9 @@ public class PatientProfile : ScriptableObject
     [TextArea(2, 4)] public string nurseReport;
     [TextArea(1, 2)] public string chiefComplaint;
 
-    [Header("Patient Safety Data")]
-    public List<string> knownAllergies = new List<string>();
+     [Header("Patient Safety Data")]
+    [Tooltip("Allergen tags — matched against InterventionData.containsAllergens at runtime using exact enum comparison. No string matching.")]
+    public List<AllergenTag> knownAllergies = new List<AllergenTag>();
 
     [Header("Clinical Background")]
     public List<string> pastMedicalHistory;
