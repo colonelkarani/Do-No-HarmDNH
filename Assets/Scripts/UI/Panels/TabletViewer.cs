@@ -16,12 +16,15 @@ public class TabletViewer : MonoBehaviour
     [SerializeField] private TabletSectionView examSection;
     [SerializeField] private TabletSectionView labsSection;
     [SerializeField] private TabletSectionView imagingSection;
+    [SerializeField] private TabletSectionView bedsideSection;
 
     [Header("Section Root GameObjects (for SetActive toggling)")]
     [SerializeField] private GameObject historySectionRoot;
     [SerializeField] private GameObject examSectionRoot;
     [SerializeField] private GameObject labsSectionRoot;
     [SerializeField] private GameObject imagingSectionRoot;
+    [SerializeField] private GameObject bedsideSectionRoot;
+
 
     [Header("Tab Buttons")]
     [SerializeField] private List<TabletTabButton> tabButtons;
@@ -34,7 +37,7 @@ public class TabletViewer : MonoBehaviour
     private TabletTab currentTab = TabletTab.History;
     private List<ImagingResult> currentImagingResults;
     private int selectedImagingIndex = -1;
-
+    private PlayerBedsideResults bedsideResults;
     private void Awake()
     {
         if (tabletPanel != null) tabletPanel.SetActive(false);
@@ -56,6 +59,11 @@ public class TabletViewer : MonoBehaviour
     {
         currentTarget = patient;
         if (isOpen) Refresh();
+
+        // Cache the player's bedside results component (assuming player is in scene)
+        var player = FindFirstObjectByType<PlayerController>();
+        if (player != null)
+            bedsideResults = player.GetComponent<PlayerBedsideResults>();
     }
 
 private void Toggle()
@@ -110,6 +118,10 @@ private void Toggle()
             case TabletTab.Labs:
                 labsSection.SetText(BuildLabsText());
                 labsSection.ResetScroll();
+                break;
+            case TabletTab.Bedside:
+                BuildBedsideSection();
+                bedsideSection.ResetScroll();
                 break;
             case TabletTab.Imaging:
                 BuildImagingSection();
@@ -209,6 +221,26 @@ private void Toggle()
 
         // Default to showing the most recent study, same as before, but now it's just the initial selection
         SelectImagingStudy(currentImagingResults.Count - 1);
+    }
+
+    private void BuildBedsideSection()
+    {
+        var results = bedsideResults.GetResultsFor(currentTarget);
+        if (results == null || results.Count == 0)
+        {
+            bedsideSection.SetText("No bedside tests performed yet.");
+            return;
+        }
+
+        System.Text.StringBuilder sb = new System.Text.StringBuilder();
+        foreach (var result in results)
+        {
+            string flag = result.isAbnormal ? " <color=red>⚠ ABORMAL</color>" : "";
+            sb.AppendLine($"<b>{result.test.testName}</b>{flag}");
+            sb.AppendLine($"  {result.patientValue} {result.test.units}");
+            sb.AppendLine();
+        }
+        bedsideSection.SetText(sb.ToString());
     }
 
     private void SelectImagingStudy(int index)

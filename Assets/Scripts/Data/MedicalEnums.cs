@@ -232,3 +232,5 @@ public enum HistoryCategory
     ObstetricGynecological,
     ReviewOfSystems
 }
+
+public enum TabletTab { History, Exam, Labs, Imaging, Bedside }

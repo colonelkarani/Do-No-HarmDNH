@@ -11,12 +11,20 @@ public class UIManager : MonoBehaviour
     public ImagingRequestDatabase globalImagingDatabase;
     public InterventionDatabase globalInterventionDatabase;
     public DrugInteractionRuleDatabase globalInteractionDatabase;
+    public BedsideTestDatabase globalBedsideTestDatabase;
+
+    private PlayerBedsideResults bedsideResults;
 
     public UINavigator Navigator => navigator;
 
     private void Awake()
     {
         navigator.OnClosed += () => GameplayInputLock.Instance?.Release();
+        var player = FindFirstObjectByType<PlayerController>();
+        if (player != null)
+            bedsideResults = player.GetComponent<PlayerBedsideResults>();
+        else
+            Debug.LogError("Player not found – bedside results will not work.");
     }
 
     public void OpenPatientActions(PatientController patient, PlayerController player)
@@ -60,4 +68,6 @@ public class UIManager : MonoBehaviour
         if (sqrDist > radius * radius)
             CloseUI();
     }
+
+    public PlayerBedsideResults BedsideResults => bedsideResults;
 }

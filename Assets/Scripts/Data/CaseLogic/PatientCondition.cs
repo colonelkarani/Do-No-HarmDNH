@@ -47,6 +47,12 @@ public class PatientStage
     [Header("Investigations & Labs")]
     public List<LabResult> labResults = new List<LabResult>();
     public List<LabPanelResult> panelResults = new List<LabPanelResult>();
+    [Header("Bedside Tests")]
+    [Tooltip("The normal range key to use for bedside tests at this stage. e.g., 'Fasting', 'PostPrandial', 'Random'. Leave empty to use the test's default range.")]
+    public string bedsideNormalRangeKey = "Random";
+
+    [Tooltip("Authored results for specific bedside tests at THIS stage. Overrides random generation.")]
+    public List<BedsideTestResult> authoredBedsideResults = new List<BedsideTestResult>();
 
     [Header("Imaging")]
     public List<ImagingResult> imagingResults = new List<ImagingResult>();

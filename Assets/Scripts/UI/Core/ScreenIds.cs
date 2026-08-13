@@ -18,4 +18,5 @@ public static class ScreenIds
     public const string DifferentialSystemSelect = "DifferentialSystemSelect";
     public const string DifferentialListSelect = "DifferentialListSelect";
     public const string ActiveDifferentialsSelect = "ActiveDifferentialsSelect";
+    public const string BedsideTestList = "BedsideTestList";
 }

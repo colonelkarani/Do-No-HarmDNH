@@ -52,6 +52,17 @@ public static class PatientActionFlow
             },
             new ListOption
             {
+                Label = "Bedside Tests",
+                OnSelected = () => nav.Push(ScreenIds.BedsideTestList,
+                    BedsideTestFlowBuilder.BuildRequest(
+                        patient,
+                        inventory,
+                        uiManager.globalBedsideTestDatabase,
+                        uiManager.BedsideResults,
+                        nav))
+            },
+            new ListOption
+            {
                 Label = "Add Differential",
                 OnSelected = () => nav.Push(ScreenIds.DifferentialSystemSelect,
                     DifferentialFlowBuilder.BuildSystemRequest(diagnosisLogic, nav))

@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public enum TabletTab { History, Exam, Labs, Imaging }
 
 public class TabletTabButton : MonoBehaviour
 {
