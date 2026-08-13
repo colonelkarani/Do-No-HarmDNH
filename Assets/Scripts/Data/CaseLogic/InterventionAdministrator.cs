@@ -207,10 +207,13 @@ public static class InterventionAdministrator
             var slot = inventory.items.Find(s => s.data == req.item && s.currentState == ItemState.Unused);
             if (slot != null) slot.currentState = ItemState.Used;
         }
-
         if (intervention.requiresPrimaryItem && primarySlot != null)
-            inventory.RetrieveSpecificItem(primarySlot);
-
+        {
+            if (primarySlot.data.usageType == ItemUsageType.SingleUse)
+                inventory.DestroySpecificItem(primarySlot);
+            else
+                inventory.RetrieveSpecificItem(primarySlot); // multi-use tools (e.g. an IV pump) stay in the world as before
+        }
         inventory.NotifyInventoryChanged();
     }
 

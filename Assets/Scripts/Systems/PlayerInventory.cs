@@ -108,6 +108,15 @@ public void SelectSlot(int index)
     OnSelectionChanged?.Invoke();
 }
 
+public void DestroySpecificItem(InventorySlot slot)
+{
+    if (!items.Contains(slot)) return;
+    items.Remove(slot);
+    if (SelectedSlot == slot) SelectedSlot = null;
+    if (slot.worldObject != null) Destroy(slot.worldObject);
+    OnInventoryChanged?.Invoke();
+}
+
 public void ClearInventory()
 {
     for (int i = items.Count - 1; i >= 0; i--)
