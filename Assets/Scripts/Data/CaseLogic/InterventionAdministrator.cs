@@ -188,7 +188,6 @@ public static class InterventionAdministrator
                 int target = rule.targetStageIndex >= 0 ? rule.targetStageIndex : patient.currentStageIndex + 1;
                 vitals.AdvanceToStage(target);
                 break;
-            // InterventionAdministrator.ApplyOutcome
             case InterventionOutcome.ImprovesCondition:
                 int betterTarget = rule.targetStageIndex >= 0 ? rule.targetStageIndex : Mathf.Max(0, patient.currentStageIndex - 1);
                 vitals.AdvanceToStage(betterTarget);
