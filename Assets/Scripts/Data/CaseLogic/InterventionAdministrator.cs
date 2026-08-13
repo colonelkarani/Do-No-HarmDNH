@@ -38,9 +38,13 @@ public static class InterventionAdministrator
         if (vitalsController == null)
             return Fail("Patient vitals not initialized.");
 
-        // --- 2. Allergy check ---
+        // --- 2. Allergy & Overdose check ---
         bool isAllergic = patient.profile != null &&
             intervention.containsAllergens.Exists(a => patient.profile.knownAllergies.Contains(a));
+
+        bool isOverdose = intervention.maxSafeDosesInSystem > 0 &&
+            PlayerInterventionHistory.Instance.CountActiveDoses(patient, intervention) >= intervention.maxSafeDosesInSystem;
+
 
         // --- 3. Drug interaction check ---
         DrugInteractionRule interactionHit = null;
@@ -63,6 +67,8 @@ public static class InterventionAdministrator
         {
             if (isAllergic)
                 fired = intervention.allergicReactionEffect;
+            else if (isOverdose)
+                fired = intervention.overdoseEffect;
             else if (interactionHit != null)
                 fired = interactionHit.interactionEffect;
             else if (stageLookup.foundInCurrentStage && stageLookup.rule.adverseTrigger == AdverseTrigger.Always)
@@ -181,6 +187,11 @@ public static class InterventionAdministrator
             case InterventionOutcome.WorsensCondition:
                 int target = rule.targetStageIndex >= 0 ? rule.targetStageIndex : patient.currentStageIndex + 1;
                 vitals.AdvanceToStage(target);
+                break;
+            // InterventionAdministrator.ApplyOutcome
+            case InterventionOutcome.ImprovesCondition:
+                int betterTarget = rule.targetStageIndex >= 0 ? rule.targetStageIndex : Mathf.Max(0, patient.currentStageIndex - 1);
+                vitals.AdvanceToStage(betterTarget);
                 break;
             case InterventionOutcome.NoEffect:
                 break;

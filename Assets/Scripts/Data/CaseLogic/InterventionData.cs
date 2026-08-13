@@ -47,6 +47,12 @@ public class InterventionData : ScriptableObject
              "0 = instantaneous/procedural (e.g. a dressing) and is never considered 'in system' for interaction purposes.")]
     public float remainsActiveForSeconds = 0f;
 
+    [Header("Overdose / Repeat Dosing")]
+    [Tooltip("How many doses of THIS drug can be active in the patient's system at once (within remainsActiveForSeconds) before it's an overdose. 0 = tracking disabled.")]
+    public int maxSafeDosesInSystem = 0;
+    [Tooltip("Fires when a dose would push the patient over maxSafeDosesInSystem.")]
+    public AdverseEffect overdoseEffect;
+
     [Header("Physiological Effects")]
     public List<VitalModifier> vitalModifiers = new List<VitalModifier>();
 }

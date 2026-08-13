@@ -22,9 +22,9 @@ public enum InterventionCategory
     LifeSupport, Counseling, Handoff, Administrative 
 }
 
-public enum InterventionOutcome 
-{ 
-    CuresPatient, HaltsProgression, WorsensCondition, NoEffect 
+public enum InterventionOutcome
+{
+    CuresPatient, HaltsProgression, WorsensCondition, ImprovesCondition, NoEffect
 }
 
 public enum AdverseTrigger 

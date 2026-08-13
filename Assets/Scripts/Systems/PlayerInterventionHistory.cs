@@ -74,6 +74,20 @@ public class PlayerInterventionHistory : MonoBehaviour
     {
         records.Remove(patient);
     }
+
+    public int CountActiveDoses(PatientController patient, InterventionData intervention)
+    {
+        if (!records.TryGetValue(patient, out var list)) return 0;
+        int count = 0;
+        foreach (var entry in list)
+        {
+            if (entry.intervention != intervention) continue;
+            if (intervention.remainsActiveForSeconds <= 0f) continue;
+            if (Time.time - entry.gameTimeAdministered <= intervention.remainsActiveForSeconds)
+                count++;
+        }
+        return count;
+    }
 }
 
 [System.Serializable]

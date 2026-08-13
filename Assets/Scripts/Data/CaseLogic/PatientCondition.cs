@@ -16,6 +16,10 @@ public class PatientCondition : ScriptableObject
     [Header("Triage")]
     public TriageUrgency urgency = TriageUrgency.Routine;
 
+    // on PatientCondition
+[Tooltip("Index into 'stages' the patient starts at — should be somewhere between the healed stage and the worst stage.")]
+public int startingStageIndex = 0;
+
     [Header("Disease Progression (Stages)")]
     [Tooltip("Each entry pairs a reusable DiseaseStageTemplate with THIS patient's specific answers and findings for that stage.")]
     public List<PatientStage> stages = new List<PatientStage>();
