@@ -13,7 +13,53 @@ public enum LabDiscipline
     Imaging, CardiacDiagnostics, Other 
 }
 
-public enum ExamType { Inspection, Auscultation, Percussion, Palpation }
+public enum ExamType
+{
+    // ----- Traditional (Resp/Cardio/GI) -----
+    Inspection,
+    Auscultation,
+    Percussion,
+    Palpation,
+
+    // ----- Neurological -----
+    CranialNerves,
+    MotorExamination,
+    SensoryExamination,
+    Reflexes,
+    Coordination,
+    Gait,
+
+    // ----- Musculoskeletal -----
+    InspectionMSK,
+    PalpationMSK,
+    RangeOfMotion,
+    SpecialTests,
+
+    // ----- Ophthalmology / Eye -----
+    VisualAcuity,
+    Pupils,
+    Fundoscopy,
+    ExtraocularMovements,
+
+    // ----- ENT -----
+    Otoscopy,
+    Rhinoscopy,
+    ThroatExam,
+    HearingTest,
+
+    // ----- Psychiatry / Mental Status Exam (MSE) -----
+    MSEAppearance,
+    MSEBehavior,
+    MSESpeech,
+    MSEMood,
+    MSEAffect,
+    MSECognition,
+    MSEInsightJudgment,
+
+    // ----- General / Dermatology -----
+    GeneralInspection,
+    SkinExam
+}
 
 public enum InterventionCategory 
 { 
