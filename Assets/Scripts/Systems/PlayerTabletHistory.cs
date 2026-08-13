@@ -76,6 +76,8 @@ public class PlayerTabletHistory : MonoBehaviour
         return null;
     }
 
+    public void ClearForPatient(PatientController patient) => patientRecords.Remove(patient);
+
     private void LogHistory()
     {
         StringBuilder sb = new StringBuilder();

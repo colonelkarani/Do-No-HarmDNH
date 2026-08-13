@@ -28,6 +28,12 @@ public class PlayerImagingResults : MonoBehaviour
         list.Add(result);
     }
 
+    public void ClearForPatient(PatientController patient)
+{
+    results.Remove(patient);
+    ordered.Remove(patient);
+}
+
     public List<ImagingResult> GetResultsFor(PatientController patient)
     {
         return results.TryGetValue(patient, out var list) ? list : new List<ImagingResult>();

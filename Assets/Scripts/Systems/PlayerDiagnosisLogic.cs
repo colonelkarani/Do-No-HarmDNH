@@ -68,6 +68,11 @@ public class PlayerDiagnosisLogic : MonoBehaviour
     {
         return activeDifferentials.Exists(d => d.data == data);
     }
+
+    public void Clear()
+{
+    activeDifferentials.Clear();
+}
 }
 
 // =========================================================================

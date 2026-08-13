@@ -1801,6 +1801,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: cf234e93dc4e8d74aa9378ba19ead072, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1768348293}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: cf234e93dc4e8d74aa9378ba19ead072, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1768348294}
   m_SourcePrefab: {fileID: 100100000, guid: cf234e93dc4e8d74aa9378ba19ead072, type: 3}
 --- !u!1 &352584401
 GameObject:
@@ -11828,6 +11831,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDiagnosisLogic
   globalDatabase: {fileID: 11400000, guid: f926d0d4b3bdf714eaadabf12d61b7d6, type: 2}
   activeDifferentials: []
+--- !u!114 &1768348294
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1768348283}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39acb26776db2d5468b653aa689c5fc1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
+  reputation: 100
+  burnout: 0
 --- !u!1 &1775164791
 GameObject:
   m_ObjectHideFlags: 0
@@ -13386,6 +13403,7 @@ GameObject:
   - component: {fileID: 2045791411}
   - component: {fileID: 2045791412}
   - component: {fileID: 2045791413}
+  - component: {fileID: 2045791414}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -13747,6 +13765,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc5fc618cf95f8642a78027ee5e68a21, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInterventionHistory
+--- !u!114 &2045791414
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2045791393}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef1c39ac38ad19141b2eb4a970ca0467, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CaseOutcomeHandler
 --- !u!1 &2073766424
 GameObject:
   m_ObjectHideFlags: 0

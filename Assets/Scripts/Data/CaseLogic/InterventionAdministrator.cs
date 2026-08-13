@@ -69,6 +69,12 @@ public static class InterventionAdministrator
         else if (!stageLookup.foundInCurrentStage && !stageLookup.foundInOtherStage)
             fired = intervention.inappropriateUseEffect;
 
+        if (fired != null)
+        {
+            var stats = inventory.GetComponent<PlayerStats>();
+            stats?.ApplyPenalty(fired.reputationPenalty, fired.burnoutIncrease);
+        }
+
         // --- 6. Log administration (even for non-item interventions — counselling given still counts as "given") ---
         PlayerInterventionHistory.Instance.LogAdministration(patient, intervention, patient.currentStageIndex);
 

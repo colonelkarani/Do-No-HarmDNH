@@ -28,4 +28,6 @@ public class PlayerLabResults : MonoBehaviour
     {
         return processedResults.TryGetValue(patient, out var list) ? list : new List<LabPanelResult>();
     }
+
+    public void ClearForPatient(PatientController patient) => processedResults.Remove(patient);
 }

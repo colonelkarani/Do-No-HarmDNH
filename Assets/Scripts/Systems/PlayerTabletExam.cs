@@ -62,6 +62,8 @@ public class PlayerTabletExam : MonoBehaviour
             return entry;
         return null;
     }
+
+    public void ClearForPatient(PatientController patient) => patientRecords.Remove(patient);
 }
 
 [System.Serializable]

@@ -8,6 +8,7 @@ public static class PatientActionFlow
         var stations = interact != null ? interact.hospitalStations : new List<HospitalStation>();
         var inventory = player.GetComponent<PlayerInventory>();
         var diagnosisLogic = player.GetComponent<PlayerDiagnosisLogic>();
+        var stats = player.GetComponent<PlayerStats>();
 
         var options = new List<ListOption>
         {
@@ -60,6 +61,19 @@ public static class PatientActionFlow
                 Label = "Working Differential List",
                 OnSelected = () => nav.Push(ScreenIds.ActiveDifferentialsSelect,
                     DifferentialFlowBuilder.BuildActiveDifferentialsRequest(diagnosisLogic, nav))
+            },
+            new ListOption
+            {
+                Label = "Submit Diagnosis / Discharge",
+                OnSelected = () =>
+                {
+                    var score = CaseOutcomeHandler.Instance.EvaluateDiagnosis(patient, diagnosisLogic, stats);
+                    WarningUI.Instance?.ShowWarning(
+                        $"Diagnosis submitted: {score.correctCount} correct, {score.missedCount} missed, {score.falsePositiveCount} incorrect.");
+                    diagnosisLogic.Clear();
+                    CaseOutcomeHandler.Instance.CloseCase(patient);
+                    nav.CloseAll();
+                }
             }
         };
 

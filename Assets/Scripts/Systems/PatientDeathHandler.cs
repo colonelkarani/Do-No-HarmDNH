@@ -10,10 +10,13 @@ public class PatientDeathHandler : MonoBehaviour
         else { Destroy(gameObject); return; }
     }
 
-    public void HandleDeath(PatientController patient)
-    {
-        Debug.Log($"[Death] {patient.name} has died.");
-        // Hook point: reputation penalty, burnout increase, end-of-shift report entry, etc.
-        // Deliberately left thin — this is a notification point, not a scoring system.
-    }
+ public void HandleDeath(PatientController patient)
+{
+    Debug.Log($"[Death] {patient.name} has died.");
+
+    var diagnosisLogic = FindFirstObjectByType<PlayerDiagnosisLogic>(); // single-player assumption, same pattern PatientInteract already uses
+    diagnosisLogic?.Clear();
+
+    CaseOutcomeHandler.Instance?.CloseCase(patient);
+}
 }
