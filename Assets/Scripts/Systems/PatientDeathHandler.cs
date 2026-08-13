@@ -1,22 +1,12 @@
 using UnityEngine;
 
-public class PatientDeathHandler : MonoBehaviour
+public static class PatientDeathHandler
 {
-    public static PatientDeathHandler Instance { get; private set; }
-
-    private void Awake()
+    public static void HandleDeath(PatientController patient)
     {
-        if (Instance == null) Instance = this;
-        else { Destroy(gameObject); return; }
+        Debug.Log($"[Death] {patient.name} has died.");
+        var diagnosisLogic = UnityEngine.Object.FindFirstObjectByType<PlayerDiagnosisLogic>();
+        diagnosisLogic?.Clear();
+        CaseOutcomeHandler.CloseCase(patient);
     }
-
- public void HandleDeath(PatientController patient)
-{
-    Debug.Log($"[Death] {patient.name} has died.");
-
-    var diagnosisLogic = FindFirstObjectByType<PlayerDiagnosisLogic>(); // single-player assumption, same pattern PatientInteract already uses
-    diagnosisLogic?.Clear();
-
-    CaseOutcomeHandler.Instance?.CloseCase(patient);
-}
 }

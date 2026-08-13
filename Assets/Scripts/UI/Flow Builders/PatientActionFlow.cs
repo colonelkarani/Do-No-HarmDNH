@@ -67,11 +67,11 @@ public static class PatientActionFlow
                 Label = "Submit Diagnosis / Discharge",
                 OnSelected = () =>
                 {
-                    var score = CaseOutcomeHandler.Instance.EvaluateDiagnosis(patient, diagnosisLogic, stats);
+                    var score = CaseOutcomeHandler.EvaluateDiagnosis(patient, diagnosisLogic, stats);
                     WarningUI.Instance?.ShowWarning(
                         $"Diagnosis submitted: {score.correctCount} correct, {score.missedCount} missed, {score.falsePositiveCount} incorrect.");
                     diagnosisLogic.Clear();
-                    CaseOutcomeHandler.Instance.CloseCase(patient);
+                    CaseOutcomeHandler.CloseCase(patient);
                     nav.CloseAll();
                 }
             }
@@ -81,7 +81,7 @@ public static class PatientActionFlow
     }
 
     // Wraps StationFlowBuilder's options so picking a station also closes the whole menu —
-    // ordering a patient to a station is a terminal action, unlike every other option above.
+    // ordering a patient to a station is a terminal action, unlike every other option above. 
     private static ListScreenRequest BuildStationRequestWithClose(PatientController patient, List<HospitalStation> stations, UINavigator nav)
     {
         var request = StationFlowBuilder.BuildRequest(patient, stations);

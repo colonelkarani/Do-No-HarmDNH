@@ -114,7 +114,7 @@ public class PatientVitalsController : MonoBehaviour
         if (!escalate) return;
 
         if (t.isFatalEndState)
-            PatientDeathHandler.Instance?.HandleDeath(patient);
+            PatientDeathHandler.HandleDeath(patient);
         else
             ResolveReaction(treatedSuccessfully: false); // ran its course untreated
     }
@@ -171,7 +171,7 @@ public class PatientVitalsController : MonoBehaviour
         activeEffects.Clear();
 
         if (patient.condition.stages[index].template.isFatalEndState)
-            PatientDeathHandler.Instance?.HandleDeath(patient);
+            PatientDeathHandler.HandleDeath(patient);
     }
 
     public void ApplyVitalModifier(VitalModifier modifier)

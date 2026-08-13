@@ -1,16 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class CaseOutcomeHandler : MonoBehaviour
+public static class CaseOutcomeHandler
 {
-    public static CaseOutcomeHandler Instance { get; private set; }
-
-    private void Awake()
-    {
-        if (Instance == null) Instance = this;
-        else { Destroy(gameObject); return; }
-    }
-
     public struct DiagnosisScore
     {
         public int correctCount;
@@ -18,7 +10,7 @@ public class CaseOutcomeHandler : MonoBehaviour
         public int falsePositiveCount;
     }
 
-    public DiagnosisScore EvaluateDiagnosis(PatientController patient, PlayerDiagnosisLogic diagnosisLogic, PlayerStats stats)
+    public static DiagnosisScore EvaluateDiagnosis(PatientController patient, PlayerDiagnosisLogic diagnosisLogic, PlayerStats stats)
     {
         var score = new DiagnosisScore();
         if (patient.condition == null || diagnosisLogic == null) return score;
@@ -36,14 +28,12 @@ public class CaseOutcomeHandler : MonoBehaviour
             if (!trueSet.Contains(picked)) score.falsePositiveCount++;
         }
 
-        // Placeholder weighting — tune once you have real scoring targets.
         int reputationDelta = (score.correctCount * 5) - (score.missedCount * 10) - (score.falsePositiveCount * 5);
         stats?.ApplyPenalty(reputationDelta, 0);
-
         return score;
     }
 
-    public void CloseCase(PatientController patient)
+    public static void CloseCase(PatientController patient)
     {
         PlayerLabOrders.Instance?.ClearForPatient(patient);
         PlayerInterventionHistory.Instance?.ClearForPatient(patient);
@@ -51,10 +41,7 @@ public class CaseOutcomeHandler : MonoBehaviour
         PlayerImagingResults.Instance?.ClearForPatient(patient);
         PlayerTabletHistory.Instance?.ClearForPatient(patient);
         PlayerTabletExam.Instance?.ClearForPatient(patient);
-
         if (patient.currentStation != null)
             patient.currentStation.Release(patient);
-
-        // Hook point: despawn / respawn / queue next patient. Not built yet — deliberately scoped out.
     }
 }
