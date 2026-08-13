@@ -1,5 +1,5 @@
-using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine;
 
 [RequireComponent(typeof(PatientController))]
 public class PatientVitalsController : MonoBehaviour
@@ -12,6 +12,13 @@ public class PatientVitalsController : MonoBehaviour
     public float OxygenSaturation { get; private set; }
     public float Temperature { get; private set; }
     public int RespiratoryRate { get; private set; }
+
+    public bool InReaction => activeReactionTemplate != null;
+    public DiseaseStageTemplate ActiveReactionTemplate => activeReactionTemplate;
+
+    private DiseaseStageTemplate activeReactionTemplate;
+    private float reactionTimer;
+    private bool diseaseTreatedDuringReaction;
 
     private float stageTimer;
     private readonly List<ActiveVitalEffect> activeEffects = new List<ActiveVitalEffect>();
@@ -31,14 +38,17 @@ public class PatientVitalsController : MonoBehaviour
 
     private void Update()
     {
-        var template = patient.CurrentStage?.template;
+        DiseaseStageTemplate template = InReaction ? activeReactionTemplate : patient.CurrentStage?.template;
         if (template == null) return;
 
-        stageTimer += Time.deltaTime;
-        activeEffects.RemoveAll(e => e.IsExpired);
+        if (InReaction) reactionTimer += Time.deltaTime;
+        else stageTimer += Time.deltaTime; // disease clock pauses while a reaction is being dealt with
 
+        activeEffects.RemoveAll(e => e.IsExpired);
         RecomputeVitals(template);
-        CheckStageProgression(template);
+
+        if (InReaction) CheckReactionProgression(template);
+        else CheckStageProgression(template);
     }
 
     private void RecomputeVitals(DiseaseStageTemplate t)
@@ -84,6 +94,72 @@ public class PatientVitalsController : MonoBehaviour
         };
 
         if (advance) AdvanceToStage(patient.currentStageIndex + 1);
+    }
+
+    private void CheckReactionProgression(DiseaseStageTemplate t)
+    {
+        bool timeUp = reactionTimer >= t.durationInSeconds;
+        bool vitalHit =
+            (t.triggerHeartRateThreshold >= 0 && HeartRate >= t.triggerHeartRateThreshold) ||
+            (t.triggerSystolicBPThreshold >= 0 && SystolicBP >= t.triggerSystolicBPThreshold);
+
+        bool escalate = t.progressionType switch
+        {
+            StageProgressionType.TimeOnly => timeUp,
+            StageProgressionType.VitalThreshold => vitalHit,
+            StageProgressionType.TimeOrVitalThreshold => timeUp || vitalHit,
+            _ => false
+        };
+
+        if (!escalate) return;
+
+        if (t.isFatalEndState)
+            PatientDeathHandler.Instance?.HandleDeath(patient);
+        else
+            ResolveReaction(treatedSuccessfully: false); // ran its course untreated
+    }
+
+    public void TriggerReaction(DiseaseStageTemplate reactionTemplate)
+    {
+        if (reactionTemplate == null) return;
+        activeReactionTemplate = reactionTemplate;
+        reactionTimer = 0f;
+        activeEffects.Clear();
+        diseaseTreatedDuringReaction = false;
+    }
+
+    /// Called by InterventionAdministrator whenever a DISEASE-targeted (not reaction-targeted)
+    /// intervention is successfully applied while a reaction is in progress. Suppresses the
+    /// automatic setback/neglect adjustment below, since the player's own outcome already applied.
+    public void NotifyDiseaseTreated()
+    {
+        diseaseTreatedDuringReaction = true;
+    }
+
+    public void ResolveReaction(bool treatedSuccessfully)
+    {
+        if (!InReaction) return;
+        activeReactionTemplate = null;
+        reactionTimer = 0f;
+        activeEffects.Clear();
+
+        if (diseaseTreatedDuringReaction)
+        {
+            // Disease outcome already applied live during the reaction — leave it as-is.
+        }
+        else if (treatedSuccessfully)
+        {
+            // Reaction was handled, but the underlying disease was never addressed —
+            // one-stage setback from the ordeal.
+            AdvanceToStage(Mathf.Max(0, patient.currentStageIndex - 1));
+        }
+        else
+        {
+            // Reaction ran its course untreated AND the disease was ignored — real neglect.
+            AdvanceToStage(patient.currentStageIndex + 1);
+        }
+
+        diseaseTreatedDuringReaction = false;
     }
 
     public void AdvanceToStage(int index)

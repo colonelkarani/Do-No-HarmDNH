@@ -57,11 +57,13 @@ public class AdverseEffect
     public string effectName = "e.g., Anaphylaxis, Fluid Overload";
     [TextArea(2, 3)]
     public string clinicalDescription = "e.g., Patient develops sudden shortness of breath and urticaria.";
-
     [Header("Gameplay Penalties")]
     public int reputationPenalty = -10;
     public int burnoutIncrease = 5;
-    public bool isFatal = false; // If true, patient dies even if it was the right disease
+    public bool isFatal = false; // instant death, no window — only used if reactionStageTemplate is left empty
+    [Header("Physiological Reaction")]
+    [Tooltip("If set, this effect pushes the patient into a dedicated reaction stage (own vitals, own timer, own treatable interventions) instead of an instant outcome. Patient returns to their prior disease stage once resolved, or dies if the reaction's own isFatalEndState is reached untreated. Leave empty for effects with no distinct physiological signature.")]
+    public DiseaseStageTemplate reactionStageTemplate;
 }
 
 [System.Serializable]

@@ -15,7 +15,7 @@ public static class InterventionAdministrator
         PlayerInventory inventory,
         DrugInteractionRuleDatabase interactionDb)
     {
-        // --- 1. Kit/item check — only meaningful if this intervention actually needs one ---
+        // --- 1. Kit / primary item checks ---
         var kitCheck = KitRequirementChecker.Check(intervention.proceduralKitRequirements, inventory);
         if (!kitCheck.canProceed)
         {
@@ -38,12 +38,11 @@ public static class InterventionAdministrator
         if (vitalsController == null)
             return Fail("Patient vitals not initialized.");
 
-        // --- 2. Allergy check (only applies if the intervention carries allergens at all) ---
+        // --- 2. Allergy check ---
         bool isAllergic = patient.profile != null &&
             intervention.containsAllergens.Exists(a => patient.profile.knownAllergies.Contains(a));
 
-        // --- 3. Drug interaction check (only meaningful for pharmacological interventions,
-        //         but harmless to run for others since activeDrugs will simply never match) ---
+        // --- 3. Drug interaction check ---
         DrugInteractionRule interactionHit = null;
         var activeDrugs = PlayerInterventionHistory.Instance.GetActiveDrugs(patient);
         foreach (var active in activeDrugs)
@@ -52,50 +51,64 @@ public static class InterventionAdministrator
             if (rule != null) { interactionHit = rule; break; }
         }
 
-        // --- 4. Where does this intervention belong in THIS patient's disease? ---
-        var stageLookup = FindStageIntervention(patient, intervention);
+        // --- 4. Where does this intervention belong? Checks reaction stage FIRST (if one
+        //         is active), then current disease stage, then other disease stages. ---
+        var stageLookup = FindStageIntervention(patient, vitalsController, intervention);
 
-        // --- 5. Resolve adverse effect ---
+        // --- 5. Resolve adverse effect (only relevant for interventions NOT already
+        //         targeting an active reaction — you can't have an adverse reaction to
+        //         the drug that's treating your adverse reaction in this model) ---
         AdverseEffect fired = null;
-        if (isAllergic)
-            fired = intervention.allergicReactionEffect;
-        else if (interactionHit != null)
-            fired = interactionHit.interactionEffect;
-        else if (stageLookup.foundInCurrentStage && stageLookup.rule.adverseTrigger == AdverseTrigger.Always)
-            fired = stageLookup.rule.specificEffectToTrigger;
-        else if (stageLookup.foundInOtherStage &&
-                 (stageLookup.rule.adverseTrigger == AdverseTrigger.IfWrongStage || stageLookup.rule.adverseTrigger == AdverseTrigger.Always))
-            fired = stageLookup.rule.specificEffectToTrigger;
-        else if (!stageLookup.foundInCurrentStage && !stageLookup.foundInOtherStage)
-            fired = intervention.inappropriateUseEffect;
+        if (!stageLookup.isReactionStage)
+        {
+            if (isAllergic)
+                fired = intervention.allergicReactionEffect;
+            else if (interactionHit != null)
+                fired = interactionHit.interactionEffect;
+            else if (stageLookup.foundInCurrentStage && stageLookup.rule.adverseTrigger == AdverseTrigger.Always)
+                fired = stageLookup.rule.specificEffectToTrigger;
+            else if (stageLookup.foundInOtherStage &&
+                     (stageLookup.rule.adverseTrigger == AdverseTrigger.IfWrongStage || stageLookup.rule.adverseTrigger == AdverseTrigger.Always))
+                fired = stageLookup.rule.specificEffectToTrigger;
+            else if (!stageLookup.foundInCurrentStage && !stageLookup.foundInOtherStage)
+                fired = intervention.inappropriateUseEffect;
+        }
 
+        // --- 6. Log administration before effects apply, so interaction windows start now ---
+        PlayerInterventionHistory.Instance.LogAdministration(patient, intervention, patient.currentStageIndex);
+
+        // --- 7. Apply this intervention's own physiological effects regardless of outcome ---
+        foreach (var modifier in intervention.vitalModifiers)
+            vitalsController.ApplyVitalModifier(modifier);
+
+        // --- 8. Adverse effect resolution ---
         if (fired != null)
         {
             var stats = inventory.GetComponent<PlayerStats>();
             stats?.ApplyPenalty(fired.reputationPenalty, fired.burnoutIncrease);
+
+            if (fired.reactionStageTemplate != null)
+            {
+                vitalsController.TriggerReaction(fired.reactionStageTemplate);
+                WarningUI.Instance?.ShowWarning($"Adverse reaction: {fired.effectName}");
+                MarkKitItemsUsed(intervention, inventory, primarySlot);
+                return new AdministrationResult { succeeded = true, message = fired.clinicalDescription, triggeredAdverseEffect = fired };
+            }
+
+            if (fired.isFatal) // no reaction window authored — instant, catastrophic
+            {
+                int fatalIndex = patient.condition.stages.FindIndex(s => s.template.isFatalEndState);
+                if (fatalIndex >= 0) vitalsController.AdvanceToStage(fatalIndex);
+                WarningUI.Instance?.ShowWarning($"Adverse reaction: {fired.effectName}");
+                return new AdministrationResult { succeeded = true, message = fired.clinicalDescription, triggeredAdverseEffect = fired };
+            }
         }
 
-        // --- 6. Log administration (even for non-item interventions — counselling given still counts as "given") ---
-        PlayerInterventionHistory.Instance.LogAdministration(patient, intervention, patient.currentStageIndex);
-
-        // --- 7. Apply physiological effects (many Counselling/Admin entries will simply have an empty list) ---
-        foreach (var modifier in intervention.vitalModifiers)
-            vitalsController.ApplyVitalModifier(modifier);
-
-        // --- 8. Fatal adverse effect overrides everything ---
-        if (fired != null && fired.isFatal)
-        {
-            int fatalIndex = patient.condition.stages.FindIndex(s => s.template.isFatalEndState);
-            if (fatalIndex >= 0) vitalsController.AdvanceToStage(fatalIndex);
-            WarningUI.Instance?.ShowWarning($"Adverse reaction: {fired.effectName}");
-            return new AdministrationResult { succeeded = true, message = fired.clinicalDescription, triggeredAdverseEffect = fired };
-        }
-
-        // --- 9. Apply intended clinical outcome ---
+        // --- 9. Apply the intervention's intended outcome (reaction-targeted or disease-targeted) ---
         if (stageLookup.foundInCurrentStage)
-            ApplyOutcome(patient, vitalsController, stageLookup.rule);
+            ApplyOutcome(patient, vitalsController, stageLookup.rule, stageLookup.isReactionStage);
 
-        // --- 10. Consume kit items / primary item ONLY if this intervention actually used one ---
+        // --- 10. Consume kit items / primary item ---
         MarkKitItemsUsed(intervention, inventory, primarySlot);
 
         WarningUI.Instance?.ShowWarning(fired != null
@@ -109,37 +122,58 @@ public static class InterventionAdministrator
     {
         public bool foundInCurrentStage;
         public bool foundInOtherStage;
+        public bool isReactionStage;
         public StageIntervention rule;
     }
 
-    private static StageInterventionLookup FindStageIntervention(PatientController patient, InterventionData intervention)
+    private static StageInterventionLookup FindStageIntervention(
+        PatientController patient, PatientVitalsController vitals, InterventionData intervention)
     {
-        var currentStage = patient.CurrentStage;
-        var current = currentStage?.template != null
-            ? currentStage.template.availableInterventions.Find(si => si.intervention == intervention)
-            : null;
+        // Priority 1: the active reaction's own playbook (e.g. Epinephrine for Anaphylaxis)
+        if (vitals.InReaction)
+        {
+            var reactionMatch = vitals.ActiveReactionTemplate.availableInterventions
+                .Find(si => si.intervention == intervention);
+            if (reactionMatch != null)
+                return new StageInterventionLookup { foundInCurrentStage = true, isReactionStage = true, rule = reactionMatch };
+        }
+
+        // Priority 2: the disease's CURRENT stage — reachable even mid-reaction, since the
+        // disease keeps existing underneath whatever crisis is playing out on top of it.
+        var current = patient.CurrentStage?.template.availableInterventions.Find(si => si.intervention == intervention);
         if (current != null) return new StageInterventionLookup { foundInCurrentStage = true, rule = current };
 
+        // Priority 3: some OTHER stage of the same disease (wrong-stage detection)
         if (patient.condition != null)
         {
             for (int i = 0; i < patient.condition.stages.Count; i++)
             {
                 if (i == patient.currentStageIndex) continue;
-                var stage = patient.condition.stages[i];
-                if (stage?.template == null) continue; // guard here too
-                var match = stage.template.availableInterventions.Find(si => si.intervention == intervention);
+                var match = patient.condition.stages[i].template.availableInterventions.Find(si => si.intervention == intervention);
                 if (match != null) return new StageInterventionLookup { foundInOtherStage = true, rule = match };
             }
         }
-        return new StageInterventionLookup();
+
+        return new StageInterventionLookup(); // not indicated anywhere
     }
 
-    private static void ApplyOutcome(PatientController patient, PatientVitalsController vitals, StageIntervention rule)
+    private static void ApplyOutcome(PatientController patient, PatientVitalsController vitals, StageIntervention rule, bool isReactionStage)
     {
+        if (isReactionStage)
+        {
+            // Successfully treating the reaction resolves it. Worsen/NoEffect during a
+            // reaction are deliberately left to the reaction's own timer/threshold rather
+            // than chaining into a second reaction template.
+            if (rule.outcome == InterventionOutcome.CuresPatient || rule.outcome == InterventionOutcome.HaltsProgression)
+                vitals.ResolveReaction(treatedSuccessfully: true);
+            return;
+        }
+
+        // Disease-targeted outcome — applies immediately, live, even mid-reaction.
         switch (rule.outcome)
         {
             case InterventionOutcome.CuresPatient:
-                int healedIndex = patient.condition.stages.FindIndex(s => s.template != null && s.template.isHealedEndState);
+                int healedIndex = patient.condition.stages.FindIndex(s => s.template.isHealedEndState);
                 if (healedIndex >= 0) vitals.AdvanceToStage(healedIndex);
                 break;
             case InterventionOutcome.HaltsProgression:
@@ -151,6 +185,9 @@ public static class InterventionAdministrator
             case InterventionOutcome.NoEffect:
                 break;
         }
+
+        if (vitals.InReaction)
+            vitals.NotifyDiseaseTreated(); // suppresses the automatic setback/neglect adjustment when the reaction later resolves
     }
 
     private static void MarkKitItemsUsed(InterventionData intervention, PlayerInventory inventory, InventorySlot primarySlot)
