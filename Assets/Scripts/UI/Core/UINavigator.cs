@@ -88,6 +88,24 @@ public class UINavigator : MonoBehaviour
         currentScreenObject.SetActive(true);
     }
 
+    public void Replace(string screenId, object request)
+    {
+        if (!screensById.TryGetValue(screenId, out var screenObj))
+        {
+            Debug.LogError($"[UINavigator] No screen registered for id '{screenId}'");
+            return;
+        }
+        if (currentScreenObject != null)
+        {
+            currentScreenObject.GetComponent<IUIScreen>()?.Exit();
+            if (currentScreenObject != screenObj)
+                currentScreenObject.SetActive(false);
+        }
+        currentScreenObject = screenObj;
+        screenObj.SetActive(true);
+        screenObj.GetComponent<IUIScreen>().Enter(this, request);
+    }
+
     public void CloseAll()
     {
         if (currentScreenObject != null)

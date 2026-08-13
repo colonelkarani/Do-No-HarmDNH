@@ -15,4 +15,7 @@ public static class ScreenIds
     public const string CupboardSelect = "CupboardSelect";
     public const string InterventionGroupSelect = "InterventionGroupSelect";
     public const string InterventionListSelect = "InterventionListSelect";
+    public const string DifferentialSystemSelect = "DifferentialSystemSelect";
+    public const string DifferentialListSelect = "DifferentialListSelect";
+    public const string ActiveDifferentialsSelect = "ActiveDifferentialsSelect";
 }

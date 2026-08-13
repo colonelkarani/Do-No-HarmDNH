@@ -13,7 +13,7 @@ public class WarningUI : MonoBehaviour
 
     [Header("Settings")]
     [Tooltip("How long the warning stays on screen")]
-    [SerializeField] private float displayDuration = 2.0f;
+    [SerializeField] private float displayDuration = 2.0f; 
 
     private void Awake()
     {

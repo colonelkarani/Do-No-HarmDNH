@@ -7,6 +7,7 @@ public static class PatientActionFlow
         var interact = patient.GetComponent<PatientInteract>();
         var stations = interact != null ? interact.hospitalStations : new List<HospitalStation>();
         var inventory = player.GetComponent<PlayerInventory>();
+        var diagnosisLogic = player.GetComponent<PlayerDiagnosisLogic>();
 
         var options = new List<ListOption>
         {
@@ -47,6 +48,18 @@ public static class PatientActionFlow
                 Label = "Interventions",
                 OnSelected = () => nav.Push(ScreenIds.InterventionGroupSelect,
                     InterventionFlowBuilder.BuildGroupRequest(patient, inventory, uiManager.globalInterventionDatabase, uiManager.globalInteractionDatabase, nav))
+            },
+            new ListOption
+            {
+                Label = "Add Differential",
+                OnSelected = () => nav.Push(ScreenIds.DifferentialSystemSelect,
+                    DifferentialFlowBuilder.BuildSystemRequest(diagnosisLogic, nav))
+            },
+            new ListOption
+            {
+                Label = "Working Differential List",
+                OnSelected = () => nav.Push(ScreenIds.ActiveDifferentialsSelect,
+                    DifferentialFlowBuilder.BuildActiveDifferentialsRequest(diagnosisLogic, nav))
             }
         };
 
