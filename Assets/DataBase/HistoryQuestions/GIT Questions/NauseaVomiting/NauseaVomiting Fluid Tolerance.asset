@@ -10,13 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b2e8fedc8a2520e4098c8a61fc90341d, type: 3}
-  m_Name: Abdo Pain Site
+  m_Name: NauseaVomiting Fluid Tolerance
   m_EditorClassIdentifier: Assembly-CSharp::HistoryQuestionTemplate
-  questionId: Hx_GIT_AbdominalPainSite
-  applicableSystems: 0500000002000000
-  questionText: Where exactly is the pain?
-  defaultNegativeAnswer: 'I feel it in my whole tummy.
-
-'
-  parentQuestionRequirement: {fileID: 11400000, guid: efe300c2680221c449f3fea12c8f7683, type: 2}
+  questionId: Hx_GIT_NauseaVomitingVomitusAppearance
+  category: 9
+  applicableSystems: 0200000003000000
+  questionText: What does the vomit look like?
+  defaultNegativeAnswer: It just contained the food that I ate.
+  defaultNegativeChartNote: Vomiting contained food contents.
+  parentQuestionRequirement: {fileID: 11400000, guid: 5cea2b21e480a924caf3f19bef7314a6, type: 2}
   requiresPositiveParentAnswer: 1

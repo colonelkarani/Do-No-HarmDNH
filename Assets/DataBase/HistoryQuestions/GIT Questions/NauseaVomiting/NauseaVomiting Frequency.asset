@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2e8fedc8a2520e4098c8a61fc90341d, type: 3}
+  m_Name: NauseaVomiting Frequency
+  m_EditorClassIdentifier: Assembly-CSharp::HistoryQuestionTemplate
+  questionId: Hx_GIT_NauseaVomitingFrequency
+  category: 9
+  applicableSystems: 0200000003000000
+  questionText: How often are you vomiting?
+  defaultNegativeAnswer: 'About once a day
+
+    .
+
+'
+  defaultNegativeChartNote: One episode of vomiting daily
+  parentQuestionRequirement: {fileID: 11400000, guid: 5cea2b21e480a924caf3f19bef7314a6, type: 2}
+  requiresPositiveParentAnswer: 1
