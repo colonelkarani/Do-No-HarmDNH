@@ -27,8 +27,3 @@ MonoBehaviour:
     range:
       Min: 3.5
       Max: 5.5
-  requiredKitItems:
-  - item: {fileID: 11400000, guid: 19c3a317afbf4a54aa55d3147b499fbb, type: 2}
-    requirementType: 1
-  - item: {fileID: 11400000, guid: 19c3a317afbf4a54aa55d3147b499fbb, type: 2}
-    requirementType: 1

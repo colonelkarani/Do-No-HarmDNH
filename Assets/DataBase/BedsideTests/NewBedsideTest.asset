@@ -12,10 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 43540a770eba12145a2651475179933b, type: 3}
   m_Name: NewBedsideTest
   m_EditorClassIdentifier: Assembly-CSharp::BedsideTestData
-  testName: 
-  units: 
+  testName: Blood Glucose
+  units: mg/dL
   primaryItem: {fileID: 0}
-  consumableKitRequirements: []
+  consumableKitRequirements:
+  - item: {fileID: 0}
+    requirementType: 0
+    isSampleContainer: 0
   defaultRange:
     normalMin: 0
     normalMax: 0
