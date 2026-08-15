@@ -12924,6 +12924,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: HospitalBed (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 5642289823386220044, guid: 00fe217ee64d2434c8bb2b47a7ca6388, type: 3}
+      propertyPath: displayName
+      value: Hospital Bed
+      objectReference: {fileID: 0}
     - target: {fileID: 7359981313875843316, guid: 00fe217ee64d2434c8bb2b47a7ca6388, type: 3}
       propertyPath: m_LocalPosition.x
       value: 10.736755

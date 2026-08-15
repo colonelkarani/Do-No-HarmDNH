@@ -5,6 +5,7 @@ public class HospitalStation : MonoBehaviour
 {
     
     public StationType stationType;
+    public string displayName;
     [SerializeField] private Transform stationPosition;
 
     public Vector3 TargetPosition ;
@@ -12,6 +13,7 @@ public class HospitalStation : MonoBehaviour
     public PatientController occupyingPatient;
 
     public bool IsOccupied => occupyingPatient!=null;
+    public string DisplayName => string.IsNullOrEmpty(displayName) ? stationType.ToString() : displayName;
     private void Awake()
     {
         if (stationPosition!=null)
