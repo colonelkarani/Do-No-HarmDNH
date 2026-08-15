@@ -25,6 +25,8 @@ public class ItemData : ScriptableObject
     [Header("Used/Worn Visuals")]
 [Tooltip("Sprite shown once this item is marked Used. Optional — leave empty to just tint the normal icon instead.")]
 public Sprite usedIcon;
+[Tooltip("Sprite shown once this item is marked Contaminated. Optional — leave empty to just tint instead.")]
+public Sprite contaminatedIcon;
 [Tooltip("Tint applied when Used and no usedIcon is set (e.g. dirty brown for a used swab/needle).")]
 public Color usedTint = new Color(0.55f, 0.4f, 0.25f); // brownish default
 [Tooltip("Tint applied when Contaminated and no dedicated sprite is set.")]

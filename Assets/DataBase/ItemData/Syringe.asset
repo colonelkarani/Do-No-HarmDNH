@@ -20,7 +20,7 @@ MonoBehaviour:
   maxUses: 1
   requiresSterility: 1
   filledIcon: {fileID: 0}
-  usedIcon: {fileID: 0}
+  usedIcon: {fileID: 21300000, guid: cf8548f33cae1fe47b5363f1148d0001, type: 3}
   usedTint: {r: 0.55, g: 0.4, b: 0.25, a: 1}
   contaminatedTint: {r: 0.8, g: 0.2, b: 0.2, a: 1}
   disposalMethod: 6

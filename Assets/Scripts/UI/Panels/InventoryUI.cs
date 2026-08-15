@@ -73,26 +73,27 @@ public class InventoryUI : MonoBehaviour
                 InventorySlot slot = inventory.items[i];
                 SampleInstance sample = slot.worldObject != null ? slot.worldObject.GetComponent<SampleInstance>() : null;
 
-                // 1. Pick the sprite: used icon > filled icon > default icon
-                if (slot.currentState == ItemState.Used && slot.data.usedIcon != null)
+                // Sprite selection — contamination takes priority over "used", "used" over "filled", "filled" over base icon.
+                if (slot.currentState == ItemState.Contaminated && slot.data.contaminatedIcon != null)
+                    generatedSlots[i].sprite = slot.data.contaminatedIcon;
+                else if (slot.currentState == ItemState.Used && slot.data.usedIcon != null)
                     generatedSlots[i].sprite = slot.data.usedIcon;
                 else if (sample != null && slot.data.filledIcon != null)
                     generatedSlots[i].sprite = slot.data.filledIcon;
                 else
                     generatedSlots[i].sprite = slot.data.icon;
 
-                // 2. Pick the tint: selection overrides everything (needs to stay visible/clickable feedback)
+                // Color/tint selection
                 if (inventory.SelectedSlot == slot)
                 {
                     generatedSlots[i].color = selectedColor;
                 }
                 else if (slot.currentState == ItemState.Contaminated)
                 {
-                    generatedSlots[i].color = slot.data.contaminatedTint;
+                    generatedSlots[i].color = slot.data.contaminatedIcon != null ? normalColor : slot.data.contaminatedTint;
                 }
                 else if (slot.currentState == ItemState.Used && slot.data.usedIcon == null)
                 {
-                    // No dedicated used sprite — fall back to tinting the normal/filled icon brown
                     generatedSlots[i].color = slot.data.usedTint;
                 }
                 else

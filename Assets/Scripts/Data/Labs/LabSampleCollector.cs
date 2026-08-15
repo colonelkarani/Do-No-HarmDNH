@@ -5,7 +5,6 @@ public static class LabSampleCollector
     public static bool TryCollectSample(PatientController patient, LabPanelTemplate panel, PlayerInventory inventory)
     {
         var checkResult = KitRequirementChecker.Check(panel.requiredKitItems, inventory);
-
         if (!checkResult.canProceed)
         {
             if (WarningUI.Instance != null)
@@ -30,17 +29,26 @@ public static class LabSampleCollector
         sample.stageIndexAtCollection = patient.currentStageIndex;
         sample.currentState = SampleState.Collected;
 
+        // If a SafetyRequired item (e.g. gloves) was missing, every sterile item used in this draw becomes contaminated.
+        bool sterileBreach = checkResult.hasSafetyIssue;
+
         foreach (var req in panel.requiredKitItems)
         {
-            if (req.isSampleContainer) continue; // the tube stays "filled", not "used"
+            if (req.isSampleContainer) continue; // the tube stays "filled", never "used"/"contaminated"
 
             InventorySlot usedSlot = inventory.items.Find(s => s.data == req.item && s.currentState == ItemState.Unused);
-            if (usedSlot != null)
-                usedSlot.currentState = ItemState.Used;
+            if (usedSlot == null) continue;
+
+            usedSlot.currentState = (sterileBreach && usedSlot.data.requiresSterility)
+                ? ItemState.Contaminated
+                : ItemState.Used;
         }
+
+        if (sterileBreach)
+            WarningUI.Instance?.ShowWarning("Sample taken without proper sterile technique!");
 
         PlayerLabOrders.Instance?.MarkOrdered(patient, panel, patient.currentStageIndex);
         inventory.NotifyInventoryChanged();
         return true;
-    } 
+    }
 }

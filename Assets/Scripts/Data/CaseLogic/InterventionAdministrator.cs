@@ -200,22 +200,34 @@ public static class InterventionAdministrator
             vitals.NotifyDiseaseTreated(); // suppresses the automatic setback/neglect adjustment when the reaction later resolves
     }
 
-    private static void MarkKitItemsUsed(InterventionData intervention, PlayerInventory inventory, InventorySlot primarySlot)
+  private static void MarkKitItemsUsed(InterventionData intervention, PlayerInventory inventory, InventorySlot primarySlot)
     {
+        bool sterileBreach = KitRequirementChecker.Check(intervention.proceduralKitRequirements, inventory).hasSafetyIssue;
+
         foreach (var req in intervention.proceduralKitRequirements)
         {
             var slot = inventory.items.Find(s => s.data == req.item && s.currentState == ItemState.Unused);
-            if (slot != null) slot.currentState = ItemState.Used;
+            if (slot == null) continue;
+
+            slot.currentState = (sterileBreach && slot.data.requiresSterility)
+                ? ItemState.Contaminated
+                : ItemState.Used;
         }
+
         if (intervention.requiresPrimaryItem && primarySlot != null)
         {
             if (primarySlot.data.usageType == ItemUsageType.SingleUse)
-                inventory.DestroySpecificItem(primarySlot);
+            {
+                primarySlot.currentState = (sterileBreach && primarySlot.data.requiresSterility)
+                    ? ItemState.Contaminated
+                    : ItemState.Used;
+            }
             else
-                inventory.RetrieveSpecificItem(primarySlot); // multi-use tools (e.g. an IV pump) stay in the world as before
+            {
+                inventory.RetrieveSpecificItem(primarySlot); // multi-use tools stay in the world as before
+            }
         }
         inventory.NotifyInventoryChanged();
     }
-
     private static AdministrationResult Fail(string msg) => new AdministrationResult { succeeded = false, message = msg };
 }
