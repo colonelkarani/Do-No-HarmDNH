@@ -42,20 +42,19 @@ public class DropAtFeet : MonoBehaviour
 
     private void TryDropItem()
     {
-        // Safety checks
         if (inventory == null || ikDrop == null) return;
-        if (!inventory.IsHoldingItem) return; // Hands are empty
-        if (ikDrop.IsDropping) return;        // Already doing a drop animation
+        if (!inventory.IsHoldingItem) return;
+        if (ikDrop.IsDropping) return;
 
-        // Calculate where the item should land (1 meter in front of the player)
         Vector3 dropPosition = transform.position + (transform.forward * dropDistance);
-        dropPosition.y = transform.position.y; // Keep it on the ground level
+        dropPosition.y = transform.position.y;
 
-        // 1. Take the item out of the pocket logically
-        GameObject itemToDrop = inventory.RetrieveItem();
+        var selected = inventory.SelectedSlot;
+        GameObject itemToDrop = selected != null
+            ? inventory.RetrieveSpecificItem(selected)
+            : inventory.RetrieveItem(); // fallback: last item if nothing selected
 
-        // 2. Tell the IK system to animate dropping it. 
-        // The 'false' at the end tells it NOT to destroy the item!
-        ikDrop.DropItem(itemToDrop, dropPosition, false);
+        if (itemToDrop != null)
+            ikDrop.DropItem(itemToDrop, dropPosition, false);
     }
 }
