@@ -15,6 +15,7 @@ MonoBehaviour:
   panelName: Complete Blood Count
   discipline: 0
   requiredSampleSource: 0
+  collectionMethod: 0
   includedComponents:
   - {fileID: 11400000, guid: a723317a939580f49b84526e00d0adc2, type: 2}
   - {fileID: 11400000, guid: 2021cd4a037f8a34eab45b591fe77753, type: 2}
@@ -32,10 +33,10 @@ MonoBehaviour:
     isSampleContainer: 1
   - item: {fileID: 11400000, guid: 18ca4983628371d4dbe9c0959e52afa3, type: 2}
     requirementType: 0
-    isSampleContainer: 1
+    isSampleContainer: 0
   - item: {fileID: 11400000, guid: c4be7cc8da87b9b40b4bca2e8ae9a168, type: 2}
     requirementType: 1
-    isSampleContainer: 1
+    isSampleContainer: 0
   - item: {fileID: 11400000, guid: 19c3a317afbf4a54aa55d3147b499fbb, type: 2}
     requirementType: 1
-    isSampleContainer: 1
+    isSampleContainer: 0

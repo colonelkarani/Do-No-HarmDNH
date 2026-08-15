@@ -233,4 +233,4 @@ public enum HistoryCategory
     ReviewOfSystems
 }
 
-public enum TabletTab { History, Exam, Labs, Imaging, Bedside }
+public enum TabletTab {Chart, History, Exam, Labs, Imaging, Bedside }
