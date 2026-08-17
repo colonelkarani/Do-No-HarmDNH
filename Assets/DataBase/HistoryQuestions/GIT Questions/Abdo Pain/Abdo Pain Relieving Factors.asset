@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Abdo Pain Relieving Factors
   m_EditorClassIdentifier: Assembly-CSharp::HistoryQuestionTemplate
   questionId: Hx_GIT_AbdominalPainRelievingFactors
-  category: 9
+  category: 0
   applicableSystems: 0500000002000000
   questionText: What makes it better, such as food, vomiting, passing stool, antacids,
     or changing position?

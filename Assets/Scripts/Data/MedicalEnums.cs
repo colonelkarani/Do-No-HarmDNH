@@ -221,8 +221,7 @@ public enum StationType
 
 public enum HistoryCategory 
 { 
-    ChiefComplaint,
-    HistoryOfPresentingIllness,
+    SystemicReview,
     PastMedicalHistory,
     PastSurgicalHistory,
     DrugHistory,
@@ -230,7 +229,6 @@ public enum HistoryCategory
     FamilyHistory,
     SocialHistory,
     ObstetricGynecological,
-    ReviewOfSystems
 }
 
 public enum TabletTab {Chart, History, Exam, Labs, Imaging, Bedside }

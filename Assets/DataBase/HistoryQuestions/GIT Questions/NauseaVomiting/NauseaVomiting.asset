@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: NauseaVomiting
   m_EditorClassIdentifier: Assembly-CSharp::HistoryQuestionTemplate
   questionId: Hx_GIT_NauseaVomiting
-  category: 9
+  category: 0
   applicableSystems: 0200000003000000
   questionText: Do you feel nauseated, or are you actually vomiting?
   defaultNegativeAnswer: 'No, I''m fine.

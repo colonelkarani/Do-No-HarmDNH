@@ -20,7 +20,7 @@ public static class HistoryFlowBuilder
                 Label = FormatEnumName(captured.ToString()),
                 OnSelected = () =>
                 {
-                    if (captured == HistoryCategory.ReviewOfSystems)
+                    if (captured == HistoryCategory.SystemicReview)
                         nav.Push(ScreenIds.HistorySystemSelect, BuildSystemRequest(patient, nav, db));
                     else
                         nav.Push(ScreenIds.HistoryQuestionSelect,

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Abdo Pain Character
   m_EditorClassIdentifier: Assembly-CSharp::HistoryQuestionTemplate
   questionId: Hx_GIT_AbdominalPainCharacter
-  category: 9
+  category: 0
   applicableSystems: 0500000002000000
   questionText: 'What does it feel like: burning, sharp, cramping, aching, pressure-like,
     or colicky?'

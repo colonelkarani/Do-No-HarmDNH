@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Abdo Pain Exacerbating Factors
   m_EditorClassIdentifier: Assembly-CSharp::HistoryQuestionTemplate
   questionId: Hx_GIT_AbdominalPainExacerbatingFactors
-  category: 9
+  category: 0
   applicableSystems: 0500000002000000
   questionText: What makes it worse?
   defaultNegativeAnswer: Nothing.

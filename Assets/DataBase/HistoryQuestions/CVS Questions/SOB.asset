@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SOB
   m_EditorClassIdentifier: Assembly-CSharp::HistoryQuestionTemplate
   questionId: Hx_CVS_SOB
-  category: 9
+  category: 0
   applicableSystems: 0100000000000000
   questionText: Do you get short of breath when lying down flat or exert yourself?
   defaultNegativeAnswer: No, my breathing is normal even when I lie down.

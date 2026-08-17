@@ -10,7 +10,7 @@ public class HistoryQuestionTemplate : ScriptableObject
     [Tooltip("Which clerking section this question belongs to")]
     public HistoryCategory category;
 
-    [Tooltip("Only used when category is ReviewOfSystems — which systems this question applies to")]
+    [Tooltip("Only used when category is SystemicReview — which systems this question applies to")]
     public List<MedicalSystem> applicableSystems = new List<MedicalSystem>();
 
     [TextArea(2, 3)]

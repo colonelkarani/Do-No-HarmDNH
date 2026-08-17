@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: NauseaVomiting Ejection
   m_EditorClassIdentifier: Assembly-CSharp::HistoryQuestionTemplate
   questionId: Hx_GIT_NauseaVomitingEjection
-  category: 9
+  category: 0
   applicableSystems: 0200000003000000
   questionText: Does your vomit gently spill out of the mouth, or does it shoot out
     forcefully like a fountain?

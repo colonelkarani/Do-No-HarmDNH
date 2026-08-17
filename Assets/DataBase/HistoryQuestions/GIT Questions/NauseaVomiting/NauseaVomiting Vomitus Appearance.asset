@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: NauseaVomiting Vomitus Appearance
   m_EditorClassIdentifier: Assembly-CSharp::HistoryQuestionTemplate
   questionId: Hx_GIT_NauseaVomitingVomitusAppearance
-  category: 9
+  category: 0
   applicableSystems: 0200000003000000
   questionText: What does the vomit look like?
   defaultNegativeAnswer: It just contained the food that I ate.

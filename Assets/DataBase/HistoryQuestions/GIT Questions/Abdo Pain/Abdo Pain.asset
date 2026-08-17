@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Abdo Pain
   m_EditorClassIdentifier: Assembly-CSharp::HistoryQuestionTemplate
   questionId: Hx_GIT_AbdominalPain
-  category: 9
+  category: 0
   applicableSystems: 0500000002000000
   questionText: Have you felt any pain in your tummy?
   defaultNegativeAnswer: 'No pain in my tummy at all.

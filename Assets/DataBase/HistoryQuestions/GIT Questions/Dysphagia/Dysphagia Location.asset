@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2e8fedc8a2520e4098c8a61fc90341d, type: 3}
+  m_Name: Dysphagia Location
+  m_EditorClassIdentifier: Assembly-CSharp::HistoryQuestionTemplate
+  questionId: Hx_GIT_DysphagiaLocation
+  category: 0
+  applicableSystems: 02000000
+  questionText: Is the difficulty starting the swallow, or does food feel stuck lower
+    down in your throat or chest?
+  defaultNegativeAnswer: I cant specifically locate it.
+  defaultNegativeChartNote: Can't characterize location
+  parentQuestionRequirement: {fileID: 11400000, guid: 90cc62d6c187e394e8a41325a68f2158, type: 2}
+  requiresPositiveParentAnswer: 1

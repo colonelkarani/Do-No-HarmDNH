@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: NauseaVomiting Frequency
   m_EditorClassIdentifier: Assembly-CSharp::HistoryQuestionTemplate
   questionId: Hx_GIT_NauseaVomitingFrequency
-  category: 9
+  category: 0
   applicableSystems: 0200000003000000
   questionText: How often are you vomiting?
   defaultNegativeAnswer: 'About once a day

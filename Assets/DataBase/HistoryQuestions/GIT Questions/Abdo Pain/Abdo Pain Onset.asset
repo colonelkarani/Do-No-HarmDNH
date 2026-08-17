@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Abdo Pain Onset
   m_EditorClassIdentifier: Assembly-CSharp::HistoryQuestionTemplate
   questionId: Hx_GIT_AbdominalPainOnset
-  category: 9
+  category: 0
   applicableSystems: 0500000002000000
   questionText: Was the onset sudden or gradual?
   defaultNegativeAnswer: It started gradually

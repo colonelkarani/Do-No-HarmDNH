@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Abdo Pain Episode Duration
   m_EditorClassIdentifier: Assembly-CSharp::HistoryQuestionTemplate
   questionId: Hx_GIT_AbdominalPainEpisodeDuration
-  category: 9
+  category: 0
   applicableSystems: 0500000002000000
   questionText: How long does each episode last?
   defaultNegativeAnswer: 'It''s just constant

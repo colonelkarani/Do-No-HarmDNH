@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Leg Swelling
   m_EditorClassIdentifier: Assembly-CSharp::HistoryQuestionTemplate
   questionId: Hx_CVS_LegSwelling
-  category: 9
+  category: 0
   applicableSystems: 0000000002000000
   questionText: Have you noticed any swelling in your feet or ankles?
   defaultNegativeAnswer: 'No swelling in my legs or feet.

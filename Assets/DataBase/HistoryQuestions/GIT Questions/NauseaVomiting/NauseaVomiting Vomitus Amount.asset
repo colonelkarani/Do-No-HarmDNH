@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: NauseaVomiting Vomitus Amount
   m_EditorClassIdentifier: Assembly-CSharp::HistoryQuestionTemplate
   questionId: Hx_GIT_NauseaVomitingVomitusAmount
-  category: 9
+  category: 0
   applicableSystems: 0200000003000000
   questionText: How much do you vomit?
   defaultNegativeAnswer: I cant quantify it but it wasn't much.

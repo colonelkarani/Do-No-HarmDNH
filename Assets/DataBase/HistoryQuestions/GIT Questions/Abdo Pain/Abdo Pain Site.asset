@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Abdo Pain Site
   m_EditorClassIdentifier: Assembly-CSharp::HistoryQuestionTemplate
   questionId: Hx_GIT_AbdominalPainSite
-  category: 9
+  category: 0
   applicableSystems: 0500000002000000
   questionText: Where exactly is the pain?
   defaultNegativeAnswer: 'I feel it in my whole tummy.

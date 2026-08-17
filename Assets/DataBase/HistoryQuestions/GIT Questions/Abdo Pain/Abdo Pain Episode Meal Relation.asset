@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Abdo Pain Episode Meal Relation
   m_EditorClassIdentifier: Assembly-CSharp::HistoryQuestionTemplate
   questionId: Hx_GIT_AbdominalPainMealRelation
-  category: 9
+  category: 0
   applicableSystems: 0500000002000000
   questionText: Is it related to meals, fasting, defecation, urination, movement,
     or menstruation?

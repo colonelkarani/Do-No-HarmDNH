@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Abdo Pain Radiation
   m_EditorClassIdentifier: Assembly-CSharp::HistoryQuestionTemplate
   questionId: Hx_GIT_AbdominalPainRadiation
-  category: 9
+  category: 0
   applicableSystems: 0500000002000000
   questionText: Does the pain move anywhere, such as to the back, shoulder, chest,
     groin, or another part of the abdomen?

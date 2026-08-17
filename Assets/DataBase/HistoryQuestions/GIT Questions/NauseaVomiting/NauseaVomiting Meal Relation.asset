@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: NauseaVomiting Meal Relation
   m_EditorClassIdentifier: Assembly-CSharp::HistoryQuestionTemplate
   questionId: Hx_GIT_NauseaVomitingMealRelation
-  category: 9
+  category: 0
   applicableSystems: 0200000003000000
   questionText: Is it related to eating?
   defaultNegativeAnswer: No, not at all

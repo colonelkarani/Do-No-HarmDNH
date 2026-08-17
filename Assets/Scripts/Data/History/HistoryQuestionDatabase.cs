@@ -22,7 +22,7 @@ public class HistoryQuestionDatabase : ScriptableObject
     {
         return allQuestions.FindAll(q =>
             q != null &&
-            q.category == HistoryCategory.ReviewOfSystems &&
+            q.category == HistoryCategory.SystemicReview &&
             q.applicableSystems != null &&
             q.applicableSystems.Contains(targetSystem)
         );

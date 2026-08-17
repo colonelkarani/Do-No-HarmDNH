@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Abdo Pain Severity
   m_EditorClassIdentifier: Assembly-CSharp::HistoryQuestionTemplate
   questionId: Hx_GIT_AbdominalPainSeverity
-  category: 9
+  category: 0
   applicableSystems: 0500000002000000
   questionText: How severe is it from 0 to 10?
   defaultNegativeAnswer: It's just a 5 for now.
