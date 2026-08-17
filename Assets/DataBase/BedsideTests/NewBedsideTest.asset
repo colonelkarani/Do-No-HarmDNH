@@ -14,14 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BedsideTestData
   testName: Blood Glucose
   units: mg/dL
-  primaryItem: {fileID: 0}
-  consumableKitRequirements:
-  - item: {fileID: 0}
-    requirementType: 0
-    isSampleContainer: 0
+  primaryItem: {fileID: 11400000, guid: 19c3a317afbf4a54aa55d3147b499fbb, type: 2}
+  consumableKitRequirements: []
   defaultRange:
-    normalMin: 0
-    normalMax: 0
-    clinicalNote: 
+    normalMin: 3.5
+    normalMax: 8
+    clinicalNote: Observe patient
   namedRanges: []
   destroysPrimaryItem: 0
