@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b2e8fedc8a2520e4098c8a61fc90341d, type: 3}
   m_Name: Dysphagia SeveritySystem
   m_EditorClassIdentifier: Assembly-CSharp::HistoryQuestionTemplate
-  questionId: Hx_GIT_DysphagiaSeverityFood
+  questionId: Hx_GIT_DysphagiaSeveritySystem
   category: 0
   applicableSystems: 02000000
-  questionText: Have you ever had food become completely stuck?
+  questionText: Have you lost weight or vomited because of the swallowing problem?
   defaultNegativeAnswer: No, not at all.
-  defaultNegativeChartNote: Food never stuck in throat.
+  defaultNegativeChartNote: No systemic dysphagia complications.
   parentQuestionRequirement: {fileID: 11400000, guid: 90cc62d6c187e394e8a41325a68f2158, type: 2}
   requiresPositiveParentAnswer: 1
