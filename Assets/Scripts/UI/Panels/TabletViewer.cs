@@ -1,4 +1,3 @@
-// TabletViewer.cs — back to being a thin orchestrator
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
@@ -28,13 +27,15 @@ public class TabletViewer : MonoBehaviour
     [Header("Tab Buttons")]
     [SerializeField] private List<TabletTabButton> tabButtons;
 
-    [Header("List Item Prefab (Imaging)")]
+    [Header("List Item Prefab (shared by Imaging + Bedside)")]
     [SerializeField] private GameObject listItemButtonPrefab;
 
     private PatientController currentTarget;
     private bool isOpen = false;
     private TabletTab currentTab = TabletTab.Chart;
+
     private List<ImagingResult> currentImagingResults;
+    private List<BedsideTestResult> currentBedsideResults;
 
     private PlayerBedsideResults bedsideResults;
     private PlayerDiagnosisLogic diagnosisLogic;
@@ -117,7 +118,7 @@ public class TabletViewer : MonoBehaviour
                 labsSection.ResetScroll();
                 break;
             case TabletTab.Bedside:
-                bedsideSection.SetText(PatientChartFormatter.BuildBedside(currentTarget, bedsideResults));
+                BuildBedsideSection();
                 bedsideSection.ResetScroll();
                 break;
             case TabletTab.Imaging:
@@ -126,6 +127,8 @@ public class TabletViewer : MonoBehaviour
                 break;
         }
     }
+
+    // ===================== IMAGING (list + detail) =====================
 
     private void BuildImagingSection()
     {
@@ -161,5 +164,51 @@ public class TabletViewer : MonoBehaviour
         string flag = study.isAbnormal ? " <color=red>[ABNORMAL]</color>" : "";
         imagingSection.SetText($"<b><u>{study.requestTemplate.requestName}</u></b>{flag}\n\n{study.radiologyReport}");
         imagingSection.SetImage(study.resultImage);
+    }
+
+    // ===================== BEDSIDE (list + detail, mirrors Imaging) =====================
+
+    private void BuildBedsideSection()
+    {
+        currentBedsideResults = bedsideResults != null ? bedsideResults.GetResultsFor(currentTarget) : null;
+        bedsideSection.ClearList();
+
+        if (currentBedsideResults == null || currentBedsideResults.Count == 0)
+        {
+            bedsideSection.SetText("No bedside tests performed yet.");
+            bedsideSection.ClearImage();
+            return;
+        }
+
+        for (int i = 0; i < currentBedsideResults.Count; i++)
+        {
+            int capturedIndex = i;
+            BedsideTestResult result = currentBedsideResults[i];
+            GameObject buttonObj = Instantiate(listItemButtonPrefab, bedsideSection.ListContainer);
+            var label = buttonObj.GetComponentInChildren<TMPro.TextMeshProUGUI>();
+            string flag = result.isAbnormal ? " ⚠" : "";
+            if (label != null) label.text = $"{result.test.testName}{flag}";
+            var btn = buttonObj.GetComponent<UnityEngine.UI.Button>();
+            btn.onClick.RemoveAllListeners();
+            btn.onClick.AddListener(() => SelectBedsideResult(capturedIndex));
+        }
+        SelectBedsideResult(currentBedsideResults.Count - 1);
+    }
+
+    private void SelectBedsideResult(int index)
+    {
+        if (currentBedsideResults == null || index < 0 || index >= currentBedsideResults.Count) return;
+        var result = currentBedsideResults[index];
+        string flag = result.isAbnormal ? " <color=red>[ABNORMAL]</color>" : "";
+        string valueLine = string.IsNullOrEmpty(result.test.units)
+            ? result.patientValue
+            : $"{result.patientValue} {result.test.units}";
+
+        string body = $"<b><u>{result.test.testName}</u></b>{flag}\n\n{valueLine}";
+        if (!string.IsNullOrEmpty(result.clinicalNote))
+            body += $"\n\n{result.clinicalNote}";
+
+        bedsideSection.SetText(body);
+        bedsideSection.SetImage(result.resultImage); // null-safe — SetImage already deactivates the Image if sprite is null
     }
 }

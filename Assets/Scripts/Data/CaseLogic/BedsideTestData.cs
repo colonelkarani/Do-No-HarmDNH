@@ -1,5 +1,5 @@
-using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine;
 
 [CreateAssetMenu(fileName = "NewBedsideTest", menuName = "DoNoHarm/Database/Bedside Test")]
 public class BedsideTestData : ScriptableObject
@@ -12,6 +12,11 @@ public class BedsideTestData : ScriptableObject
     public ItemData primaryItem;
     public List<KitRequirement> consumableKitRequirements;
 
+    [Header("Machine Requirement (alternative to primaryItem)")]
+    [Tooltip("If true, this test needs a docked machine at the patient's station instead of a pocket item.")]
+    public bool requiresDockedMachine;
+    public MachineType requiredMachineType;
+
     [Header("Normal Ranges (Default Fallback)")]
     public BedsideNormalRange defaultRange;
 
@@ -22,7 +27,15 @@ public class BedsideTestData : ScriptableObject
     [Header("Consumption")]
     public bool destroysPrimaryItem;
 
-    // ---- Public API (exactly like LabTestTemplate) ----
+    [Header("Visual Result (optional)")]
+    [Tooltip("If true, this test always shows an image result (e.g. ECG trace) alongside or instead of a numeric value.")]
+    public bool hasImageResult;
+    [Tooltip("Fallback images used when a stage has no authored image for this test (e.g. generic normal ECG traces). One is picked at random.")]
+    public List<Sprite> normalFallbackImages = new List<Sprite>();
+    [TextArea(2, 4)]
+    [Tooltip("Stock report text shown alongside a fallback image, e.g. 'Normal sinus rhythm, no acute ST changes.'")]
+    public string normalFallbackReportText = "No abnormality identified.";
+
     public BedsideNormalRange GetRange(string rangeName)
     {
         if (string.IsNullOrEmpty(rangeName))
@@ -36,7 +49,6 @@ public class BedsideTestData : ScriptableObject
         return defaultRange;
     }
 
-    // Convenience overload for sex (since we already have the enum)
     public BedsideNormalRange GetRange(BiologicalSex sex)
     {
         return GetRange(sex.ToString());

@@ -18,6 +18,7 @@ MonoBehaviour:
   caseSpecificDifferentials:
   - {fileID: 0}
   urgency: 0
+  startingStageIndex: 0
   stages:
   - template: {fileID: 11400000, guid: 69fc7b845102eaa4cac3ff4da6367e8a, type: 2}
     historyClues:
@@ -44,6 +45,14 @@ MonoBehaviour:
         autoInterpretation: The patient has low hemoglobin
       imagingResult: {fileID: 0}
       imageCaption: 
+    bedsideNormalRangeKey: Random
+    authoredBedsideResults:
+    - test: {fileID: 11400000, guid: 4ba5eade9216f7943a92a6f703d07107, type: 2}
+      patientValue: ST Segment Elevation
+      isAbnormal: 1
+      clinicalNote: critical, life-threatening condition that requires immediate
+        recognition and intervention
+      resultImage: {fileID: 21300000, guid: 1534534b0d307b0459b22812240eebd6, type: 3}
     imagingResults:
     - requestTemplate: {fileID: 11400000, guid: 8cf505af5463dfe4ba4a483039ce1c61, type: 2}
       resultImage: {fileID: 21300000, guid: bcd1ed547e5b17c42b4b76e76f267627, type: 3}

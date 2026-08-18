@@ -1,12 +1,20 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 //First create the different stations  and their position
 public class HospitalStation : MonoBehaviour
 {
+
+    private static readonly List<HospitalStation> all = new List<HospitalStation>();
+    public static IReadOnlyList<HospitalStation> AllStations => all;
     
     public StationType stationType;
     public string displayName;
     [SerializeField] private Transform stationPosition;
+
+     [Header("Machine Docking")]
+    [Tooltip("Hand-placed spots where a pushable machine snaps to when docked here. One entry per machine type this station supports.")]
+    [SerializeField] private List<MachineDockPoint> machineDockPoints = new List<MachineDockPoint>();
 
     public Vector3 TargetPosition ;
 
@@ -25,6 +33,10 @@ public class HospitalStation : MonoBehaviour
             TargetPosition = transform.position;
         }
     }
+
+
+    private void OnEnable() => all.Add(this);
+    private void OnDisable() => all.Remove(this);
 
  public bool TryReserve(PatientController patient)
     {
@@ -66,8 +78,22 @@ public class HospitalStation : MonoBehaviour
                 break;
         }
     }
+
+       /// Returns the hand-placed dock anchor for the given machine type, or null if this
+    /// station doesn't support docking that type of machine.
+    public Transform GetDockAnchor(MachineType type)
+    {
+        var entry = machineDockPoints.Find(p => p.machineType == type);
+        return entry?.dockAnchor;
+    }
 }
 
 
-//Call a function when the patient is in that station
+[System.Serializable]
+public class MachineDockPoint
+{
+    public MachineType machineType;
+    [Tooltip("Empty GameObject positioned exactly where the machine should snap to when docked here.")]
+    public Transform dockAnchor;
+}
 

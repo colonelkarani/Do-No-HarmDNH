@@ -232,3 +232,6 @@ public enum HistoryCategory
 }
 
 public enum TabletTab {Chart, History, Exam, Labs, Imaging, Bedside }
+
+// MedicalEnums.cs
+public enum MachineType { None, ECG, PortableUltrasound, CrashCart }
