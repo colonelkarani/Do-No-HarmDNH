@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3ade9fcc5f3ffee428c8610de09a3e42, type: 3}
   m_Name: YoungPatientProfile
   m_EditorClassIdentifier: Assembly-CSharp::PatientProfile
-  patientName: Joseph Kamau
-  age: 22
+  patientName: Avon Barksdale
+  age: 29
   sex: 0
-  nurseReport: 
+  nurseReport: Crushing substernal pain. Onset 90 minutes ago.
   chiefComplaint: 
   knownAllergies: []
   pastMedicalHistory: []

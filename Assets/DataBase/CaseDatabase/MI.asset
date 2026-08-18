@@ -12,12 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1cb7dbcd66beb9b439f0c9b9c0ab84b4, type: 3}
   m_Name: MI
   m_EditorClassIdentifier: Assembly-CSharp::PatientCondition
-  conditionName: Case 001 - Acute Abdomen
+  conditionName: Case 001 - Acute Myocardial Infarction
   trueDiagnoses:
-  - {fileID: 0}
-  caseSpecificDifferentials:
-  - {fileID: 0}
-  urgency: 0
+  - {fileID: 11400000, guid: c37fdad05ef1bd740a26de945ea7df6c, type: 2}
+  caseSpecificDifferentials: []
+  urgency: 1
   startingStageIndex: 0
   stages:
   - template: {fileID: 11400000, guid: 69fc7b845102eaa4cac3ff4da6367e8a, type: 2}
@@ -27,22 +26,18 @@ MonoBehaviour:
       chartNote: 
       isCriticalRedFlag: 0
     examinationClues: []
-    labResults:
-    - discipline: 0
-      testTemplate: {fileID: 11400000, guid: a723317a939580f49b84526e00d0adc2, type: 2}
-      patientValue: 3
-      isAbnormal: 1
-      autoInterpretation: 
-      imagingResult: {fileID: 21300000, guid: bcd1ed547e5b17c42b4b76e76f267627, type: 3}
-      imageCaption: The lungs and pleural spaces are clear. Cardiomediastinal contours
-        are normal.
+    labResults: []
     panelResults:
-    - panelTemplate: {fileID: 11400000, guid: e047374bd1ebfcd4b86f6fdd720e93e6, type: 2}
+    - panelTemplate: {fileID: 11400000, guid: cb4f391d856bd774292320e0449941dc, type: 2}
       componentResults:
-      - componentTemplate: {fileID: 11400000, guid: a723317a939580f49b84526e00d0adc2, type: 2}
-        patientValue: 4
+      - componentTemplate: {fileID: 11400000, guid: 1b08dbb8075963a4d875fb883ffe4218, type: 2}
+        patientValue: 0.4
         isAbnormal: 1
-        autoInterpretation: The patient has low hemoglobin
+        autoInterpretation: Elevated in myocardial injury
+      - componentTemplate: {fileID: 11400000, guid: 6ac4b59d3d8515541a77e693af540f07, type: 2}
+        patientValue: 0.5
+        isAbnormal: 1
+        autoInterpretation: Elevated in myocardial injury
       imagingResult: {fileID: 0}
       imageCaption: 
     bedsideNormalRangeKey: Random
@@ -53,9 +48,4 @@ MonoBehaviour:
       clinicalNote: critical, life-threatening condition that requires immediate
         recognition and intervention
       resultImage: {fileID: 21300000, guid: 1534534b0d307b0459b22812240eebd6, type: 3}
-    imagingResults:
-    - requestTemplate: {fileID: 11400000, guid: 8cf505af5463dfe4ba4a483039ce1c61, type: 2}
-      resultImage: {fileID: 21300000, guid: bcd1ed547e5b17c42b4b76e76f267627, type: 3}
-      radiologyReport: The lungs and pleural spaces are clear. Cardiomediastinal
-        contours are normal.
-      isAbnormal: 0
+    imagingResults: []

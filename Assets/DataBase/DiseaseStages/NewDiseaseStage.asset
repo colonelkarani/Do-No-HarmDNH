@@ -20,8 +20,8 @@ MonoBehaviour:
   triggerHeartRateThreshold: -1
   triggerSystolicBPThreshold: -1
   heartRate: 104
-  systolicBP: 130
-  diastolicBP: 87
+  systolicBP: 149
+  diastolicBP: 120
   oxygenSaturation: 97
   temperature: 37
   respiratoryRate: 16

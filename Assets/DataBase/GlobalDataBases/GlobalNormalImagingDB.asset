@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fcec861e20d5c3b46ae13a13b731d5de, type: 3}
+  m_Name: GlobalNormalImagingDB
+  m_EditorClassIdentifier: Assembly-CSharp::ImagingNormalDatabase
+  entries:
+  - modality: 0
+    bodyRegion: 0
+    normalImages:
+    - {fileID: 21300000, guid: bcd1ed547e5b17c42b4b76e76f267627, type: 3}
+    normalReportText: 'EXAMINATION: CHEST, PA AND LATERALINDICATION: Screening /
+      Pre-operative evaluation.COMPARISON: None available.FINDINGS:Lungs: The lungs
+      are clear. No focal consolidation, pneumothorax, or pleural effusion is seen.Heart
+      and Mediastinum: The cardiomediastinal silhouette is normal in size and contour.
+      The mediastinal structures are midline.Bones and Soft Tissues: The imaged osseous
+      structures and overlying soft tissues are intact and unremarkable.Diaphragm:
+      The diaphragmatic contours are normal. The costophrenic angles are sharp.IMPRESSION:Normal
+      X-ray of the chest. No acute cardiopulmonary abnormality.'

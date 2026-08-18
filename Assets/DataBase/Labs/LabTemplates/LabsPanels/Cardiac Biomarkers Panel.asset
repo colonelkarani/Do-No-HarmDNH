@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 451e2883e3813eb47bf6daaccf6a72b2, type: 3}
+  m_Name: Cardiac Biomarkers Panel
+  m_EditorClassIdentifier: Assembly-CSharp::LabPanelTemplate
+  panelName: Cardiac Biomarkers
+  discipline: 5
+  requiredSampleSource: 0
+  collectionMethod: 0
+  includedComponents:
+  - {fileID: 11400000, guid: db1bfd0e9e509184bb3823a6207fbcee, type: 2}
+  - {fileID: 11400000, guid: f91b308914e102a499906289d4934c50, type: 2}
+  - {fileID: 11400000, guid: 552240eb1397dff499036184498ad6d3, type: 2}
+  - {fileID: 11400000, guid: 6e8ba425e9b656d45a04b5d78f5b1f52, type: 2}
+  - {fileID: 11400000, guid: eca495996b39d5f469aeb827e660207a, type: 2}
+  - {fileID: 11400000, guid: 6ac4b59d3d8515541a77e693af540f07, type: 2}
+  - {fileID: 11400000, guid: 1b08dbb8075963a4d875fb883ffe4218, type: 2}
+  requiredKitItems:
+  - item: {fileID: 11400000, guid: 23221554d660d944c9584a3ffd762d01, type: 2}
+    requirementType: 0
+    isSampleContainer: 1
+  - item: {fileID: 11400000, guid: 18ca4983628371d4dbe9c0959e52afa3, type: 2}
+    requirementType: 0
+    isSampleContainer: 0
+  - item: {fileID: 11400000, guid: c4be7cc8da87b9b40b4bca2e8ae9a168, type: 2}
+    requirementType: 1
+    isSampleContainer: 0
+  - item: {fileID: 11400000, guid: 19c3a317afbf4a54aa55d3147b499fbb, type: 2}
+    requirementType: 1
+    isSampleContainer: 0

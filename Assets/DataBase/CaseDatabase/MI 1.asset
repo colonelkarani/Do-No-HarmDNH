@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cb7dbcd66beb9b439f0c9b9c0ab84b4, type: 3}
+  m_Name: MI 1
+  m_EditorClassIdentifier: Assembly-CSharp::PatientCondition
+  conditionName: Case 002 - Pneumonia
+  trueDiagnoses:
+  - {fileID: 11400000, guid: c37fdad05ef1bd740a26de945ea7df6c, type: 2}
+  caseSpecificDifferentials:
+  - {fileID: 0}
+  urgency: 1
+  startingStageIndex: 0
+  stages:
+  - template: {fileID: 11400000, guid: 69fc7b845102eaa4cac3ff4da6367e8a, type: 2}
+    historyClues:
+    - questionTemplate: {fileID: 11400000, guid: efe300c2680221c449f3fea12c8f7683, type: 2}
+      patientAnswerText: Yes I am feeling pain.
+      chartNote: 
+      isCriticalRedFlag: 0
+    examinationClues: []
+    labResults:
+    - discipline: 0
+      testTemplate: {fileID: 11400000, guid: a723317a939580f49b84526e00d0adc2, type: 2}
+      patientValue: 3
+      isAbnormal: 1
+      autoInterpretation: 
+      imagingResult: {fileID: 21300000, guid: bcd1ed547e5b17c42b4b76e76f267627, type: 3}
+      imageCaption: The lungs and pleural spaces are clear. Cardiomediastinal contours
+        are normal.
+    panelResults:
+    - panelTemplate: {fileID: 11400000, guid: e047374bd1ebfcd4b86f6fdd720e93e6, type: 2}
+      componentResults:
+      - componentTemplate: {fileID: 0}
+        patientValue: 
+        isAbnormal: 0
+        autoInterpretation: 
+      imagingResult: {fileID: 0}
+      imageCaption: 
+    bedsideNormalRangeKey: Random
+    authoredBedsideResults: []
+    imagingResults: []

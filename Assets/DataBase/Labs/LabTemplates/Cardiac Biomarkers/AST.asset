@@ -10,12 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9f6050d95518c7a4192e15b786f0e810, type: 3}
-  m_Name: Troponin
+  m_Name: AST
   m_EditorClassIdentifier: Assembly-CSharp::LabTestTemplate
-  testComponentName: 
+  testComponentName: AST/SGOT
   discipline: 5
   defaultRange:
-    Min: 0
-    Max: 0
-  units: 
+    Min: 5
+    Max: 40
+  units: U/L
   specificRanges: []

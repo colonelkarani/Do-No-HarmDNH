@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f362f97144dffb047bd5f27f30d07eb1, type: 3}
+  m_Name: Heparin Tube
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  itemName: Heparin Tube
+  icon: {fileID: 21300000, guid: 6b169191d16b85a4498642f1f724d5c6, type: 3}
+  worldPrefab: {fileID: 919132149155446097, guid: 4f5544da08b09f6459f2d61cf186797e, type: 3}
+  category: 3
+  usageType: 0
+  maxUses: 1
+  requiresSterility: 1
+  filledIcon: {fileID: 21300000, guid: b00a00661a1d5a845b899d581c7aa982, type: 3}
+  usedIcon: {fileID: 0}
+  contaminatedIcon: {fileID: 0}
+  usedTint: {r: 0.55, g: 0.4, b: 0.25, a: 1}
+  contaminatedTint: {r: 0.8, g: 0.2, b: 0.2, a: 1}
+  disposalMethod: 0
+  isConsumable: 0
