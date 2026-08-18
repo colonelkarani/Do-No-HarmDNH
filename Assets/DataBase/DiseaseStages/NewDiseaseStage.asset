@@ -19,20 +19,20 @@ MonoBehaviour:
   progressionType: 0
   triggerHeartRateThreshold: -1
   triggerSystolicBPThreshold: -1
-  heartRate: 75
-  systolicBP: 120
-  diastolicBP: 80
-  oxygenSaturation: 98
+  heartRate: 104
+  systolicBP: 130
+  diastolicBP: 87
+  oxygenSaturation: 97
   temperature: 37
   respiratoryRate: 16
   heartRateVariance: 2
-  bpVariance: 3
-  spo2Variance: 0.5
+  bpVariance: 2
+  spo2Variance: 0.2
   tempVariance: 0.1
   rrVariance: 1
   availableInterventions:
   - intervention: {fileID: 11400000, guid: cd58620df3b78714690b3477066a2144, type: 2}
-    outcome: 0
+    outcome: 1
     targetStageIndex: 0
     adverseTrigger: 0
     specificEffectToTrigger:
@@ -41,3 +41,4 @@ MonoBehaviour:
       reputationPenalty: 0
       burnoutIncrease: 0
       isFatal: 0
+      reactionStageTemplate: {fileID: 0}

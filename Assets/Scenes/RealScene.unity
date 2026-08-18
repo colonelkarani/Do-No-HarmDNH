@@ -12254,7 +12254,7 @@ MonoBehaviour:
   machineName: ECG Machine
   pushOffsetDistance: 1.2
   followSpeed: 6
-  dockRadius: 4
+  dockRadius: 1
   debugLogging: 1
 --- !u!65 &1512591650
 BoxCollider:
@@ -16311,6 +16311,18 @@ PrefabInstance:
     - target: {fileID: 4926759233870483968, guid: 6174ceb50da20d0458de75ba95c8d8e6, type: 3}
       propertyPath: m_HorizontalScrollbar
       value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5064886213721283635, guid: 6174ceb50da20d0458de75ba95c8d8e6, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 2a941ede9f4378440bd92eeb210969bb, type: 2}
+    - target: {fileID: 5064886213721283635, guid: 6174ceb50da20d0458de75ba95c8d8e6, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 1021515978984927170, guid: 2a941ede9f4378440bd92eeb210969bb, type: 2}
+    - target: {fileID: 5064886213721283635, guid: 6174ceb50da20d0458de75ba95c8d8e6, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5232960400179503475, guid: 6174ceb50da20d0458de75ba95c8d8e6, type: 3}
       propertyPath: m_Pivot.x
