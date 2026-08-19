@@ -54,7 +54,7 @@ public class DropAtFeet : MonoBehaviour
             ? inventory.RetrieveSpecificItem(selected)
             : inventory.RetrieveItem(); // fallback: last item if nothing selected
 
-        if (itemToDrop != null)
-            ikDrop.DropItem(itemToDrop, dropPosition, false);
+             if (itemToDrop != null)
+                ikDrop.DropItem(itemToDrop, dropPosition, itemToDrop.transform.rotation, false);
     }
 }

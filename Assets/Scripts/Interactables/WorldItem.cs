@@ -48,15 +48,20 @@ public class WorldItem : MonoBehaviour, IInteractable
     public void Interact()
     {
         if (isBeingPickedUp) return;
-        
         if (rig == null || playerInventory == null) return;
 
-         if (playerInventory.IsFull)
+        if (playerInventory.IsFull)
         {
-             WarningUI.Instance.ShowWarning("Hands are full! Drop something first.");
+            WarningUI.Instance.ShowWarning("Hands are full! Drop something first.");
             return;
         }
 
+        var occupantTag = GetComponent<DropZoneSlotOccupant>();
+        if (occupantTag != null)
+        {
+            occupantTag.zone.ReleaseSlot(occupantTag.slot);
+            Destroy(occupantTag);
+        }
 
         StartCoroutine(PickupSequence());
     }

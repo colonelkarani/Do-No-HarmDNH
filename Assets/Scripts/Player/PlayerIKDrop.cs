@@ -44,77 +44,71 @@ public class PlayerIKDrop : MonoBehaviour
     /// <summary>
     /// Called by the Bin to start the drop animation
     /// </summary>
-    public void DropItem(GameObject itemToDrop, Vector3 dropLocation, bool destroyAfterDrop)
+  public void DropItem(GameObject itemToDrop, Vector3 dropLocation, Quaternion dropRotation, bool destroyAfterDrop)
+{
+    if (isDropping) return;
+    StartCoroutine(DropSequence(itemToDrop, dropLocation, dropRotation, destroyAfterDrop));
+}
+
+private IEnumerator DropSequence(GameObject item, Vector3 targetPos, Quaternion targetRot, bool destroyAfter)
+{
+    isDropping = true;
+    item.transform.SetParent(handIKTarget);
+    item.transform.localPosition = Vector3.zero;
+    item.SetActive(true);
+
+    handIKTarget.position = pocketAnchor.position;
+    UpdateHintPosition();
+
+    float blendTime = 0;
+    while (blendTime < 1f)
     {
-        if (isDropping) return;
-        StartCoroutine(DropSequence(itemToDrop, dropLocation, destroyAfterDrop));
-    }
-
-    private IEnumerator DropSequence(GameObject item, Vector3 targetPos, bool destroyAfter)
-    {
-        isDropping = true;
-
-        // 1. Take item out of pocket and attach to hand
-        item.transform.SetParent(handIKTarget);
-        item.transform.localPosition = Vector3.zero;
-        item.SetActive(true); // Make it visible again
-
-        // 2. Set hand to pocket position and blend IK to 1
-        handIKTarget.position = pocketAnchor.position;
+        blendTime += Time.deltaTime * blendSpeed;
+        armConstraint.weight = Mathf.Lerp(0f, 1f, blendTime);
         UpdateHintPosition();
-
-        float blendTime = 0;
-        while (blendTime < 1f)
-        {
-            blendTime += Time.deltaTime * blendSpeed;
-            armConstraint.weight = Mathf.Lerp(0f, 1f, blendTime);
-            UpdateHintPosition();
-            yield return null;
-        }
-
-        // 3. Move hand from pocket to the bin/drop location
-        Vector3 startPos = handIKTarget.position;
-        float trackTime = 0;
-        while (trackTime < 1f)
-        {
-            trackTime += Time.deltaTime * toDropSpeed;
-            handIKTarget.position = Vector3.Lerp(startPos, targetPos, trackTime);
-            UpdateHintPosition();
-            yield return null;
-        }
-
-        // 4. Let go of the item at the drop location
-        item.transform.SetParent(null);
-        item.transform.position = targetPos;
-
-        // 5. Hand returns to pocket
-        startPos = handIKTarget.position;
-        trackTime = 0;
-        while (trackTime < 1f)
-        {
-            trackTime += Time.deltaTime * toDropSpeed;
-            handIKTarget.position = Vector3.Lerp(startPos, pocketAnchor.position, trackTime);
-            UpdateHintPosition();
-            yield return null;
-        }
-
-        // 6. Blend IK back to 0
-        blendTime = 0;
-        while (blendTime < 1f)
-        {
-            blendTime += Time.deltaTime * blendSpeed;
-            armConstraint.weight = Mathf.Lerp(1f, 0f, blendTime);
-            yield return null;
-        }
-
-        // 7. Destroy if it's a trash bin
-        if (destroyAfter)
-        {
-            Destroy(item);
-        }
-
-        isDropping = false;
+        yield return null;
     }
+
+    Vector3 startPos = handIKTarget.position;
+    Quaternion startRot = item.transform.rotation;   // rotation at pickup, carried in while parented
+    float trackTime = 0;
+    while (trackTime < 1f)
+    {
+        trackTime += Time.deltaTime * toDropSpeed;
+        handIKTarget.position = Vector3.Lerp(startPos, targetPos, trackTime);
+        item.transform.rotation = Quaternion.Slerp(startRot, targetRot, trackTime);   // ← rotate in over the same travel
+        UpdateHintPosition();
+        yield return null;
+    }
+
+    item.transform.SetParent(null);
+    item.transform.position = targetPos;
+    item.transform.rotation = targetRot;   // ← snap exact on release, avoids any Slerp float-precision drift
+
+    startPos = handIKTarget.position;
+    trackTime = 0;
+    while (trackTime < 1f)
+    {
+        trackTime += Time.deltaTime * toDropSpeed;
+        handIKTarget.position = Vector3.Lerp(startPos, pocketAnchor.position, trackTime);
+        UpdateHintPosition();
+        yield return null;
+    }
+
+    blendTime = 0;
+    while (blendTime < 1f)
+    {
+        blendTime += Time.deltaTime * blendSpeed;
+        armConstraint.weight = Mathf.Lerp(1f, 0f, blendTime);
+        yield return null;
+    }
+
+    if (destroyAfter)
+        Destroy(item);
+
+    isDropping = false;
+}
+
 
     public void UpdateHintPosition()
     {

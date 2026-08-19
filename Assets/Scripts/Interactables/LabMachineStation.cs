@@ -29,7 +29,7 @@ public class LabMachineStation : MonoBehaviour, IInteractable
         GameObject sampleObj = playerInventory.RetrieveSpecificItem(sampleSlot);
         if (sampleObj == null) return;
 
-        playerIKDrop.DropItem(sampleObj, dropPoint.position, true); // sample consumed into the machine
+          playerIKDrop.DropItem(sampleObj, dropPoint.position, dropPoint.rotation, true); // sample consumed into the machine
         ProcessSample(sample);
     }
 

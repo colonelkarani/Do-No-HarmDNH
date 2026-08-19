@@ -502,6 +502,87 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 100}
   m_SizeDelta: {x: 700, y: 200}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &90640256
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 90640259}
+  - component: {fileID: 90640258}
+  - component: {fileID: 90640257}
+  m_Layer: 3
+  m_Name: Table
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &90640257
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 90640256}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f3f6fb8cf725c540898e17bfb566fdc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DropZone
+  dropSlots:
+  - point: {fileID: 592680242}
+    occupant: {fileID: 0}
+  - point: {fileID: 880198690}
+    occupant: {fileID: 0}
+  - point: {fileID: 1822781180}
+    occupant: {fileID: 0}
+  destroyItemWhenDropped: 0
+  acceptedDisposalMethod: 0
+  playerInventory: {fileID: 1658686711}
+  playerIKDrop: {fileID: 1658686706}
+--- !u!65 &90640258
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 90640256}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.99157, y: 0.09607476, z: 0.81677246}
+  m_Center: {x: 0.017497778, y: 0.36645618, z: -0.0061073303}
+--- !u!4 &90640259
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 90640256}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 7.5198326, y: 0.4027766, z: -9.524911}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1197051200}
+  - {fileID: 592680242}
+  - {fileID: 880198690}
+  - {fileID: 1822781180}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &98146248
 GameObject:
   m_ObjectHideFlags: 0
@@ -906,7 +987,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f3f6fb8cf725c540898e17bfb566fdc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DropZone
-  dropPoint: {fileID: 471730000}
+  dropSlots: []
   destroyItemWhenDropped: 1
   acceptedDisposalMethod: 3
   playerInventory: {fileID: 1658686711}
@@ -3299,6 +3380,37 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5d71527c9e3df414abbfff81c61893e3, type: 3}
+--- !u!1 &592680241
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 592680242}
+  m_Layer: 3
+  m_Name: Dropslot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &592680242
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 592680241}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.414, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 90640259}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &594211251
 GameObject:
   m_ObjectHideFlags: 0
@@ -4372,19 +4484,19 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 90640259}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: c71e80210fc6c6f4ca9e277c70b2c4ee, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 7.5198326
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c71e80210fc6c6f4ca9e277c70b2c4ee, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.4027766
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c71e80210fc6c6f4ca9e277c70b2c4ee, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -9.524911
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c71e80210fc6c6f4ca9e277c70b2c4ee, type: 3}
       propertyPath: m_LocalRotation.w
@@ -4396,7 +4508,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c71e80210fc6c6f4ca9e277c70b2c4ee, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c71e80210fc6c6f4ca9e277c70b2c4ee, type: 3}
       propertyPath: m_LocalRotation.z
@@ -4417,6 +4529,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: c71e80210fc6c6f4ca9e277c70b2c4ee, type: 3}
       propertyPath: m_Name
       value: Table
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: c71e80210fc6c6f4ca9e277c70b2c4ee, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4601,7 +4717,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f3f6fb8cf725c540898e17bfb566fdc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DropZone
-  dropPoint: {fileID: 1678360786}
+  dropSlots: []
   destroyItemWhenDropped: 1
   acceptedDisposalMethod: 6
   playerInventory: {fileID: 1658686711}
@@ -5458,6 +5574,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 70b5c0a1d59a8424d815a9a7f807c1e0, type: 3}
   m_PrefabInstance: {fileID: 880090556}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &880198689
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 880198690}
+  m_Layer: 3
+  m_Name: Dropslot (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &880198690
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 880198689}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.373, y: 0.414, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 90640259}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &881124665 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4436805663696350335, guid: 6411225d038419c48bb91ab76b568544, type: 3}
@@ -9920,6 +10067,11 @@ Transform:
   - {fileID: 1361908115}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!4 &1197051200 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: c71e80210fc6c6f4ca9e277c70b2c4ee, type: 3}
+  m_PrefabInstance: {fileID: 707755355}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1202711033
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14530,7 +14682,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f3f6fb8cf725c540898e17bfb566fdc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DropZone
-  dropPoint: {fileID: 571881670}
+  dropSlots: []
   destroyItemWhenDropped: 1
   acceptedDisposalMethod: 5
   playerInventory: {fileID: 1658686711}
@@ -16056,6 +16208,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1817312105}
   m_CullTransparentMesh: 1
+--- !u!1 &1822781179
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1822781180}
+  m_Layer: 3
+  m_Name: Dropslot (2)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1822781180
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1822781179}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.502, y: 0.414, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 90640259}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1822923402 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2007270242599649207, guid: 6411225d038419c48bb91ab76b568544, type: 3}
@@ -20476,6 +20659,7 @@ PrefabInstance:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
+  - {fileID: 1638230896}
   - {fileID: 217061001}
   - {fileID: 330585546}
   - {fileID: 832575519}
@@ -20511,7 +20695,6 @@ SceneRoots:
   - {fileID: 1270435406195728334}
   - {fileID: 1586845546}
   - {fileID: 187132713}
-  - {fileID: 1638230896}
   - {fileID: 1902781232}
   - {fileID: 6120914757237928966}
   - {fileID: 1915305197}
@@ -20520,4 +20703,4 @@ SceneRoots:
   - {fileID: 109510705}
   - {fileID: 1202711033}
   - {fileID: 843825352}
-  - {fileID: 707755355}
+  - {fileID: 90640259}
