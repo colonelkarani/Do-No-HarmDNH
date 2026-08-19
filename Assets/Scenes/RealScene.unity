@@ -1527,6 +1527,7 @@ GameObject:
   - component: {fileID: 323449014}
   - component: {fileID: 323449013}
   - component: {fileID: 323449012}
+  - component: {fileID: 323449017}
   m_Layer: 3
   m_Name: Coffee (1)
   m_TagString: Untagged
@@ -1645,6 +1646,33 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!54 &323449017
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 323449011}
+  serializedVersion: 5
+  m_Mass: 0.45
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -2965,6 +2993,7 @@ MonoBehaviour:
   linkedStation: {fileID: 1915305198}
   modality: 0
   uiManager: {fileID: 2045791398}
+  playerController: {fileID: 0}
 --- !u!65 &569892428
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -4396,6 +4425,7 @@ GameObject:
   - component: {fileID: 762842579}
   - component: {fileID: 762842578}
   - component: {fileID: 762842580}
+  - component: {fileID: 762842581}
   m_Layer: 3
   m_Name: SharpsBox
   m_TagString: Untagged
@@ -4458,6 +4488,33 @@ MonoBehaviour:
   acceptedDisposalMethod: 6
   playerInventory: {fileID: 1658686711}
   playerIKDrop: {fileID: 1658686706}
+--- !u!54 &762842581
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 762842577}
+  serializedVersion: 5
+  m_Mass: 0.32
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!1 &771357082
 GameObject:
   m_ObjectHideFlags: 0
@@ -7197,7 +7254,12 @@ PrefabInstance:
       objectReference: {fileID: 9100000, guid: cedc5f2c426f01e4e8800d373b6fc24d, type: 2}
     - target: {fileID: 5866666021909216657, guid: eda24019789a4bc41bb89dfda9dc2952, type: 3}
       propertyPath: m_WarningMessage
-      value: 
+      value: "\nBinding warning: Some generic clip(s) animate transforms that are
+        already bound by a Humanoid avatar. These transforms can only be changed
+        by Humanoid clips.\n\tTransform 'mixamorig:LeftArm'\n\tTransform 'mixamorig:LeftForeArm'\n\tTransform
+        'mixamorig:LeftHand'\n\tTransform 'mixamorig:LeftArm'\n\tTransform 'mixamorig:LeftForeArm'\n\tTransform
+        'mixamorig:LeftHand'\n\tTransform 'mixamorig:LeftArm'\n\tTransform 'mixamorig:LeftForeArm'\n\tTransform
+        'mixamorig:LeftHand'"
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: eda24019789a4bc41bb89dfda9dc2952, type: 3}
       propertyPath: m_ApplyRootMotion
@@ -15037,6 +15099,7 @@ GameObject:
   - component: {fileID: 1898163795}
   - component: {fileID: 1898163794}
   - component: {fileID: 1898163793}
+  - component: {fileID: 1898163798}
   m_Layer: 3
   m_Name: Coffee (2)
   m_TagString: Untagged
@@ -15155,6 +15218,33 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!54 &1898163798
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1898163792}
+  serializedVersion: 5
+  m_Mass: 0.45
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!1 &1902781230
 GameObject:
   m_ObjectHideFlags: 0
@@ -15486,6 +15576,7 @@ GameObject:
   - component: {fileID: 1934466015}
   - component: {fileID: 1934466014}
   - component: {fileID: 1934466018}
+  - component: {fileID: 1934466019}
   m_Layer: 3
   m_Name: Coffee
   m_TagString: Untagged
@@ -15604,6 +15695,33 @@ MonoBehaviour:
   reachDuration: 0.5
   toPocketSpeed: 2.5
   blendSpeed: 4
+--- !u!54 &1934466019
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1934466013}
+  serializedVersion: 5
+  m_Mass: 0.45
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!1 &1938793595
 GameObject:
   m_ObjectHideFlags: 0
@@ -18223,7 +18341,7 @@ PrefabInstance:
     - target: {fileID: 5045996730065540318, guid: 4abbd05edca34e64cb1763d9aef3e601, type: 3}
       propertyPath: playerController
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1658686713}
     - target: {fileID: 8185899178696427644, guid: 4abbd05edca34e64cb1763d9aef3e601, type: 3}
       propertyPath: m_LocalPosition.x
       value: 3.5683568
