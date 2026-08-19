@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LabPanelDatabase
   allLabPanels:
   - {fileID: 11400000, guid: e047374bd1ebfcd4b86f6fdd720e93e6, type: 2}
+  - {fileID: 11400000, guid: cb4f391d856bd774292320e0449941dc, type: 2}
