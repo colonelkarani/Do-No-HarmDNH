@@ -18,7 +18,7 @@ public class UINavigator : MonoBehaviour
     private Stack<GameObject> history = new Stack<GameObject>();
     private GameObject currentScreenObject;
 
-    public PatientController ContextPatient { get; private set; }
+    public Transform ContextSource{get; private set;}
     public PlayerController ContextPlayer { get; private set; }
     public bool IsOpen => currentScreenObject != null;
 
@@ -43,9 +43,9 @@ public class UINavigator : MonoBehaviour
     /// Sets the patient/player this navigation session concerns. Only call at the TOP of a flow
     /// (e.g. OpenPatientActions) — nested pushes inherit it, which is what makes proximity
     /// auto-close correctly cover every screen in the flow, not just the first one.
-    public void SetContext(PatientController patient, PlayerController player)
+    public void SetContext(Transform source, PlayerController player)
     {
-        ContextPatient = patient;
+        ContextSource = source;
         ContextPlayer = player;
     }
 
@@ -115,7 +115,7 @@ public class UINavigator : MonoBehaviour
         }
         currentScreenObject = null;
         history.Clear();
-        ContextPatient = null;
+        ContextSource = null;
         ContextPlayer = null;
         OnClosed?.Invoke(); // NEW
     }

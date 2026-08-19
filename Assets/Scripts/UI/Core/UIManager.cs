@@ -29,28 +29,28 @@ public class UIManager : MonoBehaviour
 
     public void OpenPatientActions(PatientController patient, PlayerController player)
     {
-        navigator.SetContext(patient, player);
+        navigator.SetContext(patient.transform, player);
         var request = PatientActionFlow.BuildRequest(patient, player, navigator, this);
         navigator.Push(ScreenIds.PatientActions, request);
         GameplayInputLock.Instance?.RequestUnlock();
     }
 
-    public void OpenImagingFlow(PatientController patient, ImagingModality modality)
+    public void OpenImagingFlow(PatientController patient, ImagingModality modality, Transform interactionSource, PlayerController player)
     {
-        navigator.SetContext(patient, null); // no PlayerController proximity check needed here
+        navigator.SetContext(interactionSource, player);   // ← now actually tracked
         var request = ImagingFlowBuilder.BuildRegionRequest(patient, navigator, globalImagingDatabase, modality);
         navigator.Push(ScreenIds.ImagingRegionSelect, request);
         GameplayInputLock.Instance?.RequestUnlock();
     }
 
-    public void OpenCupboard(Cupboard cupboard, PlayerController player)
-    {
-        navigator.SetContext(null, player); // no patient context - skips the proximity auto-close check below
-        var inventory = player.GetComponent<PlayerInventory>();
-        var request = CupboardFlowBuilder.BuildRequest(cupboard, inventory, navigator);
-        navigator.Push(ScreenIds.CupboardSelect, request);
-        GameplayInputLock.Instance?.RequestUnlock();
-    }
+public void OpenCupboard(Cupboard cupboard, PlayerController player)
+{
+    navigator.SetContext(cupboard.transform, player);   // ← now actually tracked
+    var inventory = player.GetComponent<PlayerInventory>();
+    var request = CupboardFlowBuilder.BuildRequest(cupboard, inventory, navigator);
+    navigator.Push(ScreenIds.CupboardSelect, request);
+    GameplayInputLock.Instance?.RequestUnlock();
+}
 
     public void CloseUI()
     {
@@ -61,9 +61,9 @@ public class UIManager : MonoBehaviour
     {
         if (!navigator.IsOpen) return;
         if (navigator.ContextPlayer == null) return; // imaging / cupboard flows have no player-proximity context; skip
-        if (navigator.ContextPatient == null) return; // same for cupboard, which has no patient context at all
+        if (navigator.ContextSource == null) return; // same for cupboard, which has no patient context at all
 
-        float sqrDist = (navigator.ContextPatient.transform.position - navigator.ContextPlayer.transform.position).sqrMagnitude;
+        float sqrDist = (navigator.ContextSource.position - navigator.ContextPlayer.transform.position).sqrMagnitude;
         float radius = navigator.ContextPlayer.interactRadius;
         if (sqrDist > radius * radius)
             CloseUI();

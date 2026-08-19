@@ -20,7 +20,7 @@ public static class CupboardFlowBuilder
                 OnSelected = () =>
                 {
                     cupboard.TakeItem(captured, inventory);
-                    nav.CloseAll();
+                    nav.Replace(ScreenIds.CupboardSelect, BuildRequest(cupboard, inventory, nav));
                 }
             });
         }

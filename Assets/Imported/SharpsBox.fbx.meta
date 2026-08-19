@@ -3,7 +3,22 @@ guid: 37a8b40eb11522d44845c61e83341cfa
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.002
+    second: {fileID: 2100000, guid: 4e14411fccbd5ea49aee7a0e02cc42c8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: biohazard
+    second: {fileID: 2100000, guid: f97aeb94ee2a44b4d922b1368c6a3da3, type: 2}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: biohazard
+    second: {fileID: 2800000, guid: e06f157a16f3a974f98eb60b5e8b58cb, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0

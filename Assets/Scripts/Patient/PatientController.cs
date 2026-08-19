@@ -52,6 +52,10 @@ public class PatientController : MonoBehaviour
         patientSleepingState = new PatientSleepingState();
         stateMachine = new PatientStateMachine();
         stateMachine.Initialize(this, patientMovingState);
+
+         if (condition != null && condition.stages != null && condition.stages.Count > 0)
+        currentStageIndex = Mathf.Clamp(condition.startingStageIndex, 0, condition.stages.Count - 1);
+
     }
 
 private void OnDestroy()
@@ -59,15 +63,6 @@ private void OnDestroy()
     if (currentStation != null)
         currentStation.Release(this);
 }
-    private void OnEnable()
-    {
-      //  EnableAction(moveAction);
-    }
-
-    private void OnDisable()
-    {
-       // DisableAction(moveAction);
-    }
 
     private void Update()
     {
@@ -81,27 +76,6 @@ private void OnDestroy()
 
 //ToolBox Methods
 
-    public void ApplyPatientMovement()
-    {
-        //agent.isStopped = false;
-
-        //Vector3 currentPosition = transform.position;
-        //switch(chosenDirection)
-        //{
-           // case MovementDirection.forward:
-           // agent.SetDestination(currentPosition+Vector3.forward*Distance);break;
-           // case MovementDirection.back:
-           // agent.SetDestination(currentPosition+Vector3.back*Distance);break;
-           // case MovementDirection.left:
-          //  agent.SetDestination(currentPosition+Vector3.left*Distance);break;
-        //case MovementDirection.right:
-          //  agent.SetDestination(currentPosition+Vector3.right*Distance);break;
-        //}
-        // foreach(Transform target in targetLocations)
-        // {
-        //     agent.SetDestination(target.transform.position);
-        // }
-    }
 
     public void StopPatientHorizontalMovement()
     {
@@ -140,7 +114,7 @@ private void OnDestroy()
     public void TransitionToState(IPatientState newState)
     {
         if(stateMachine!=null&&newState!=null)
-        {stateMachine.ChangeState(newState);ApplyPatientMovement();}
+        {stateMachine.ChangeState(newState);}
     }
     // Animations
 
