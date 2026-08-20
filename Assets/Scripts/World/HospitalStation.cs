@@ -53,28 +53,26 @@ public class HospitalStation : MonoBehaviour
             occupyingPatient = null;
     }
 
-    public void CheckPatientArrived (PatientController Patient)
+    public void CheckPatientArrived(PatientController Patient)
     {
-        //First Align Transform
         Patient.transform.rotation = transform.rotation;
-
-        switch(stationType)
+        switch (stationType)
         {
             case StationType.Chair:
-                Debug.Log("I have reached the chair,I am sitting");
                 Patient.TransitionToState(Patient.patientSittingState);
                 break;
             case StationType.Bed:
-                Debug.Log("I have reached the bed, I am sleeping");
                 Patient.TransitionToState(Patient.patientSleepingState);
                 break;
             case StationType.Billing:
-                Debug.Log("I have reached the counter, I am paying");
                 Patient.TransitionToState(Patient.patientIdleState);
                 break;
             case StationType.ImagingBay:
-                Debug.Log("I have reached the imaging bay, I am paying");
                 Patient.TransitionToState(Patient.patientIdleState);
+                break;
+            case StationType.Discharge:
+            case StationType.Surgery:
+                PatientDischargeHandler.HandleDischarge(Patient, stationType);
                 break;
         }
     }

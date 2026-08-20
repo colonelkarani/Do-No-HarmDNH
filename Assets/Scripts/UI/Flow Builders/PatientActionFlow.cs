@@ -42,7 +42,7 @@ public static class PatientActionFlow
             new ListOption
             {
                 Label = "Send to Station",
-                OnSelected = () => nav.Push(ScreenIds.StationSelect, BuildStationRequestWithClose(patient, stations, nav))
+                OnSelected = () => nav.Push(ScreenIds.StationSelect, BuildStationRequestWithClose(patient, stations, player, nav))
             },
             new ListOption
             {
@@ -97,11 +97,9 @@ public static class PatientActionFlow
         return new ListScreenRequest { Title = $"Actions for {patient.name}", Options = options };
     }
 
-    // Wraps StationFlowBuilder's options so picking a station also closes the whole menu —
-    // ordering a patient to a station is a terminal action, unlike every other option above. 
-    private static ListScreenRequest BuildStationRequestWithClose(PatientController patient, List<HospitalStation> stations, UINavigator nav)
+    private static ListScreenRequest BuildStationRequestWithClose(PatientController patient, List<HospitalStation> stations, PlayerController player, UINavigator nav)
     {
-        var request = StationFlowBuilder.BuildRequest(patient, stations);
+        var request = StationFlowBuilder.BuildRequest(patient, stations, player);
         foreach (var option in request.Options)
         {
             var originalAction = option.OnSelected;

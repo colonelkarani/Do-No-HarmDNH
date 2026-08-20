@@ -36,6 +36,8 @@ public class PatientController : MonoBehaviour
     public PatientMovingState patientMovingState{get; private set;}
     public PatientSleepingState patientSleepingState{get; private set;}
 
+    private PlayerController assignedPlayer;
+    public PlayerController AssignedPlayer => assignedPlayer;
 
     private void Awake()
     {
@@ -88,9 +90,9 @@ private void OnDestroy()
         if(!agent.pathPending&&agent.remainingDistance<=agent.stoppingDistance&&agent.velocity.sqrMagnitude < 0.001f){agent.isStopped=true ;return true;}else{return false;}
     }
 
-    public void OrderToStation(HospitalStation hospitalStation)
+    public void OrderToStation(HospitalStation hospitalStation, PlayerController player = null)
     {
-        if(hospitalStation == null){return ;}
+        if (hospitalStation == null) { return; }
         if (!hospitalStation.TryReserve(this))
         {
             Debug.Log($"{name}: {hospitalStation.name} is already occupied — staying put.");
@@ -101,14 +103,11 @@ private void OnDestroy()
             currentStation.Release(this);
             currentStation = null;
         }
- 
-
+        if (player != null) assignedPlayer = player;   // remembered for scoring at arrival, not just this trip
         station = hospitalStation;
         agent.isStopped = false;
         agent.SetDestination(hospitalStation.TargetPosition);
-
         TransitionToState(patientMovingState);
-
     }
 
     public void TransitionToState(IPatientState newState)

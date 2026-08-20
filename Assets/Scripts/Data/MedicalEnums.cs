@@ -216,7 +216,9 @@ public enum StationType
     Chair,
     Bed,
     Billing,
-    ImagingBay
+    ImagingBay,
+    Discharge, 
+    Surgery
 }
 
 public enum HistoryCategory 
