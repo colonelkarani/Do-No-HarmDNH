@@ -15,6 +15,7 @@ public class AnswerableOption
 {
     public string Label;
     public int IndentLevel;
+    public bool Interactable = true;
     public bool AlreadyAnswered;
     public bool HasSavedEntry;
     public bool SavedWasPositive;
@@ -67,11 +68,12 @@ public class AnswerableListScreen : MonoBehaviour, IUIScreen
         if (label != null) label.text = $"<indent={option.IndentLevel * indentPerLevelPx}px>{option.Label}";
 
         Button btn = buttonObj.GetComponent<Button>();
+        btn.interactable = option.Interactable;   // ← new
         btn.onClick.RemoveAllListeners();
         btn.onClick.AddListener(() => ResolveOption(option, buttonObj, btn));
 
         if (option.AlreadyAnswered)
-            ResolveOption(option, buttonObj, btn); // replay — reconstruct without double-marking
+            ResolveOption(option, buttonObj, btn);
     }
 
     private void ResolveOption(AnswerableOption option, GameObject buttonObj, Button btn)

@@ -31,7 +31,7 @@ public static class PatientActionFlow
             {
                 Label = "Examination Chart",
                 OnSelected = () => nav.Push(ScreenIds.ExamSystemSelect,
-                    ExamFlowBuilder.BuildSystemRequest(patient, nav, uiManager.globalExamDatabase))
+                    ExamFlowBuilder.BuildSystemRequest(patient, inventory, nav, uiManager.globalExamDatabase))
             },
             new ListOption
             {

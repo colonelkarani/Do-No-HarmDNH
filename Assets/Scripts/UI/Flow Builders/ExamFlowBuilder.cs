@@ -4,26 +4,21 @@ using System.Text.RegularExpressions;
 
 public static class ExamFlowBuilder
 {
-// 1. REPLACE BuildSystemRequest with this filtered version
-public static ListScreenRequest BuildSystemRequest(PatientController patient, UINavigator nav, ExaminationDatabase db)
+
+public static ListScreenRequest BuildSystemRequest(PatientController patient, PlayerInventory inventory, UINavigator nav, ExaminationDatabase db)
 {
     var options = new List<ListOption>();
-
     foreach (MedicalSystem system in Enum.GetValues(typeof(MedicalSystem)))
     {
-        // HIDE systems that have NO physical exam types defined for them
-        if (GetExamTypesForSystem(system).Count == 0)
-            continue;
-
+        if (GetExamTypesForSystem(system).Count == 0) continue;
         MedicalSystem captured = system;
         options.Add(new ListOption
         {
             Label = FormatEnumName(captured.ToString()),
             OnSelected = () => nav.Push(ScreenIds.ExamTypeSelect,
-                BuildTypeRequest(patient, nav, db, captured))
+                BuildTypeRequest(patient, inventory, nav, db, captured))
         });
     }
-
     return new ListScreenRequest { Title = "Select System to Examine", Options = options };
 }
 
@@ -74,155 +69,120 @@ private static List<ExamType> GetExamTypesForSystem(MedicalSystem system)
             return new List<ExamType>(); // Empty list = invisible to the player
     }
 }
-// 1. REPLACE BuildTypeRequest with this:
-    public static ListScreenRequest BuildTypeRequest(
-        PatientController patient, 
-        UINavigator nav, 
-        ExaminationDatabase db, 
-        MedicalSystem system)
+
+public static ListScreenRequest BuildTypeRequest(
+    PatientController patient, PlayerInventory inventory, UINavigator nav, ExaminationDatabase db, MedicalSystem system)
+{
+    if (system == MedicalSystem.GeneralConstitutional)
     {
-        // ---------- SPECIAL CASE: General Constitutional gets a grouped view ----------
-        if (system == MedicalSystem.GeneralConstitutional)
+        var options = new List<ListOption>
         {
-            var options = new List<ListOption>
+            new ListOption
             {
-                new ListOption
-                {
-                    Label = "General Inspection",
-                    OnSelected = () => nav.Push(ScreenIds.ExamSiteSelect,
-                        BuildSiteRequest(patient, db, system, ExamType.GeneralInspection))
-                },
-                new ListOption
-                {
-                    Label = "Skin Exam",
-                    OnSelected = () => nav.Push(ScreenIds.ExamSiteSelect,
-                        BuildSiteRequest(patient, db, system, ExamType.SkinExam))
-                },
-                new ListOption
-                {
-                    Label = "Mental Status Exam (MSE)",
-                    OnSelected = () => nav.Push(ScreenIds.ExamTypeSelect, // Reuse the same screen ID for the nested list
-                        BuildMSEGroupRequest(patient, nav, db, system))
-                }
-            };
-
-            return new ListScreenRequest 
-            { 
-                Title = $"{FormatEnumName(system.ToString())} — Select Exam", 
-                Options = options 
-            };
-        }
-
-        // ---------- DEFAULT: All other systems (Cardio, Resp, Neuro, MSK) ----------
-        var relevantTypes = GetExamTypesForSystem(system);
-        var defaultOptions = new List<ListOption>();
-
-        foreach (ExamType type in relevantTypes)
-        {
-            ExamType captured = type;
-            defaultOptions.Add(new ListOption
-            {
-                Label = FormatEnumName(captured.ToString()),
+                Label = "General Inspection",
                 OnSelected = () => nav.Push(ScreenIds.ExamSiteSelect,
-                    BuildSiteRequest(patient, db, system, captured))
-            });
-        }
-
-        if (defaultOptions.Count == 0)
-            defaultOptions.Add(new ListOption 
-            { 
-                Label = "No exam types available for this system.", 
-                Interactable = false 
-            });
-
-        return new ListScreenRequest 
-        { 
-            Title = $"{FormatEnumName(system.ToString())} — Select Exam Type", 
-            Options = defaultOptions 
+                    BuildSiteRequest(patient, inventory, db, system, ExamType.GeneralInspection))
+            },
+            new ListOption
+            {
+                Label = "Skin Exam",
+                OnSelected = () => nav.Push(ScreenIds.ExamSiteSelect,
+                    BuildSiteRequest(patient, inventory, db, system, ExamType.SkinExam))
+            },
+            new ListOption
+            {
+                Label = "Mental Status Exam (MSE)",
+                OnSelected = () => nav.Push(ScreenIds.ExamTypeSelect,
+                    BuildMSEGroupRequest(patient, inventory, nav, db, system))
+            }
         };
+        return new ListScreenRequest { Title = $"{FormatEnumName(system.ToString())} — Select Exam", Options = options };
     }
 
-     private static ListScreenRequest BuildMSEGroupRequest(
-        PatientController patient, 
-        UINavigator nav, 
-        ExaminationDatabase db, 
-        MedicalSystem system)
+    var relevantTypes = GetExamTypesForSystem(system);
+    var defaultOptions = new List<ListOption>();
+    foreach (ExamType type in relevantTypes)
     {
-        // Explicitly list only the MSE sub-types
-        var mseTypes = new List<ExamType> 
+        ExamType captured = type;
+        defaultOptions.Add(new ListOption
         {
-            ExamType.MSEAppearance,
-            ExamType.MSEBehavior,
-            ExamType.MSESpeech,
-            ExamType.MSEMood,
-            ExamType.MSEAffect,
-            ExamType.MSECognition,
-            ExamType.MSEInsightJudgment
-        };
-
-        var options = new List<ListOption>();
-
-        foreach (ExamType type in mseTypes)
-        {
-            ExamType captured = type;
-            options.Add(new ListOption
-            {
-                Label = FormatEnumName(captured.ToString()),
-                OnSelected = () => nav.Push(ScreenIds.ExamSiteSelect,
-                    BuildSiteRequest(patient, db, system, captured))
-            });
-        }
-
-        return new ListScreenRequest 
-        { 
-            Title = "Mental Status Exam (MSE)", 
-            Options = options 
-        };
+            Label = FormatEnumName(captured.ToString()),
+            OnSelected = () => nav.Push(ScreenIds.ExamSiteSelect,
+                BuildSiteRequest(patient, inventory, db, system, captured))
+        });
     }
+    if (defaultOptions.Count == 0)
+        defaultOptions.Add(new ListOption { Label = "No exam types available for this system.", Interactable = false });
 
-    public static AnswerableListRequest BuildSiteRequest(PatientController patient, ExaminationDatabase db, MedicalSystem system, ExamType type)
+    return new ListScreenRequest { Title = $"{FormatEnumName(system.ToString())} — Select Exam Type", Options = defaultOptions };
+}
+
+ 
+private static ListScreenRequest BuildMSEGroupRequest(
+    PatientController patient, PlayerInventory inventory, UINavigator nav, ExaminationDatabase db, MedicalSystem system)
+{
+    var mseTypes = new List<ExamType>
+    {
+        ExamType.MSEAppearance, ExamType.MSEBehavior, ExamType.MSESpeech,
+        ExamType.MSEMood, ExamType.MSEAffect, ExamType.MSECognition, ExamType.MSEInsightJudgment
+    };
+    var options = new List<ListOption>();
+    foreach (ExamType type in mseTypes)
+    {
+        ExamType captured = type;
+        options.Add(new ListOption
+        {
+            Label = FormatEnumName(captured.ToString()),
+            OnSelected = () => nav.Push(ScreenIds.ExamSiteSelect,
+                BuildSiteRequest(patient, inventory, db, system, captured))
+        });
+    }
+    return new ListScreenRequest { Title = "Mental Status Exam (MSE)", Options = options };
+}
+
+    public static AnswerableListRequest BuildSiteRequest(
+        PatientController patient, PlayerInventory inventory, ExaminationDatabase db, MedicalSystem system, ExamType type)
     {
         var sites = db.GetSitesBySystemAndType(system, type);
         var options = new List<AnswerableOption>();
         foreach (var site in sites)
         {
             if (site == null) continue;
-            options.Add(BuildSiteOption(patient, site));
+            options.Add(BuildSiteOption(patient, inventory, site));
         }
         return new AnswerableListRequest { Title = $"{FormatEnumName(system.ToString())} — {FormatEnumName(type.ToString())}", Options = options };
     }
 
-    private static AnswerableOption BuildSiteOption(PatientController patient, ExaminationTemplate site)
+ private static AnswerableOption BuildSiteOption(PatientController patient, PlayerInventory inventory, ExaminationTemplate site)
+{
+    bool alreadyPerformed = PlayerTabletExam.Instance != null && PlayerTabletExam.Instance.WasPerformed(patient, site);
+    TabletExamEntry saved = PlayerTabletExam.Instance?.GetEntryFor(patient, site);
+
+    // The actual fix: check requiredTool against the player's held items.
+    bool hasTool = site.requiredTool == null || inventory.items.Exists(s => s.data == site.requiredTool);
+    string label = hasTool ? site.specificBodyPart : $"{site.specificBodyPart} (need {site.requiredTool.itemName})";
+
+    return new AnswerableOption
     {
-        bool alreadyPerformed = PlayerTabletExam.Instance != null && PlayerTabletExam.Instance.WasPerformed(patient, site);
-        TabletExamEntry saved = PlayerTabletExam.Instance?.GetEntryFor(patient, site);
-
-        return new AnswerableOption
+        Label = label,
+        IndentLevel = 0,
+        Interactable = hasTool,
+        AlreadyAnswered = alreadyPerformed,
+        HasSavedEntry = saved != null,
+        SavedWasPositive = saved?.isPositive ?? false,
+        Resolve = () =>
         {
-            Label = site.specificBodyPart,
-            IndentLevel = 0,
-            AlreadyAnswered = alreadyPerformed,
-            HasSavedEntry = saved != null,
-            SavedWasPositive = saved?.isPositive ?? false,
-
-            Resolve = () =>
-            {
-                string finding = site.defaultNegativeFinding;
-                var clue = patient.CurrentStage?.examinationClues.Find(c => c.examTemplate == site);
-                if (clue != null) finding = clue.positiveFindingText;
-
-                if (!alreadyPerformed)
-                    PlayerTabletExam.Instance?.MarkPerformed(patient, site);
-
-                return new AnswerResult { ChartNote = finding, SpokenAnswer = finding, IsPositive = clue != null };
-            },
-
-            SavePositiveOrNegative = (result, isPositive) =>
-                PlayerTabletExam.Instance?.SetEntry(patient, site, saved, site.specificBodyPart, result.ChartNote, isPositive),
-
-            BuildFollowUps = null // exam sites have no nested follow-ups
-        };
-    }
-
+            string finding = site.defaultNegativeFinding;
+            var clue = patient.CurrentStage?.examinationClues.Find(c => c.examTemplate == site);
+            if (clue != null) finding = clue.positiveFindingText;
+            if (!alreadyPerformed)
+                PlayerTabletExam.Instance?.MarkPerformed(patient, site);
+            return new AnswerResult { ChartNote = finding, SpokenAnswer = finding, IsPositive = clue != null };
+        },
+        SavePositiveOrNegative = (result, isPositive) =>
+            PlayerTabletExam.Instance?.SetEntry(patient, site, saved, site.specificBodyPart, result.ChartNote, isPositive),
+        BuildFollowUps = null
+    };
+}
     private static string FormatEnumName(string raw) => Regex.Replace(raw, "([a-z])([A-Z])", "$1 $2");
 }
