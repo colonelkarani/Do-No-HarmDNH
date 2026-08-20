@@ -17,7 +17,4 @@ public SampleCollectionMethod collectionMethod;
     [Tooltip("Drag all the individual LabTestTemplates that this panel outputs (e.g., WBC, Hb, Plt)")]
     public List<LabTestTemplate> includedComponents = new List<LabTestTemplate>();
 
-    [Header("Procedural Checklist")]
-    [Tooltip("List EVERY item the doctor needs for this test. Set the rules for missing items.")]
-    public List<KitRequirement> requiredKitItems = new List<KitRequirement>();
 }

@@ -10,11 +10,20 @@ public static class DrawSampleFlowBuilder
         {
             if (kit == null) continue;
             SampleCollectionKit captured = kit;
-            var kitCheck = KitRequirementChecker.Check(captured.requiredKitItems, inventory);
+
+            int containerCount = inventory.items.FindAll(s => captured.validContainers.Contains(s.data)).Count;
+            var kitCheck = KitRequirementChecker.Check(captured.sharedRequirements, inventory);
+            bool canProceed = containerCount > 0 && kitCheck.canProceed;
+
+            string label = captured.sourceType.ToString();
+            if (containerCount == 0) label += " (need a tube)";
+            else if (!kitCheck.canProceed) label += " (missing items)";
+            else label += $" — {containerCount} tube{(containerCount > 1 ? "s" : "")} held";
+
             options.Add(new ListOption
             {
-                Label = kitCheck.canProceed ? captured.sourceType.ToString() : $"{captured.sourceType} (missing items)",
-                Interactable = kitCheck.canProceed,
+                Label = label,
+                Interactable = canProceed,
                 OnSelected = () =>
                 {
                     LabSampleCollector.TryCollectSample(patient, captured, inventory);
@@ -24,5 +33,4 @@ public static class DrawSampleFlowBuilder
         }
         return new ListScreenRequest { Title = "Draw Sample — Select Source", Options = options };
     }
-    // BuildPanelRequest deleted — panel choice no longer happens here.
 }
