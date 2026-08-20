@@ -18,33 +18,25 @@ public class PushableMachine : MonoBehaviour, IInteractable
     private void Awake() => MachineRegistry.Register(this);
     private void OnDestroy() => MachineRegistry.Unregister(this);
 
-    public void Interact()
+public void Interact(PlayerController player)
+{
+    if (pusher != null)
     {
-        if (pusher != null)
-        {
-            pusher = null;
-            return;
-        }
-
-        if (DockedAtStation != null)
-        {
-            DockedAtStation = null;
-            var player = FindFirstObjectByType<PlayerController>();
-            if (player != null) pusher = player.transform;
-            return;
-        }
-
-        var p = FindFirstObjectByType<PlayerController>();
-        if (p != null)
-        {
-            pusher = p.transform;
-            if (debugLogging) Debug.Log($"[{machineName}] Started pushing. machineType={machineType}, stations found in registry={HospitalStation.AllStations.Count}");
-        }
-        else if (debugLogging)
-        {
-            Debug.LogWarning($"[{machineName}] Interact() fired but no PlayerController found in scene.");
-        }
+        pusher = null;
+        return;
     }
+    if (DockedAtStation != null)
+    {
+        DockedAtStation = null;
+        pusher = player.transform;
+        return;
+    }
+
+    pusher = player.transform;
+    if (debugLogging) Debug.Log($"[{machineName}] Started pushing. machineType={machineType}, stations found in registry={HospitalStation.AllStations.Count}");
+}
+
+
 
     private void Update()
     {
@@ -106,13 +98,12 @@ public class PushableMachine : MonoBehaviour, IInteractable
         return (bestStation, bestAnchor);
     }
 
-    public string GetInteractPrompt()
-    {
-        if (pusher != null) return "Walk it near a bay to dock -- or press E to set it down";
-        if (DockedAtStation != null) return $"Press E to undock {machineName}";
-        return $"Press E to push {machineName}";
-    }
-
+public string GetInteractPrompt(PlayerController player)
+{
+    if (pusher != null) return "Walk it near a bay to dock -- or press E to set it down";
+    if (DockedAtStation != null) return $"Press E to undock {machineName}";
+    return $"Press E to push {machineName}";
+}
     private void OnDrawGizmos()
     {
         foreach (var station in HospitalStation.AllStations)

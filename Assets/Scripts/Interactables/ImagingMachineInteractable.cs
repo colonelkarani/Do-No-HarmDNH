@@ -12,23 +12,19 @@ public class ImagingMachineInteract : MonoBehaviour, IInteractable
     [Header("UI")]
     public UIManager uiManager;
 
-    [SerializeField] private PlayerController playerController;
 
-    public void Interact()
+    public void Interact(PlayerController player)
     {
         if (linkedStation == null || linkedStation.occupyingPatient == null)
         {
             WarningUI.Instance?.ShowWarning("No patient waiting at this bay.");
             return;
         }
-        if (playerController == null)
-            playerController = FindFirstObjectByType<PlayerController>();
-        if (playerController == null) return;
 
-        uiManager.OpenImagingFlow(linkedStation.occupyingPatient, modality,transform, playerController);
+        uiManager.OpenImagingFlow(linkedStation.occupyingPatient, modality,transform, player);
     }
 
-    public string GetInteractPrompt()
+    public string GetInteractPrompt(PlayerController player)
     {
         if (linkedStation != null && linkedStation.occupyingPatient != null)
             return $"Press E to operate imaging console for {linkedStation.occupyingPatient.name}";

@@ -1,7 +1,5 @@
 public interface IInteractable
 {
-void Interact();
-
-string GetInteractPrompt();
-
+    void Interact(PlayerController player);
+    string GetInteractPrompt(PlayerController player);
 }

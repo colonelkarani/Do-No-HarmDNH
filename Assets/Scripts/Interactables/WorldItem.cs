@@ -23,51 +23,34 @@ public class WorldItem : MonoBehaviour, IInteractable
 
     private bool isBeingPickedUp = false;
 
-    private PlayerIKDrop rig;
-    private PlayerInventory playerInventory;
-    private Animator playerAnimator;
-
-    private void Start()
+public void Interact(PlayerController player)
 {
-    rig = PlayerIKDrop.Instance;
+    if (isBeingPickedUp) return;
 
-    if (rig == null)
+    var rig = player.GetComponent<PlayerIKDrop>();
+    var inventory = player.GetComponent<PlayerInventory>();
+    if (rig == null || inventory == null) return;
+
+    if (inventory.IsFull)
     {
-        Debug.LogError($"{name}: PlayerIKDrop.Instance is null. Is PlayerIKDrop attached and active in the scene?");
+        WarningUI.Instance.ShowWarning("Hands are full! Drop something first.");
         return;
     }
 
-    playerInventory = rig.GetComponent<PlayerInventory>();
-    playerAnimator = rig.GetComponent<Animator>();
-
-    if (playerInventory == null)
-        Debug.LogError($"{name}: PlayerInventory component not found on the same GameObject as PlayerIKDrop.");
-}
-
-
-    public void Interact()
+    var occupantTag = GetComponent<DropZoneSlotOccupant>();
+    if (occupantTag != null)
     {
-        if (isBeingPickedUp) return;
-        if (rig == null || playerInventory == null) return;
-
-        if (playerInventory.IsFull)
-        {
-            WarningUI.Instance.ShowWarning("Hands are full! Drop something first.");
-            return;
-        }
-
-        var occupantTag = GetComponent<DropZoneSlotOccupant>();
-        if (occupantTag != null)
-        {
-            occupantTag.zone.ReleaseSlot(occupantTag.slot);
-            Destroy(occupantTag);
-        }
-
-        StartCoroutine(PickupSequence());
+        occupantTag.zone.ReleaseSlot(occupantTag.slot);
+        Destroy(occupantTag);
     }
 
-    private IEnumerator PickupSequence()
+    StartCoroutine(PickupSequence(player, rig, inventory));
+}
+
+    private IEnumerator PickupSequence(PlayerController player, PlayerIKDrop rig, PlayerInventory inventory)
     {
+        var playerAnimator = player.GetComponent<Animator>(); 
+        playerAnimator = player.GetComponent<Animator>();
         isBeingPickedUp = true;
 
         // 1. Instantly update targets to the object side before blending
@@ -111,13 +94,13 @@ public class WorldItem : MonoBehaviour, IInteractable
         // ==========================================
         if (itemData != null)
         {
-            playerInventory.StoreItem(itemData, this.gameObject);
+            inventory.StoreItem(itemData, this.gameObject);
         }
         else
         {
             ItemData fallback = ScriptableObject.CreateInstance<ItemData>();
             fallback.itemName = "Unknown";
-            playerInventory.StoreItem(fallback, this.gameObject);
+            inventory.StoreItem(fallback, this.gameObject);
         }
 
         // 6. Blend IK out
@@ -133,7 +116,7 @@ public class WorldItem : MonoBehaviour, IInteractable
     }
 
 
-    public string GetInteractPrompt()
+    public string GetInteractPrompt(PlayerController player)
     {
         string name = (itemData != null) ? itemData.itemName : "Item";
         return "Press E to Pick Up " + name;

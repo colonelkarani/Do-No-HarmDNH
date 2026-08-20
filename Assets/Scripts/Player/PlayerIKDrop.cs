@@ -5,9 +5,6 @@ using UnityEngine.Animations.Rigging;
 public class PlayerIKDrop : MonoBehaviour
 {
 
-// Making this a fucking singleton
-    public static PlayerIKDrop Instance { get; private set; }
-
     [Header("IK Settings (Same as WorldItem)")]
     [SerializeField] private TwoBoneIKConstraint armConstraint; 
     [SerializeField] private Transform handIKTarget;           
@@ -33,13 +30,6 @@ public class PlayerIKDrop : MonoBehaviour
 
     private bool isDropping = false;
     public bool IsDropping => isDropping;
-
-    private void Awake()
-    {
-        if (Instance == null) Instance = this;
-        else Destroy(this);
-
-    }
 
     /// <summary>
     /// Called by the Bin to start the drop animation

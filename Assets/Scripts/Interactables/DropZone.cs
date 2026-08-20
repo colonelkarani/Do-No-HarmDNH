@@ -12,11 +12,11 @@ public class DropZone : MonoBehaviour, IInteractable
     [Tooltip("Only items with this disposal method can go here. Leave as None to accept anything selected.")]
     public DisposalMethod acceptedDisposalMethod = DisposalMethod.None;
 
-    [SerializeField] private PlayerInventory playerInventory;
-    [SerializeField] private PlayerIKDrop playerIKDrop;
 
-    public void Interact()
+    public void Interact(PlayerController player)
     {
+        var playerInventory = player.GetComponent<PlayerInventory>();
+        var playerIKDrop = player.GetComponent<PlayerIKDrop>();
         if (playerInventory == null || playerIKDrop == null) return;
         if (playerIKDrop.IsDropping) return;
 
@@ -63,8 +63,9 @@ public class DropZone : MonoBehaviour, IInteractable
         if (slot != null) slot.occupant = null;
     }
 
-    public string GetInteractPrompt()
+    public string GetInteractPrompt(PlayerController player)
     {
+        var playerInventory = player.GetComponent<PlayerInventory>();
         InventorySlot selected = playerInventory != null ? playerInventory.SelectedSlot : null;
         if (selected == null || selected.data == null)
             return "Select an item to place";

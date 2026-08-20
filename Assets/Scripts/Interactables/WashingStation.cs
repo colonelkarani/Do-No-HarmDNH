@@ -6,7 +6,6 @@ public class WashingStation : MonoBehaviour, IInteractable
 {
     public int WashHandsDuration = 10;
     public Slider WashingIndicator;
-    [SerializeField] private PlayerController playerController;
 
     private void Awake()
     {
@@ -15,16 +14,16 @@ public class WashingStation : MonoBehaviour, IInteractable
     WashingIndicator.gameObject.SetActive(false);
     }
 
-    public void Interact()
+    public void Interact(PlayerController player)
     {
-        StartCoroutine(WashHandsCoroutine(WashHandsDuration));       
+        StartCoroutine(WashHandsCoroutine(player, WashHandsDuration));       
     }
 
-    private IEnumerator WashHandsCoroutine(int duration)
+    private IEnumerator WashHandsCoroutine(PlayerController player, int duration)
     {
         Debug.Log("I am washing my hands");
         WashingIndicator.gameObject.SetActive(true);
-        playerController.TransitionToState(playerController.washingHandsState);
+        player.TransitionToState(player.washingHandsState);
         float elapsed = 0;
         while (elapsed<duration)
         {
@@ -34,13 +33,13 @@ public class WashingStation : MonoBehaviour, IInteractable
             yield return null;
         }
         WashingIndicator.value = 100;
-        playerController.TransitionToState(playerController.idleState);
+        player.TransitionToState(player.idleState);
         WashingIndicator.gameObject.SetActive(false);
 
     }
 
 
-    public string GetInteractPrompt()
+    public string GetInteractPrompt(PlayerController player)
     {
         return "Press E to wash hands";
     }

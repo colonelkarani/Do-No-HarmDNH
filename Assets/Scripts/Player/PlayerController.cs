@@ -219,7 +219,7 @@ public class PlayerController : MonoBehaviour
 
         cachedInteractable = closestInteractable;
         if (cachedInteractable != null && InteractText != null)
-            InteractText.text = cachedInteractable.GetInteractPrompt();
+            InteractText.text = cachedInteractable.GetInteractPrompt(this);
     }
 
     public bool SitWasPressedThisFrame()
@@ -239,7 +239,7 @@ public class PlayerController : MonoBehaviour
 
    public void PerformInteraction()
     {
-        cachedInteractable?.Interact();
+        cachedInteractable?.Interact(this);
     }
 
     public void TransitionToState(IPlayerState newState)

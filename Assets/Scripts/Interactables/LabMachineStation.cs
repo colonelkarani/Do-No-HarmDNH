@@ -10,20 +10,18 @@ public class LabMachineStation : MonoBehaviour, IInteractable
     [Header("Drop Settings")]
     public Transform dropPoint;
 
-    [SerializeField] private PlayerInventory playerInventory;
-    [SerializeField] private PlayerIKDrop playerIKDrop;
 
-    public void Interact()
+    public void Interact( PlayerController player)
     {
-        if (playerInventory == null || playerIKDrop == null) return;
-        if (playerIKDrop.IsDropping) return;
 
-        InventorySlot sampleSlot = FindCompatibleSample();
+        InventorySlot sampleSlot = FindCompatibleSample(player);
         if (sampleSlot == null)
         {
             WarningUI.Instance?.ShowWarning("No compatible sample to process here.");
             return;
         }
+        var playerInventory = player.GetComponent<PlayerInventory>();
+        var playerIKDrop = player.GetComponent<PlayerIKDrop>();
 
         SampleInstance sample = sampleSlot.worldObject.GetComponent<SampleInstance>();
         GameObject sampleObj = playerInventory.RetrieveSpecificItem(sampleSlot);
@@ -33,8 +31,10 @@ public class LabMachineStation : MonoBehaviour, IInteractable
         ProcessSample(sample);
     }
 
-    private InventorySlot FindCompatibleSample()
+    private InventorySlot FindCompatibleSample(PlayerController player)
     {
+        var playerInventory = player.GetComponent<PlayerInventory>();
+        
         return playerInventory.items.Find(slot =>
         {
             var sample = slot.worldObject != null ? slot.worldObject.GetComponent<SampleInstance>() : null;
@@ -109,9 +109,11 @@ private ComponentResult GenerateNormalComponentResult(LabTestTemplate componentT
     };
 }
 
-    public string GetInteractPrompt()
+    public string GetInteractPrompt(PlayerController player)
     {
-        InventorySlot compatible = playerInventory != null ? FindCompatibleSample() : null;
+        var playerInventory = player.GetComponent<PlayerInventory>();
+
+        InventorySlot compatible = playerInventory != null ? FindCompatibleSample(player) : null;
         return compatible != null ? "Press E to process sample" : "No compatible sample";
     }
 }

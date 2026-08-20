@@ -30,12 +30,11 @@ public class Cupboard : MonoBehaviour, IInteractable
     [Tooltip("Drag your Canvas (which has the UIManager) here")]
     public UIManager uiManager;
 
-    [SerializeField] private PlayerController playerController;
 
     public void Unlock() => isLocked = false;
     public void Lock() => isLocked = true;
 
-    public void Interact()
+    public void Interact(PlayerController player)
     {
         if (isLocked)
         {
@@ -43,11 +42,9 @@ public class Cupboard : MonoBehaviour, IInteractable
             return;
         }
 
-        if (playerController == null)
-            playerController = FindFirstObjectByType<PlayerController>();
-        if (playerController == null || uiManager == null) return;
+        if ( uiManager == null) return;
 
-        uiManager.OpenCupboard(this, playerController);
+        uiManager.OpenCupboard(this, player);
     }
 
     /// <summary>
@@ -67,7 +64,7 @@ public class Cupboard : MonoBehaviour, IInteractable
         inventory.StoreItem(slot.item, spawnedObj);
     }
 
-    public string GetInteractPrompt()
+    public string GetInteractPrompt(PlayerController player)
     {
         return isLocked ? $"{cupboardName} (Locked)" : $"Press E to open {cupboardName}";
     }

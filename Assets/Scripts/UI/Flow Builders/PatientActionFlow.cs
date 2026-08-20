@@ -5,7 +5,7 @@ public static class PatientActionFlow
     public static ListScreenRequest BuildRequest(PatientController patient, PlayerController player, UINavigator nav, UIManager uiManager)
     {
         var interact = patient.GetComponent<PatientInteract>();
-        var stations = interact != null ? interact.hospitalStations : new List<HospitalStation>();
+        var stations = interact != null ? interact.AvailableStations : new List<HospitalStation>();
         var inventory = player.GetComponent<PlayerInventory>();
         var diagnosisLogic = player.GetComponent<PlayerDiagnosisLogic>();
         var stats = player.GetComponent<PlayerStats>();
