@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9b584611d0b8d243832391326f25f94, type: 3}
+  m_Name: GlobalCaseDB
+  m_EditorClassIdentifier: Assembly-CSharp::PatientCaseDatabase
+  allCases:
+  - profile: {fileID: 11400000, guid: 3dfb399499e004f459ec2ff5d98ee7b6, type: 2}
+    condition: {fileID: 11400000, guid: 32c3745283e01f74f8852d1b4399c7f2, type: 2}
+    compatibleModels:
+    - {fileID: 260998114677413453, guid: 2773bab97c1ab24499dcfb5cc51e3297, type: 3}

@@ -211,15 +211,7 @@ public enum ImagingModality
     MRI
 }
 
-public enum StationType 
-{
-    Chair,
-    Bed,
-    Billing,
-    ImagingBay,
-    Discharge, 
-    Surgery
-}
+public enum StationType { Chair, Bed, Billing, ImagingBay, Discharge, Surgery, WaitingRoom }
 
 public enum HistoryCategory 
 { 

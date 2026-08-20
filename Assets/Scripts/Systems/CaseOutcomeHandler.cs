@@ -3,6 +3,10 @@ using UnityEngine;
 
 public static class CaseOutcomeHandler
 {
+
+    public static event System.Action<PatientCondition> OnCaseClosed;
+
+
     public struct DiagnosisScore
     {
         public int correctCount;
@@ -35,6 +39,8 @@ public static class CaseOutcomeHandler
 
     public static void CloseCase(PatientController patient)
     {
+        PatientCondition endedCondition = patient.condition;
+
         PlayerLabOrders.Instance?.ClearForPatient(patient);
         PlayerInterventionHistory.Instance?.ClearForPatient(patient);
         PlayerLabResults.Instance?.ClearForPatient(patient);
@@ -43,5 +49,7 @@ public static class CaseOutcomeHandler
         PlayerTabletExam.Instance?.ClearForPatient(patient);
         if (patient.currentStation != null)
             patient.currentStation.Release(patient);
+
+        OnCaseClosed?.Invoke(endedCondition);
     }
 }

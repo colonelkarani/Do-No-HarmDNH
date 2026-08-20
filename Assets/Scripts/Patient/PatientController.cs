@@ -45,8 +45,9 @@ public class PatientController : MonoBehaviour
         agent.stoppingDistance = 0.03f;
 
         rb = GetComponent<Rigidbody>();
-        rb.freezeRotation = true;
         rb.isKinematic = true;
+
+        InitializeStageIndex();
 
         patientIdleState = new PatientIdleState();
         patientSittingState = new PatientSittingState();
@@ -114,6 +115,23 @@ private void OnDestroy()
     {
         if(stateMachine!=null&&newState!=null)
         {stateMachine.ChangeState(newState);}
+    }
+
+
+    // Runtime path — for patients spawned dynamically, whose condition/profile
+    // aren't known until after Instantiate() returns (Awake() already ran by then).
+    public void AssignCase(PatientCondition newCondition, PatientProfile newProfile)
+    {
+        condition = newCondition;
+        profile = newProfile;
+        InitializeStageIndex();
+    }
+
+    private void InitializeStageIndex()
+    {
+        currentStageIndex = (condition != null && condition.stages != null && condition.stages.Count > 0)
+            ? Mathf.Clamp(condition.startingStageIndex, 0, condition.stages.Count - 1)
+            : 0;
     }
     // Animations
 

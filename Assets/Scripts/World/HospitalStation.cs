@@ -70,6 +70,9 @@ public class HospitalStation : MonoBehaviour
             case StationType.ImagingBay:
                 Patient.TransitionToState(Patient.patientIdleState);
                 break;
+            case StationType.WaitingRoom:
+                Patient.TransitionToState(Patient.patientSittingState);
+                break;
             case StationType.Discharge:
             case StationType.Surgery:
                 PatientDischargeHandler.HandleDischarge(Patient, stationType);
