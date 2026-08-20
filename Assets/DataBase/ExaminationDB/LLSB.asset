@@ -15,7 +15,7 @@ MonoBehaviour:
   system: 0
   examType: 1
   specificBodyPart: Left Lower Sternal border
-  requiredTool: {fileID: 0}
+  requiredTool: {fileID: 11400000, guid: 18ca4983628371d4dbe9c0959e52afa3, type: 2}
   conditionModifier: 0
   requiredAction: 0
   defaultNegativeFinding: S1 S2 heard, no added sounds.

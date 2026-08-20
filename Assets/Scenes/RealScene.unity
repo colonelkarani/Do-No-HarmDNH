@@ -8590,6 +8590,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: eda24019789a4bc41bb89dfda9dc2952, type: 3}
       insertIndex: -1
       addedObject: {fileID: 523712190}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: eda24019789a4bc41bb89dfda9dc2952, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2045791397}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: eda24019789a4bc41bb89dfda9dc2952, type: 3}
       insertIndex: -1
@@ -11560,10 +11563,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d632191fc90f524f8c2509a57e907ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PatientInteract
-  patientController: {fileID: 1361908119}
   stationOverride: []
-  uiManager: {fileID: 2045791398}
-  tabletViewer: {fileID: 2045791407}
 --- !u!114 &1361908124
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12313,10 +12313,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d632191fc90f524f8c2509a57e907ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PatientInteract
-  patientController: {fileID: 1378036049}
   stationOverride: []
-  uiManager: {fileID: 2045791398}
-  tabletViewer: {fileID: 0}
 --- !u!114 &1378036056
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14158,10 +14155,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d632191fc90f524f8c2509a57e907ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PatientInteract
-  patientController: {fileID: 1540008446}
   stationOverride: []
-  uiManager: {fileID: 0}
-  tabletViewer: {fileID: 0}
 --- !u!114 &1540008446
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18140,7 +18134,7 @@ RectTransform:
   - {fileID: 1601940846}
   - {fileID: 810012787}
   - {fileID: 673194281}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1658686705}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -20431,7 +20425,6 @@ SceneRoots:
   - {fileID: 330585546}
   - {fileID: 832575519}
   - {fileID: 1448852033}
-  - {fileID: 2045791397}
   - {fileID: 1307754659}
   - {fileID: 1195785811}
   - {fileID: 879710131}
