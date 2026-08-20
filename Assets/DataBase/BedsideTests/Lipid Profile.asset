@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43540a770eba12145a2651475179933b, type: 3}
+  m_Name: Lipid Profile
+  m_EditorClassIdentifier: Assembly-CSharp::BedsideTestData
+  testName: Blood Glucose
+  units: mg/dL
+  primaryItem: {fileID: 11400000, guid: c8aed77b33aaf4d41ba91f295eb98551, type: 2}
+  consumableKitRequirements: []
+  requiresDockedMachine: 0
+  requiredMachineType: 0
+  defaultRange:
+    normalMin: 3.9
+    normalMax: 5.5
+    clinicalNote: Observe patient
+  namedRanges: []
+  components: []
+  destroysPrimaryItem: 0
+  hasImageResult: 0
+  normalFallbackImages: []
+  normalFallbackReportText: No abnormality identified.

@@ -10,15 +10,21 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 43540a770eba12145a2651475179933b, type: 3}
-  m_Name: NewBedsideTest
+  m_Name: Blood Glucose
   m_EditorClassIdentifier: Assembly-CSharp::BedsideTestData
   testName: Blood Glucose
   units: mg/dL
-  primaryItem: {fileID: 11400000, guid: 19c3a317afbf4a54aa55d3147b499fbb, type: 2}
+  primaryItem: {fileID: 11400000, guid: c8aed77b33aaf4d41ba91f295eb98551, type: 2}
   consumableKitRequirements: []
+  requiresDockedMachine: 0
+  requiredMachineType: 0
   defaultRange:
-    normalMin: 3.5
-    normalMax: 8
+    normalMin: 3.9
+    normalMax: 5.5
     clinicalNote: Observe patient
   namedRanges: []
+  components: []
   destroysPrimaryItem: 0
+  hasImageResult: 0
+  normalFallbackImages: []
+  normalFallbackReportText: No abnormality identified.

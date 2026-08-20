@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f362f97144dffb047bd5f27f30d07eb1, type: 3}
+  m_Name: Glucometer
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  itemName: Glucometer
+  icon: {fileID: 21300000, guid: 8e7ef5973123b244bbada72639ac42c9, type: 3}
+  worldPrefab: {fileID: 7163142794218272904, guid: 991fd627ea727544182192856f575d8d, type: 3}
+  category: 0
+  usageType: 1
+  maxUses: 0
+  requiresSterility: 0
+  filledIcon: {fileID: 0}
+  usedIcon: {fileID: 0}
+  contaminatedIcon: {fileID: 0}
+  usedTint: {r: 0.55, g: 0.4, b: 0.25, a: 1}
+  contaminatedTint: {r: 0.8, g: 0.2, b: 0.2, a: 1}
+  disposalMethod: 0
+  isConsumable: 0

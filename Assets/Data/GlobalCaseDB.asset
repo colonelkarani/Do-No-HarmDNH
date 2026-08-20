@@ -16,3 +16,6 @@ MonoBehaviour:
   - profile: {fileID: 11400000, guid: 13981dfe9f5e09949a594bc36431d0f4, type: 2}
     condition: {fileID: 11400000, guid: fc7068c1afbf07d4592b25836e81553e, type: 2}
     compatibleModels: []
+  - profile: {fileID: 11400000, guid: e75d9b1f88eab6f4fa3b8da612b343ee, type: 2}
+    condition: {fileID: 11400000, guid: c789de13b9c0c0e4585c777ab2a8d0c6, type: 2}
+    compatibleModels: []

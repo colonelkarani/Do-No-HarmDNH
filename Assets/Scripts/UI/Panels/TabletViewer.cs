@@ -199,16 +199,28 @@ public class TabletViewer : MonoBehaviour
     {
         if (currentBedsideResults == null || index < 0 || index >= currentBedsideResults.Count) return;
         var result = currentBedsideResults[index];
-        string flag = result.isAbnormal ? " <color=red>[ABNORMAL]</color>" : "";
-        string valueLine = string.IsNullOrEmpty(result.test.units)
-            ? result.patientValue
-            : $"{result.patientValue} {result.test.units}";
 
-        string body = $"<b><u>{result.test.testName}</u></b>{flag}\n\n{valueLine}";
-        if (!string.IsNullOrEmpty(result.clinicalNote))
-            body += $"\n\n{result.clinicalNote}";
+        string body;
+        if (result.test.IsPanel)
+        {
+            var sb = new System.Text.StringBuilder();
+            sb.AppendLine($"<b><u>{result.test.testName}</u></b>");
+            foreach (var c in result.componentResults)
+            {
+                string flag = c.isAbnormal ? " <color=red>⚠</color>" : "";
+                sb.AppendLine($"{c.componentTemplate?.componentName}: {c.patientValue}{flag}");
+            }
+            body = sb.ToString();
+        }
+        else
+        {
+            string flag = result.isAbnormal ? " <color=red>[ABNORMAL]</color>" : "";
+            string valueLine = string.IsNullOrEmpty(result.test.units) ? result.patientValue : $"{result.patientValue} {result.test.units}";
+            body = $"<b><u>{result.test.testName}</u></b>{flag}\n\n{valueLine}";
+            if (!string.IsNullOrEmpty(result.clinicalNote)) body += $"\n\n{result.clinicalNote}";
+        }
 
         bedsideSection.SetText(body);
-        bedsideSection.SetImage(result.resultImage); // null-safe — SetImage already deactivates the Image if sprite is null
+        bedsideSection.SetImage(result.resultImage);
     }
 }

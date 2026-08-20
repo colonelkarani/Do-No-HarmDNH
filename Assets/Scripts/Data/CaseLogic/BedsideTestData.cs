@@ -19,10 +19,17 @@ public class BedsideTestData : ScriptableObject
 
     [Header("Normal Ranges (Default Fallback)")]
     public BedsideNormalRange defaultRange;
-
+    
     [Header("Named Ranges (Optional)")]
     [Tooltip("Add named ranges like 'Fasting', 'PostPrandial', 'Male', 'Female', 'Child', 'Elderly'")]
     public List<BedsideNamedRange> namedRanges = new List<BedsideNamedRange>();
+
+    [Header("Panel Components (optional)")]
+[Tooltip("Leave empty for a single-value test. Populate for a multi-value point-of-care panel " +
+         "(e.g. Total Cholesterol, LDL, HDL, Triglycerides read in one action).")]
+public List<BedsideComponentTemplate> components = new List<BedsideComponentTemplate>();
+
+public bool IsPanel => components != null && components.Count > 0;
 
     [Header("Consumption")]
     public bool destroysPrimaryItem;
@@ -68,4 +75,20 @@ public class BedsideNamedRange
 {
     public string rangeName; // e.g., "Fasting", "PostPrandial", "Male"
     public BedsideNormalRange range;
+}
+
+[System.Serializable]
+public class BedsideComponentDefinition
+{
+    public string componentName;   // e.g. "LDL Cholesterol"
+    public string units;
+    public BedsideNormalRange defaultRange;
+    public List<BedsideNamedRange> namedRanges = new List<BedsideNamedRange>();
+
+    public BedsideNormalRange GetRange(string rangeName)
+    {
+        if (string.IsNullOrEmpty(rangeName)) return defaultRange;
+        var match = namedRanges.Find(r => string.Equals(r.rangeName, rangeName, System.StringComparison.OrdinalIgnoreCase));
+        return match != null ? match.range : defaultRange;
+    }
 }

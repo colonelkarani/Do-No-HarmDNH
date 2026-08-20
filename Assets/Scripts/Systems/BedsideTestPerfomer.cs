@@ -34,13 +34,43 @@ public static class BedsideTestPerformer
             return;
         }
 
-        string resultValue;
-        bool isAbnormal = false;
-        Sprite resultImage = null;
-        string clinicalNote = "";
-
         PatientStage stage = patient.CurrentStage;
         BedsideTestResult authored = stage?.authoredBedsideResults?.Find(r => r.test == test);
+
+        if (test.IsPanel)
+        {
+            PerformPanelTest(patient, test, stage, authored, resultStore);
+        }
+        else
+        {
+            PerformSingleValueTest(patient, test, stage, authored, resultStore);
+        }
+
+        foreach (var req in test.consumableKitRequirements)
+        {
+            var slot = inventory.items.Find(s => s.data == req.item && s.currentState == ItemState.Unused);
+            if (slot != null) slot.currentState = ItemState.Used;
+        }
+
+        if (test.destroysPrimaryItem && test.primaryItem != null)
+        {
+            var primarySlot = inventory.items.Find(s => s.data == test.primaryItem);
+            if (primarySlot != null) inventory.DestroySpecificItem(primarySlot);
+        }
+
+        inventory.NotifyInventoryChanged();
+
+        WarningUI.Instance?.ShowWarning($"{test.testName} results out. Press tab to view");
+    }
+
+    private static void PerformSingleValueTest(
+        PatientController patient, BedsideTestData test, PatientStage stage,
+        BedsideTestResult authored, PlayerBedsideResults resultStore)
+    {
+        string resultValue;
+        bool isAbnormal;
+        Sprite resultImage = null;
+        string clinicalNote = "";
 
         if (authored != null)
         {
@@ -88,23 +118,51 @@ public static class BedsideTestPerformer
             Debug.Log($"[Bedside] Random ({rangeKey}): {test.testName} = {resultValue} (Range: {min}-{max})");
         }
 
-        foreach (var req in test.consumableKitRequirements)
-        {
-            var slot = inventory.items.Find(s => s.data == req.item && s.currentState == ItemState.Unused);
-            if (slot != null) slot.currentState = ItemState.Used;
-        }
-
-        if (test.destroysPrimaryItem && test.primaryItem != null)
-        {
-            var primarySlot = inventory.items.Find(s => s.data == test.primaryItem);
-            if (primarySlot != null) inventory.DestroySpecificItem(primarySlot);
-        }
-
         resultStore?.AddResult(patient, test, resultValue, isAbnormal, resultImage, clinicalNote);
-        inventory.NotifyInventoryChanged();
+    }
 
-        string flag = isAbnormal ? " ⚠" : "";
-        WarningUI.Instance?.ShowWarning($"{test.testName}: {resultValue} {test.units}{flag}");
+    private static void PerformPanelTest(
+        PatientController patient, BedsideTestData test, PatientStage stage,
+        BedsideTestResult authored, PlayerBedsideResults resultStore)
+    {
+        System.Collections.Generic.List<BedsideComponentResult> componentResults;
+
+        if (authored != null && authored.componentResults != null && authored.componentResults.Count > 0)
+        {
+            componentResults = authored.componentResults;
+            Debug.Log($"[Bedside] Authored panel: {test.testName} ({componentResults.Count} components, Stage {patient.currentStageIndex})");
+        }
+        else
+        {
+            if (authored != null)
+                Debug.LogWarning($"[Bedside] {test.testName} is a panel test but authored result has no componentResults — falling back to random values.");
+
+            string rangeKey = stage?.bedsideNormalRangeKey ?? "Random";
+            componentResults = new System.Collections.Generic.List<BedsideComponentResult>();
+
+            foreach (var component in test.components)
+            {
+                BedsideNormalRange range = component.GetRange(rangeKey);
+                float min = range.normalMin;
+                float max = range.normalMax;
+                float rawValue = Random.Range(min, max);
+                bool abnormal = Random.value < 0.3f;
+                if (abnormal)
+                    rawValue = Random.value < 0.5f ? max * Random.Range(1.1f, 1.8f) : min * Random.Range(0.5f, 0.9f);
+                rawValue = Mathf.Clamp(rawValue, min * 0.3f, max * 2.5f);
+
+                componentResults.Add(new BedsideComponentResult
+                {
+                    componentTemplate = component,   // ← reference, not a typed name
+                    patientValue = $"{rawValue:F1}",
+                    isAbnormal = abnormal
+                });
+            }
+
+            Debug.Log($"[Bedside] Random panel ({rangeKey}): {test.testName} — {componentResults.Count} components generated");
+        }
+
+        resultStore?.AddPanelResult(patient, test, componentResults);
     }
 
     private static Sprite PickFallbackImage(BedsideTestData test)

@@ -68,6 +68,7 @@ public class CaseCreatorWindow : EditorWindow
         ("Sample Collection Kits", typeof(SampleCollectionKit),   "Assets/Data/Labs/Kits"),
         ("Imaging Requests",     typeof(ImagingRequestTemplate),  "Assets/Data/Imaging"),
         ("Bedside Tests",        typeof(BedsideTestData),         "Assets/Data/Bedside"),
+        ("Bedside Components",   typeof(BedsideComponentTemplate), "Assets/Data/Bedside/Components"),
         ("Interventions",        typeof(InterventionData),        "Assets/Data/Interventions"),
         ("Drug Interaction Rules", typeof(DrugInteractionRule),   "Assets/Data/Interventions/Rules"),
         ("Differentials",        typeof(DifferentialData),        "Assets/Data/Differentials"),
@@ -512,18 +513,62 @@ public class CaseCreatorWindow : EditorWindow
             var b = stage.authoredBedsideResults[i];
             EditorGUILayout.BeginVertical(GUI.skin.box);
             b.test = (BedsideTestData)EditorGUILayout.ObjectField("Test", b.test, typeof(BedsideTestData), false);
-            b.patientValue = EditorGUILayout.TextField("Value", b.patientValue);
-            b.isAbnormal = EditorGUILayout.Toggle("Abnormal", b.isAbnormal);
-            b.clinicalNote = EditorGUILayout.TextField("Clinical Note", b.clinicalNote);
-            b.resultImage = (Sprite)EditorGUILayout.ObjectField("Result Image", b.resultImage, typeof(Sprite), false);
 
-            if (b.isAbnormal && b.test != null && b.resultImage == null)
-                EditorGUILayout.HelpBox("Abnormal + no image → nothing will render for the player if the test has hasImageResult set. Assign an image.", MessageType.Warning);
+            if (b.test != null && b.test.IsPanel)
+            {
+                DrawPanelBedsideFields(b);
+            }
+            else
+            {
+                b.patientValue = EditorGUILayout.TextField("Value", b.patientValue);
+                b.isAbnormal = EditorGUILayout.Toggle("Abnormal", b.isAbnormal);
+                b.clinicalNote = EditorGUILayout.TextField("Clinical Note", b.clinicalNote);
+                b.resultImage = (Sprite)EditorGUILayout.ObjectField("Result Image", b.resultImage, typeof(Sprite), false);
+
+                if (b.isAbnormal && b.test != null && b.resultImage == null)
+                    EditorGUILayout.HelpBox("Abnormal + no image → nothing will render for the player if the test has hasImageResult set. Assign an image.", MessageType.Warning);
+            }
 
             if (GUILayout.Button("Remove", GUILayout.Width(80))) { stage.authoredBedsideResults.RemoveAt(i); EditorGUILayout.EndVertical(); return; }
             EditorGUILayout.EndVertical();
         }
         if (GUILayout.Button("+ Add Bedside Result")) stage.authoredBedsideResults.Add(new BedsideTestResult());
+    }
+
+    // Panel components are picked by object reference (BedsideComponentTemplate), same
+    // pattern as DrawPanelResults uses for lab components — no string-matching, no drift risk.
+    private void DrawPanelBedsideFields(BedsideTestResult b)
+    {
+        if (b.componentResults == null) b.componentResults = new List<BedsideComponentResult>();
+
+        var testComponents = b.test.components ?? new List<BedsideComponentTemplate>();
+        bool outOfSync = testComponents.Count != b.componentResults.Count ||
+                          !testComponents.SequenceEqual(b.componentResults.Select(c => c.componentTemplate));
+
+        if (outOfSync)
+        {
+            EditorGUILayout.HelpBox(
+                $"Authored components don't match this test's definition ({testComponents.Count} expected).",
+                MessageType.Warning);
+            if (GUILayout.Button("Sync Components From Test Definition"))
+            {
+                b.componentResults = testComponents.Select(t =>
+                {
+                    var existing = b.componentResults.Find(c => c.componentTemplate == t);
+                    return existing ?? new BedsideComponentResult { componentTemplate = t, patientValue = "", isAbnormal = false };
+                }).ToList();
+            }
+        }
+
+        for (int c = 0; c < b.componentResults.Count; c++)
+        {
+            var comp = b.componentResults[c];
+            EditorGUILayout.BeginVertical("HelpBox");
+            EditorGUILayout.LabelField(comp.componentTemplate != null ? comp.componentTemplate.componentName : "(unassigned)", EditorStyles.boldLabel);
+            comp.patientValue = EditorGUILayout.TextField("Value", comp.patientValue);
+            comp.isAbnormal = EditorGUILayout.Toggle("Abnormal", comp.isAbnormal);
+            EditorGUILayout.EndVertical();
+        }
     }
 
     private void DrawImagingResults(PatientStage stage)
@@ -665,7 +710,11 @@ public class CaseCreatorWindow : EditorWindow
             authoredBedsideResults = src.authoredBedsideResults.Select(b => new BedsideTestResult
             {
                 test = b.test, patientValue = b.patientValue, isAbnormal = b.isAbnormal,
-                clinicalNote = b.clinicalNote, resultImage = b.resultImage
+                clinicalNote = b.clinicalNote, resultImage = b.resultImage,
+                componentResults = b.componentResults?.Select(c => new BedsideComponentResult
+                {
+                    componentTemplate = c.componentTemplate, patientValue = c.patientValue, isAbnormal = c.isAbnormal
+                }).ToList() ?? new List<BedsideComponentResult>()
             }).ToList(),
             imagingResults = src.imagingResults.Select(img => new ImagingResult
             {

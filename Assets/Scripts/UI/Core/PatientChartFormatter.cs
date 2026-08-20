@@ -1,4 +1,3 @@
-// PatientChartFormatter.cs
 using System.Text;
 
 public static class PatientChartFormatter
@@ -85,11 +84,27 @@ public static class PatientChartFormatter
     {
         var list = bedsideResults != null ? bedsideResults.GetResultsFor(patient) : null;
         if (list == null || list.Count == 0) return;
+
         sb.AppendLine("<b><u>BEDSIDE TESTS</u></b>");
         foreach (var r in list)
         {
-            string flag = r.isAbnormal ? " <color=red>⚠</color>" : "";
-            sb.AppendLine($"{r.test.testName}: {r.patientValue} {r.test.units}{flag}");
+            if (r.test != null && r.test.IsPanel)
+            {
+                sb.AppendLine($"<b>{r.test.testName}</b>");
+                foreach (var c in r.componentResults)
+                {
+                    string flag = c.isAbnormal ? " <color=red>⚠</color>" : "";
+                    string name = c.componentTemplate != null ? c.componentTemplate.componentName : "?";
+                    string units = c.componentTemplate != null ? c.componentTemplate.units : "";
+                    string valueLine = string.IsNullOrEmpty(units) ? c.patientValue : $"{c.patientValue} {units}";
+                    sb.AppendLine($"  {name}: {valueLine}{flag}");
+                }
+            }
+            else
+            {
+                string flag = r.isAbnormal ? " <color=red>⚠</color>" : "";
+                sb.AppendLine($"{r.test.testName}: {r.patientValue} {r.test.units}{flag}");
+            }
         }
         sb.AppendLine();
     }
@@ -195,12 +210,31 @@ public static class PatientChartFormatter
     {
         var results = bedsideResults != null ? bedsideResults.GetResultsFor(patient) : null;
         if (results == null || results.Count == 0) return "No bedside tests performed yet.";
+
         var sb = new StringBuilder();
         foreach (var r in results)
         {
-            string flag = r.isAbnormal ? " <color=red>⚠ ABNORMAL</color>" : "";
-            sb.AppendLine($"<b>{r.test.testName}</b>{flag}");
-            sb.AppendLine($"  {r.patientValue} {r.test.units}");
+            if (r.test != null && r.test.IsPanel)
+            {
+                bool anyAbnormal = r.componentResults.Exists(c => c.isAbnormal);
+                string headerFlag = anyAbnormal ? " <color=red>⚠</color>" : "";
+                sb.AppendLine($"<b>{r.test.testName}</b>{headerFlag}");
+                foreach (var c in r.componentResults)
+                {
+                    string name = c.componentTemplate != null ? c.componentTemplate.componentName : "?";
+                    string units = c.componentTemplate != null ? c.componentTemplate.units : "";
+                    string valueLine = string.IsNullOrEmpty(units) ? c.patientValue : $"{c.patientValue} {units}";
+                    sb.AppendLine(c.isAbnormal
+                        ? $"  {name}: <color=red>{valueLine} ⚠</color>"
+                        : $"  {name}: {valueLine}");
+                }
+            }
+            else
+            {
+                string flag = r.isAbnormal ? " <color=red>⚠ ABNORMAL</color>" : "";
+                sb.AppendLine($"<b>{r.test.testName}</b>{flag}");
+                sb.AppendLine($"  {r.patientValue} {r.test.units}");
+            }
             sb.AppendLine();
         }
         return sb.ToString();
