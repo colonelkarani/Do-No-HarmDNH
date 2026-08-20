@@ -46,15 +46,18 @@ public class DropAtFeet : MonoBehaviour
         if (!inventory.IsHoldingItem) return;
         if (ikDrop.IsDropping) return;
 
+        var selected = inventory.SelectedSlot;
+        if (selected == null)
+        {
+            WarningUI.Instance?.ShowWarning("Select an item first.");
+            return;
+        }
+
         Vector3 dropPosition = transform.position + (transform.forward * dropDistance);
         dropPosition.y = transform.position.y;
 
-        var selected = inventory.SelectedSlot;
-        GameObject itemToDrop = selected != null
-            ? inventory.RetrieveSpecificItem(selected)
-            : inventory.RetrieveItem(); // fallback: last item if nothing selected
-
-             if (itemToDrop != null)
-                ikDrop.DropItem(itemToDrop, dropPosition, itemToDrop.transform.rotation, false);
+        GameObject itemToDrop = inventory.RetrieveSpecificItem(selected);
+        if (itemToDrop != null)
+            ikDrop.DropItem(itemToDrop, dropPosition, itemToDrop.transform.rotation, false);
     }
 }

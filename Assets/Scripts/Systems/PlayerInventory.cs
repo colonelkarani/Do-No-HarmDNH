@@ -53,31 +53,6 @@ public class PlayerInventory : MonoBehaviour
         OnInventoryChanged?.Invoke();
     }
 
-  /// <summary>
-    /// Removes the LAST item you picked up from the list
-    /// </summary>
-    public GameObject RetrieveItem()
-    {
-        if (!IsHoldingItem) return null;
-
-        // Get the last item in the list (the most recently picked up one)
-        int lastIndex = items.Count - 1;
-        InventorySlot slotToDrop = items[lastIndex];
-        
-        // Remove it from the list
-        items.RemoveAt(lastIndex);
-
-        GameObject obj = slotToDrop.worldObject;
-
-        // Take it out of the pocket and make it visible again
-        obj.transform.SetParent(null);
-        obj.SetActive(true);
-
-        OnInventoryChanged?.Invoke();
-    
-        Debug.Log($"Retrieved: {slotToDrop.data.itemName}. Pocket now has {items.Count} item(s).");
-        return obj;
-    }
 
 public GameObject RetrieveSpecificItem(InventorySlot slot)
 {

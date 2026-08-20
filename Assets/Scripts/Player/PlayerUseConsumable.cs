@@ -45,27 +45,24 @@ public class UseConsumable : MonoBehaviour
     {
         if (inventory == null || !inventory.IsHoldingItem) return;
 
-        ItemData item = inventory.PeekLastItem();
+        var selected = inventory.SelectedSlot;
+        if (selected == null || selected.data == null)
+        {
+            WarningUI.Instance?.ShowWarning("Select an item first.");
+            return;
+        }
 
-        if (item != null && item.isConsumable)
-        {
-            StartCoroutine(ConsumeRoutine());
-        }
+        if (selected.data.isConsumable)
+            StartCoroutine(ConsumeRoutine(selected));
         else
-        {
-            if (WarningUI.Instance != null)
-                WarningUI.Instance.ShowWarning("Can't use this item right now.");
-        }
+            WarningUI.Instance?.ShowWarning("Can't use this item right now.");
     }
 
-    private IEnumerator ConsumeRoutine()
+    private IEnumerator ConsumeRoutine(InventorySlot selected)
     {
         isUsing = true;
+        GameObject itemObj = inventory.RetrieveSpecificItem(selected);
 
-        // 1. Take the item out of the pocket logically
-        GameObject itemObj = inventory.RetrieveItem();
-
-        // 2. Glue the item to the actual animated hand bone
         if (itemObj != null && handBone != null)
         {
             itemObj.transform.SetParent(handBone);
@@ -73,25 +70,19 @@ public class UseConsumable : MonoBehaviour
             itemObj.transform.localRotation = Quaternion.identity;
         }
 
-        // 3. Play the Mixamo animation (which moves the hand+item to the mouth)
         if (animator != null)
             animator.SetTrigger("Drink");
 
-        // 4. Wait for the hand to reach the mouth
         yield return new WaitForSeconds(timeToReachMouth);
 
-        // 5. "Poof" - the item disappears (consumed!)
         if (itemObj != null)
         {
             Destroy(itemObj);
-            // FUTURE: BurnoutMeter.Instance.ReduceBurnout(20f);
             Debug.Log("Item consumed!");
         }
 
-        // 6. Wait for the rest of the animation to finish (bringing empty hand back down)
         yield return new WaitForSeconds(totalAnimationDuration - timeToReachMouth);
 
-        // 7. Reset the animator
         if (animator != null)
             animator.ResetTrigger("Drink");
 
