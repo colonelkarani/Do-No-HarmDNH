@@ -2,20 +2,19 @@ using UnityEngine;
 
 public static class LabSampleCollector
 {
-    public static bool TryCollectSample(PatientController patient, LabPanelTemplate panel, PlayerInventory inventory)
+    public static bool TryCollectSample(PatientController patient, SampleCollectionKit kit, PlayerInventory inventory)
     {
-        var checkResult = KitRequirementChecker.Check(panel.requiredKitItems, inventory);
+        var checkResult = KitRequirementChecker.Check(kit.requiredKitItems, inventory);
         if (!checkResult.canProceed)
         {
-            if (WarningUI.Instance != null)
-                WarningUI.Instance.ShowWarning("Missing required item to collect this sample.");
+            WarningUI.Instance?.ShowWarning("Missing required item to collect this sample.");
             return false;
         }
 
-        var containerReq = panel.requiredKitItems.Find(k => k.isSampleContainer);
+        var containerReq = kit.requiredKitItems.Find(k => k.isSampleContainer);
         if (containerReq.item == null)
         {
-            Debug.LogError($"{panel.panelName} has no item marked as isSampleContainer!");
+            Debug.LogError($"{kit.name} has no item marked as isSampleContainer!");
             return false;
         }
 
@@ -23,22 +22,18 @@ public static class LabSampleCollector
         if (tubeSlot == null) return false;
 
         SampleInstance sample = tubeSlot.worldObject.AddComponent<SampleInstance>();
-        sample.sourceType = panel.requiredSampleSource;
-        sample.targetPanel = panel;
+        sample.sourceType = kit.sourceType;
+        sample.targetPanel = null;                      // decided later, at the machine
         sample.sourcePatient = patient;
         sample.stageIndexAtCollection = patient.currentStageIndex;
         sample.currentState = SampleState.Collected;
 
-        // If a SafetyRequired item (e.g. gloves) was missing, every sterile item used in this draw becomes contaminated.
         bool sterileBreach = checkResult.hasSafetyIssue;
-
-        foreach (var req in panel.requiredKitItems)
+        foreach (var req in kit.requiredKitItems)
         {
-            if (req.isSampleContainer) continue; // the tube stays "filled", never "used"/"contaminated"
-
+            if (req.isSampleContainer) continue;
             InventorySlot usedSlot = inventory.items.Find(s => s.data == req.item && s.currentState == ItemState.Unused);
             if (usedSlot == null) continue;
-
             usedSlot.currentState = (sterileBreach && usedSlot.data.requiresSterility)
                 ? ItemState.Contaminated
                 : ItemState.Used;
@@ -47,8 +42,7 @@ public static class LabSampleCollector
         if (sterileBreach)
             WarningUI.Instance?.ShowWarning("Sample taken without proper sterile technique!");
 
-        PlayerLabOrders.Instance?.MarkOrdered(patient, panel, patient.currentStageIndex);
         inventory.NotifyInventoryChanged();
-        return true;
+        return true;   // note: no PlayerLabOrders.MarkOrdered here anymore — that's per-panel, decided at the machine
     }
 }

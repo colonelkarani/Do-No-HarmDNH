@@ -12,6 +12,9 @@ public class UIManager : MonoBehaviour
     public InterventionDatabase globalInterventionDatabase;
     public DrugInteractionRuleDatabase globalInteractionDatabase;
     public BedsideTestDatabase globalBedsideTestDatabase;
+    public SampleCollectionKitDatabase globalSampleKitDatabase;
+
+
 
     private PlayerBedsideResults bedsideResults;
 
@@ -49,6 +52,14 @@ public void OpenCupboard(Cupboard cupboard, PlayerController player)
     var inventory = player.GetComponent<PlayerInventory>();
     var request = CupboardFlowBuilder.BuildRequest(cupboard, inventory, navigator);
     navigator.Push(ScreenIds.CupboardSelect, request);
+    GameplayInputLock.Instance?.RequestUnlock();
+}
+
+public void OpenLabMachineFlow(LabMachineStation machine, SampleInstance sample, PlayerController player)
+{
+    navigator.SetContext(machine.transform, player);
+    var request = LabMachineFlowBuilder.BuildRequest(machine, sample, navigator);
+    navigator.Push(ScreenIds.LabMachineTestSelect, request);
     GameplayInputLock.Instance?.RequestUnlock();
 }
 

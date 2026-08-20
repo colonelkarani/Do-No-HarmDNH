@@ -390,17 +390,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6259231572996333526, guid: a18672a559056fb43a3ed89bf9b92202, type: 3}
   m_PrefabInstance: {fileID: 48106614}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &58544549 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8743847352240607424, guid: b829de1d1325a7c478c8a6418423eb05, type: 3}
-  m_PrefabInstance: {fileID: 2075164604}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e95538ac882bf604dbf1dfbc4ec4dcbe, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HospitalStation
 --- !u!1 &61185746
 GameObject:
   m_ObjectHideFlags: 0
@@ -541,8 +530,6 @@ MonoBehaviour:
     occupant: {fileID: 0}
   destroyItemWhenDropped: 0
   acceptedDisposalMethod: 0
-  playerInventory: {fileID: 1658686711}
-  playerIKDrop: {fileID: 1658686706}
 --- !u!65 &90640258
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -990,8 +977,6 @@ MonoBehaviour:
   dropSlots: []
   destroyItemWhenDropped: 1
   acceptedDisposalMethod: 3
-  playerInventory: {fileID: 1658686711}
-  playerIKDrop: {fileID: 1658686706}
 --- !u!65 &187132712
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2769,17 +2754,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 00fe217ee64d2434c8bb2b47a7ca6388, type: 3}
---- !u!114 &475691331 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5642289823386220044, guid: 00fe217ee64d2434c8bb2b47a7ca6388, type: 3}
-  m_PrefabInstance: {fileID: 475691330}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e95538ac882bf604dbf1dfbc4ec4dcbe, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HospitalStation
 --- !u!1001 &480265215
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3135,7 +3109,6 @@ MonoBehaviour:
   linkedStation: {fileID: 1915305198}
   modality: 0
   uiManager: {fileID: 2045791398}
-  playerController: {fileID: 0}
 --- !u!65 &569892428
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3740,6 +3713,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 629372420}
+  - component: {fileID: 629372421}
   m_Layer: 5
   m_Name: StudyDetail
   m_TagString: Untagged
@@ -3766,8 +3740,22 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 100, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &629372421
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 629372419}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ContentSizeFitter
+  m_HorizontalFit: 0
+  m_VerticalFit: 2
 --- !u!1 &630433281
 GameObject:
   m_ObjectHideFlags: 0
@@ -4071,7 +4059,6 @@ MonoBehaviour:
     currentStock: 3
   itemSpawnPoint: {fileID: 732921327}
   uiManager: {fileID: 2045791398}
-  playerController: {fileID: 0}
 --- !u!1 &660365546
 GameObject:
   m_ObjectHideFlags: 0
@@ -4539,17 +4526,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c71e80210fc6c6f4ca9e277c70b2c4ee, type: 3}
---- !u!114 &722281889 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8743847352240607424, guid: b829de1d1325a7c478c8a6418423eb05, type: 3}
-  m_PrefabInstance: {fileID: 1358581300}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e95538ac882bf604dbf1dfbc4ec4dcbe, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HospitalStation
 --- !u!4 &723946146 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -3432401550182100168, guid: eda24019789a4bc41bb89dfda9dc2952, type: 3}
@@ -4720,8 +4696,6 @@ MonoBehaviour:
   dropSlots: []
   destroyItemWhenDropped: 1
   acceptedDisposalMethod: 6
-  playerInventory: {fileID: 1658686711}
-  playerIKDrop: {fileID: 1658686706}
 --- !u!54 &762842581
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -5280,9 +5254,10 @@ MonoBehaviour:
     currentStock: 2
   - item: {fileID: 11400000, guid: 23221554d660d944c9584a3ffd762d01, type: 2}
     currentStock: 2
+  - item: {fileID: 11400000, guid: cb64047efa8071441af0cc8c7d59c5cd, type: 2}
+    currentStock: 2
   itemSpawnPoint: {fileID: 984762288}
   uiManager: {fileID: 2045791398}
-  playerController: {fileID: 0}
 --- !u!65 &864333659
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -11163,17 +11138,6 @@ PrefabInstance:
       addedObject: {fileID: 630433282}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 00fe217ee64d2434c8bb2b47a7ca6388, type: 3}
---- !u!114 &1340007217 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5642289823386220044, guid: 00fe217ee64d2434c8bb2b47a7ca6388, type: 3}
-  m_PrefabInstance: {fileID: 1340007216}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e95538ac882bf604dbf1dfbc4ec4dcbe, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HospitalStation
 --- !u!4 &1340007219 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7359981313875843316, guid: 00fe217ee64d2434c8bb2b47a7ca6388, type: 3}
@@ -11761,21 +11725,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PatientInteract
   patientController: {fileID: 1361908119}
-  hospitalStations:
-  - {fileID: 1915305198}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 475691331}
-  - {fileID: 2028989017}
-  - {fileID: 1340007217}
-  - {fileID: 1368024056}
-  - {fileID: 58544549}
-  - {fileID: 722281889}
+  stationOverride: []
   uiManager: {fileID: 2045791398}
   tabletViewer: {fileID: 2045791407}
-  playerController: {fileID: 0}
 --- !u!114 &1361908124
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11813,17 +11765,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PatientVitalsController
   patient: {fileID: 1361908119}
---- !u!114 &1368024056 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8743847352240607424, guid: b829de1d1325a7c478c8a6418423eb05, type: 3}
-  m_PrefabInstance: {fileID: 7946579502151115287}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e95538ac882bf604dbf1dfbc4ec4dcbe, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HospitalStation
 --- !u!1001 &1376927991
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12537,14 +12478,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PatientInteract
   patientController: {fileID: 1378036049}
-  hospitalStations:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  stationOverride: []
   uiManager: {fileID: 2045791398}
   tabletViewer: {fileID: 0}
-  playerController: {fileID: 0}
 --- !u!114 &1378036056
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14387,14 +14323,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PatientInteract
   patientController: {fileID: 1540008446}
-  hospitalStations:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  stationOverride: []
   uiManager: {fileID: 0}
   tabletViewer: {fileID: 0}
-  playerController: {fileID: 0}
 --- !u!114 &1540008446
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14685,8 +14616,6 @@ MonoBehaviour:
   dropSlots: []
   destroyItemWhenDropped: 1
   acceptedDisposalMethod: 5
-  playerInventory: {fileID: 1658686711}
-  playerIKDrop: {fileID: 1658686706}
 --- !u!1 &1601270745
 GameObject:
   m_ObjectHideFlags: 0
@@ -15709,8 +15638,8 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 300}
-  m_Pivot: {x: 0, y: 1}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 1}
 --- !u!1 &1768348283 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: cf234e93dc4e8d74aa9378ba19ead072, type: 3}
@@ -16380,7 +16309,6 @@ MonoBehaviour:
     currentStock: 3
   itemSpawnPoint: {fileID: 781444416}
   uiManager: {fileID: 2045791398}
-  playerController: {fileID: 0}
 --- !u!4 &1873952506
 Transform:
   m_ObjectHideFlags: 0
@@ -16611,9 +16539,7 @@ MonoBehaviour:
   compatiblePanels:
   - {fileID: 11400000, guid: e047374bd1ebfcd4b86f6fdd720e93e6, type: 2}
   - {fileID: 11400000, guid: cb4f391d856bd774292320e0449941dc, type: 2}
-  dropPoint: {fileID: 802004971}
-  playerInventory: {fileID: 1658686711}
-  playerIKDrop: {fileID: 1658686706}
+  uiManager: {fileID: 2045791398}
 --- !u!4 &1902781232
 Transform:
   m_ObjectHideFlags: 0
@@ -17507,6 +17433,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2016829226}
+  - component: {fileID: 2016829227}
   m_Layer: 5
   m_Name: StudyDetail
   m_TagString: Untagged
@@ -17533,8 +17460,22 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 100, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &2016829227
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2016829225}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ContentSizeFitter
+  m_HorizontalFit: 0
+  m_VerticalFit: 2
 --- !u!1001 &2022828041
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17711,17 +17652,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 00fe217ee64d2434c8bb2b47a7ca6388, type: 3}
---- !u!114 &2028989017 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5642289823386220044, guid: 00fe217ee64d2434c8bb2b47a7ca6388, type: 3}
-  m_PrefabInstance: {fileID: 2028989016}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e95538ac882bf604dbf1dfbc4ec4dcbe, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HospitalStation
 --- !u!1 &2032173105
 GameObject:
   m_ObjectHideFlags: 0
@@ -18401,6 +18331,7 @@ MonoBehaviour:
   globalInterventionDatabase: {fileID: 11400000, guid: 158f5951b557f1644b58361f22277645, type: 2}
   globalInteractionDatabase: {fileID: 11400000, guid: 41c9ac3d28d84ed43aa77ce6400956b1, type: 2}
   globalBedsideTestDatabase: {fileID: 11400000, guid: 2b52808b81bceaa4f9505a6232bcaabc, type: 2}
+  globalSampleKitDatabase: {fileID: 11400000, guid: 966de8edcf241104bb2c1891c8533bc5, type: 2}
 --- !u!114 &2045791399
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18570,7 +18501,7 @@ MonoBehaviour:
     screenObject: {fileID: 922943120}
   - screenId: DrawSampleSourceSelect
     screenObject: {fileID: 966851718}
-  - screenId: DrawSamplePanelSelect
+  - screenId: LabMachineTestSelect
     screenObject: {fileID: 362628228}
   - screenId: ImagingRegionSelect
     screenObject: {fileID: 213907182}
@@ -19747,8 +19678,8 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 300}
-  m_Pivot: {x: 0, y: 1}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 1}
 --- !u!1001 &1930803281747613137
 PrefabInstance:
   m_ObjectHideFlags: 0

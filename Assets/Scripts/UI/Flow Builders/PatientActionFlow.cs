@@ -37,7 +37,7 @@ public static class PatientActionFlow
             {
                 Label = "Draw Sample",
                 OnSelected = () => nav.Push(ScreenIds.DrawSampleSourceSelect,
-                    DrawSampleFlowBuilder.BuildSourceRequest(patient, inventory, nav, uiManager.globalLabPanelDatabase))
+                    DrawSampleFlowBuilder.BuildSourceRequest(patient, inventory, nav, uiManager.globalSampleKitDatabase))
             },
             new ListOption
             {
@@ -85,6 +85,12 @@ public static class PatientActionFlow
                     CaseOutcomeHandler.CloseCase(patient);
                     nav.CloseAll();
                 }
+            },
+            new ListOption
+            {
+                Label = "Draw Sample",
+                OnSelected = () => nav.Push(ScreenIds.DrawSampleSourceSelect,
+                    DrawSampleFlowBuilder.BuildSourceRequest(patient, inventory, nav, uiManager.globalSampleKitDatabase))
             }
         };
 

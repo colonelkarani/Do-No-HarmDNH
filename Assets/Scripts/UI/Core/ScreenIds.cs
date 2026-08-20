@@ -9,7 +9,6 @@ public static class ScreenIds
     public const string ExamTypeSelect = "ExamTypeSelect";
     public const string ExamSiteSelect = "ExamSiteSelect";
     public const string DrawSampleSourceSelect = "DrawSampleSourceSelect";
-    public const string DrawSamplePanelSelect = "DrawSamplePanelSelect";
     public const string ImagingRegionSelect = "ImagingRegionSelect";
     public const string ImagingRequestSelect = "ImagingRequestSelect";
     public const string CupboardSelect = "CupboardSelect";
@@ -19,4 +18,5 @@ public static class ScreenIds
     public const string DifferentialListSelect = "DifferentialListSelect";
     public const string ActiveDifferentialsSelect = "ActiveDifferentialsSelect";
     public const string BedsideTestList = "BedsideTestList";
+    public const string LabMachineTestSelect = "LabMachineTestSelect";
 }

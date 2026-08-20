@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94b66b0dc9b9a04499396d8dcf35b0ec, type: 3}
+  m_Name: Venous Blood Sample Kit
+  m_EditorClassIdentifier: Assembly-CSharp::SampleCollectionKit
+  sourceType: 0
+  requiredKitItems:
+  - item: {fileID: 11400000, guid: cb64047efa8071441af0cc8c7d59c5cd, type: 2}
+    requirementType: 0
+    isSampleContainer: 1
+  - item: {fileID: 11400000, guid: 18ca4983628371d4dbe9c0959e52afa3, type: 2}
+    requirementType: 0
+    isSampleContainer: 0
+  - item: {fileID: 11400000, guid: c4be7cc8da87b9b40b4bca2e8ae9a168, type: 2}
+    requirementType: 1
+    isSampleContainer: 0
+  - item: {fileID: 11400000, guid: 19c3a317afbf4a54aa55d3147b499fbb, type: 2}
+    requirementType: 1
+    isSampleContainer: 0
