@@ -48,4 +48,15 @@ MonoBehaviour:
       clinicalNote: critical, life-threatening condition that requires immediate
         recognition and intervention
       resultImage: {fileID: 21300000, guid: 1534534b0d307b0459b22812240eebd6, type: 3}
+      componentResults: []
+    - test: {fileID: 11400000, guid: a34acfde2c2ef0b49a8690f9db502f0a, type: 2}
+      patientValue: ST Segment Elevation
+      isAbnormal: 1
+      clinicalNote: critical, life-threatening condition that requires immediate
+        recognition and intervention
+      resultImage: {fileID: 0}
+      componentResults:
+      - componentTemplate: {fileID: 0}
+        patientValue: 10
+        isAbnormal: 1
     imagingResults: []

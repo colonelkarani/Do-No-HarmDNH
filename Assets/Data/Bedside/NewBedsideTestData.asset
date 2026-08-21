@@ -10,18 +10,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 43540a770eba12145a2651475179933b, type: 3}
-  m_Name: Lipid Profile
+  m_Name: NewBedsideTestData
   m_EditorClassIdentifier: Assembly-CSharp::BedsideTestData
-  testName: Blood Glucose
-  units: mg/dL
-  primaryItem: {fileID: 11400000, guid: c8aed77b33aaf4d41ba91f295eb98551, type: 2}
+  testName: 
+  units: 
+  primaryItem: {fileID: 0}
   consumableKitRequirements: []
   requiresDockedMachine: 0
   requiredMachineType: 0
   defaultRange:
-    normalMin: 3.9
-    normalMax: 5.5
-    clinicalNote: Observe patient
+    normalMin: 0
+    normalMax: 0
+    clinicalNote: 
   namedRanges: []
   components: []
   destroysPrimaryItem: 0

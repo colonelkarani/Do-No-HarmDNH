@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b045d5fb01b90c4b9c8ee9f90e12804, type: 3}
+  m_Name: Pulmonary Fibrosis
+  m_EditorClassIdentifier: Assembly-CSharp::DifferentialData
+  system: 1
+  diagnosisName: Idiopathic Pulmonary Fibrosis
+  shortDescription: 'This is a condition where there is progressive pulmonary fibrosis
+    with no clear cause. It presents with an insidious onset
+
+    of shortness of
+    breath and dry cough over more than 3 months. It usually affects adults over
+    50 years old. Examination can
+
+    show bibasal fine inspiratory crackles and
+    finger clubbing. '
+  pathognomonicExamSigns: []
+  supportingHistoryQuestions: []
+  redFlagExamRulesOut:
+  - {fileID: 0}
+  redFlagHistoryRulesOut: []
+  standardInvestigations:
+  - {fileID: 0}
