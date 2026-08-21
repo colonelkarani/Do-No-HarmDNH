@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 061a0821a27d1f748b12ad267cb92905, type: 3}
+  m_Name: IV Contrast
+  m_EditorClassIdentifier: Assembly-CSharp::InterventionData
+  interventionName: IV Contrast
+  category: 5
+  description: Needed for placing iv drugs
+  route: 1
+  dosage: 
+  safetyPrecautions: Be cautious if patient has bleeding tendencies
+  primaryItem: {fileID: 11400000, guid: 18ca4983628371d4dbe9c0959e52afa3, type: 2}
+  proceduralKitRequirements: []
+  containsAllergens:
+  - {fileID: 11400000, guid: b7c56b6c15529184ab2ff0508fc43b85, type: 2}
+  allergicReactionEffect:
+    effectName: Anaphylaxis
+    clinicalDescription: Patient develops sudden shortness of breath and urticaria.
+    reputationPenalty: -10
+    burnoutIncrease: 5
+    isFatal: 1
+    reactionStageTemplate: {fileID: 0}
+  inappropriateUseEffect:
+    effectName: e.g., Anaphylaxis, Fluid Overload
+    clinicalDescription: e.g., Patient develops sudden shortness of breath and urticaria.
+    reputationPenalty: -10
+    burnoutIncrease: 5
+    isFatal: 0
+    reactionStageTemplate: {fileID: 0}
+  possibleAdverseEffects:
+  - effectName: GI Bleed
+    clinicalDescription: Aspirin worsens an active GI bleed
+    reputationPenalty: 0
+    burnoutIncrease: 0
+    isFatal: 0
+    reactionStageTemplate: {fileID: 0}
+  requiresPrimaryItem: 1
+  performDuration: 1.32
+  requiresPriorInterventions: []
+  safetyPreconditions: []
+  remainsActiveForSeconds: 600
+  maxSafeDosesInSystem: 3
+  overdoseEffect:
+    effectName: e.g., Anaphylaxis, Fluid Overload
+    clinicalDescription: e.g., Patient develops sudden shortness of breath and urticaria.
+    reputationPenalty: -10
+    burnoutIncrease: 5
+    isFatal: 0
+    reactionStageTemplate: {fileID: 0}
+  vitalModifiers:
+  - heartRateChange: 0
+    systolicBPChange: 0
+    diastolicBPChange: 0
+    oxygenSaturationChange: 0
+    respiratoryRateChange: 0
+    timeToPeakEffect: 0
+    durationOfEffect: 0

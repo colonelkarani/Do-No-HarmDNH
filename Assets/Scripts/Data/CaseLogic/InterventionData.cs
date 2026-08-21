@@ -42,6 +42,16 @@ public class InterventionData : ScriptableObject
     [Tooltip("How long this takes to perform, e.g. a counselling conversation or a minor procedure. 0 = instant.")]
     public float performDuration = 0f;
 
+[Header("Procedural Prerequisites")]
+[Tooltip("Interventions that MUST already have been administered to this patient before this one is available. " +
+         "E.g. IV Contrast requires IV Cannula Placement first.")]
+public List<InterventionData> requiresPriorInterventions = new List<InterventionData>();
+
+[Header("Lab Safety Preconditions")]
+[Tooltip("Lab values that should be checked before this is given. Missing entirely = blocked with a warning. " +
+         "Checked but out of range = allowed, but risks effectIfViolated firing (a real consequence, not a UI block).")]
+public List<LabSafetyPrecondition> safetyPreconditions = new List<LabSafetyPrecondition>();
+
     [Header("Interaction Timing")]
     [Tooltip("How many seconds after administration this drug still counts as 'in the patient's system' for DrugInteractionRule checks. " +
              "0 = instantaneous/procedural (e.g. a dressing) and is never considered 'in system' for interaction purposes.")]
@@ -91,4 +101,17 @@ public struct VitalModifier
     public float timeToPeakEffect;
     [Tooltip("How long does the effect last before wearing off? (0 = Permanent for this stage)")]
     public float durationOfEffect;
+}
+
+[System.Serializable]
+public class LabSafetyPrecondition
+{
+    public LabTestTemplate requiredTest;
+    public ComparisonType comparison;
+    public float thresholdValue;
+    [TextArea(1, 2)]
+    [Tooltip("Shown in the intervention list if this lab hasn't been checked yet, e.g. 'Check renal function first'.")]
+    public string warningIfMissing;
+    [Tooltip("Fires if given despite this value violating the threshold — e.g. Contrast-Induced Nephropathy.")]
+    public AdverseEffect effectIfViolated;
 }

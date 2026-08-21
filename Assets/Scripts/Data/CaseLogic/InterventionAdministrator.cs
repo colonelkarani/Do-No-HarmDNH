@@ -55,6 +55,11 @@ public static class InterventionAdministrator
             if (rule != null) { interactionHit = rule; break; }
         }
 
+
+    // NEW — re-check safety preconditions at the moment of administration, not just at menu-build time.
+    var precondCheck = SafetyPreconditionChecker.Check(intervention.safetyPreconditions, patient);
+    LabSafetyPrecondition violatedPrecond = precondCheck.violated.Count > 0 ? precondCheck.violated[0] : null;
+
         // --- 4. Where does this intervention belong? Checks reaction stage FIRST (if one
         //         is active), then current disease stage, then other disease stages. ---
         var stageLookup = FindStageIntervention(patient, vitalsController, intervention);
@@ -71,10 +76,12 @@ public static class InterventionAdministrator
                 fired = intervention.overdoseEffect;
             else if (interactionHit != null)
                 fired = interactionHit.interactionEffect;
+            else if (violatedPrecond != null)
+                fired = violatedPrecond.effectIfViolated;
             else if (stageLookup.foundInCurrentStage && stageLookup.rule.adverseTrigger == AdverseTrigger.Always)
                 fired = stageLookup.rule.specificEffectToTrigger;
             else if (stageLookup.foundInOtherStage &&
-                     (stageLookup.rule.adverseTrigger == AdverseTrigger.IfWrongStage || stageLookup.rule.adverseTrigger == AdverseTrigger.Always))
+                (stageLookup.rule.adverseTrigger == AdverseTrigger.IfWrongStage || stageLookup.rule.adverseTrigger == AdverseTrigger.Always))
                 fired = stageLookup.rule.specificEffectToTrigger;
             else if (!stageLookup.foundInCurrentStage && !stageLookup.foundInOtherStage)
                 fired = intervention.inappropriateUseEffect;

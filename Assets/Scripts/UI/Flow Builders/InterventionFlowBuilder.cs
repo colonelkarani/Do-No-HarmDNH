@@ -21,64 +21,62 @@ public static class InterventionFlowBuilder
         return new ListScreenRequest { Title = $"Interventions for {patient.name}", Options = options };
     }
 
-    private static ListScreenRequest BuildListRequest(
-        PatientController patient, PlayerInventory inventory,
-        InterventionDatabase interventionDb, DrugInteractionRuleDatabase interactionDb, UINavigator nav,
-        InterventionGroup group)
-    {
-        var matching = interventionDb.allInterventions
-            .FindAll(i => i != null && InterventionCategoryGroups.GetGroup(i.category) == group);
+private static ListScreenRequest BuildListRequest(
+    PatientController patient, PlayerInventory inventory,
+    InterventionDatabase interventionDb, DrugInteractionRuleDatabase interactionDb, UINavigator nav,
+    InterventionGroup group)
+{
+    var matching = interventionDb.allInterventions
+        .FindAll(i => i != null && InterventionCategoryGroups.GetGroup(i.category) == group);
 
-        var options = new List<ListOption>();
-        foreach (var intervention in matching)
+    var options = new List<ListOption>();
+    foreach (var intervention in matching)
+    {
+        InterventionData captured = intervention;
+
+        bool holdingItem = !captured.requiresPrimaryItem || inventory.items.Exists(s => s.data == captured.primaryItem);
+        var kitCheck = KitRequirementChecker.Check(captured.proceduralKitRequirements, inventory);
+
+        var missingPrereq = SafetyPreconditionChecker.FindMissingPriorIntervention(patient, captured.requiresPriorInterventions);
+        var precond = SafetyPreconditionChecker.Check(captured.safetyPreconditions, patient);
+
+        bool canProceed = holdingItem && kitCheck.canProceed && missingPrereq == null && precond.allChecked;
+
+        options.Add(new ListOption
         {
-            InterventionData captured = intervention;
-
-            if (captured.requiresPrimaryItem)
+            Label = BuildLabel(captured, holdingItem, kitCheck.canProceed, missingPrereq, precond),
+            Interactable = canProceed,
+            OnSelected = () =>
             {
-                bool holdingItem = inventory.items.Exists(s => s.data == captured.primaryItem);
-                var kitCheck = KitRequirementChecker.Check(captured.proceduralKitRequirements, inventory);
-                bool canProceed = holdingItem && kitCheck.canProceed;
-
-                options.Add(new ListOption
-                {
-                    Label = BuildLabel(captured, holdingItem, kitCheck.canProceed),
-                    Interactable = canProceed,
-                    OnSelected = () =>
-                    {
-                        InterventionProcessor.Instance.Perform(patient, captured, inventory, interactionDb);
-                        nav.CloseAll();
-                    }
-                });
+                InterventionProcessor.Instance.Perform(patient, captured, inventory, interactionDb);
+                nav.CloseAll();
             }
-            else
-            {
-                // Always available (Counselling, Administrative, Handoff, item-free Life Support) —
-                // still respects proceduralKitRequirements if the asset happens to define any.
-                var kitCheck = KitRequirementChecker.Check(captured.proceduralKitRequirements, inventory);
-                options.Add(new ListOption
-                {
-                    Label = kitCheck.canProceed ? captured.interventionName : $"{captured.interventionName} (missing kit)",
-                    Interactable = kitCheck.canProceed,
-                    OnSelected = () =>
-                    {
-                        InterventionProcessor.Instance.Perform(patient, captured, inventory, interactionDb);
-                        nav.CloseAll();
-                    }
-                });
-            }
-        }
-
-        if (options.Count == 0)
-            options.Add(new ListOption { Label = "Nothing available in this category.", Interactable = false });
-
-        return new ListScreenRequest { Title = InterventionCategoryGroups.DisplayName(group), Options = options };
+        });
     }
 
-    private static string BuildLabel(InterventionData intervention, bool holdingItem, bool kitOk)
+    if (options.Count == 0)
+        options.Add(new ListOption { Label = "Nothing available in this category.", Interactable = false });
+
+    return new ListScreenRequest { Title = InterventionCategoryGroups.DisplayName(group), Options = options };
+}
+
+private static string BuildLabel(
+    InterventionData intervention, bool holdingItem, bool kitOk,
+    InterventionData missingPrereq, SafetyPreconditionChecker.PrecondResult precond)
+{
+    if (!holdingItem) return $"{intervention.interventionName} (need {intervention.primaryItem?.itemName ?? "item"})";
+    if (!kitOk) return $"{intervention.interventionName} (missing kit)";
+    if (missingPrereq != null) return $"{intervention.interventionName} (requires {missingPrereq.interventionName} first)";
+    if (!precond.allChecked)
     {
-        if (!holdingItem) return $"{intervention.interventionName} (need {intervention.primaryItem?.itemName ?? "item"})";
-        if (!kitOk) return $"{intervention.interventionName} (missing kit)";
-        return intervention.interventionName;
+        string reason = !string.IsNullOrEmpty(precond.unchecked_[0].warningIfMissing)
+            ? precond.unchecked_[0].warningIfMissing
+            : $"check {precond.unchecked_[0].requiredTest?.testComponentName} first";
+        return $"{intervention.interventionName} ({reason})";
     }
+    if (!precond.allSafe)
+        return $"{intervention.interventionName} ⚠ ({precond.violated[0].requiredTest?.testComponentName} out of range)";
+
+    return intervention.interventionName;
+}
 }

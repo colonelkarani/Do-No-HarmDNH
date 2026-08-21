@@ -20,26 +20,27 @@ public static class ImagingFlowBuilder
         return new ListScreenRequest { Title = "Select Body Region", Options = options };
     }
 
-    public static ListScreenRequest BuildRequestRequest(PatientController patient, ImagingRequestDatabase db, ImagingModality modality, BodyRegion region)
+public static ListScreenRequest BuildRequestRequest(PatientController patient, ImagingRequestDatabase db, ImagingModality modality, BodyRegion region)
+{
+    var options = new List<ListOption>();
+    foreach (var request in db.allImagingRequests)
     {
-        var options = new List<ListOption>();
+        if (request == null || request.modality != modality || request.bodyRegion != region) continue;
 
-        foreach (var request in db.allImagingRequests)
+        bool alreadyOrdered = PlayerImagingResults.Instance != null &&
+            PlayerImagingResults.Instance.WasOrdered(patient, request);
+
+        bool prereqOk = SafetyPreconditionChecker.HasPriorIntervention(patient, request.requiresPriorIntervention);
+        string prereqTag = !prereqOk ? $" (administer {request.requiresPriorIntervention.interventionName} first)" : "";
+
+        ImagingRequestTemplate captured = request;
+        options.Add(new ListOption
         {
-            if (request == null || request.modality != modality || request.bodyRegion != region) continue;
-
-            bool alreadyOrdered = PlayerImagingResults.Instance != null &&
-                PlayerImagingResults.Instance.WasOrdered(patient, request);
-
-            ImagingRequestTemplate captured = request;
-            options.Add(new ListOption
-            {
-                Label = alreadyOrdered ? $"{request.requestName} (Ordered)" : request.requestName,
-                Interactable = !alreadyOrdered,
-                OnSelected = () => ImagingProcessor.Instance?.StartImaging(patient, captured)
-            });
-        }
-
-        return new ListScreenRequest { Title = $"{region} — Select Study", Options = options };
+            Label = alreadyOrdered ? $"{request.requestName} (Ordered)" : $"{request.requestName}{prereqTag}",
+            Interactable = !alreadyOrdered && prereqOk,
+            OnSelected = () => ImagingProcessor.Instance?.StartImaging(patient, captured)
+        });
     }
+    return new ListScreenRequest { Title = $"{region} — Select Study", Options = options };
+}
 }

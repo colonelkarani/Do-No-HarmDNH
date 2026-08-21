@@ -229,3 +229,5 @@ public enum TabletTab {Chart, History, Exam, Labs, Imaging, Bedside }
 
 // MedicalEnums.cs
 public enum MachineType { None, ECG, PortableUltrasound, CrashCart }
+
+public enum ComparisonType { LessThan, LessThanOrEqual, GreaterThan, GreaterThanOrEqual }
