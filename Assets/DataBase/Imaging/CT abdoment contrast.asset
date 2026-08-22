@@ -12,8 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 982fb013e6edc8249838f931f385f73b, type: 3}
   m_Name: CT abdoment contrast
   m_EditorClassIdentifier: Assembly-CSharp::ImagingRequestTemplate
-  requestName: Chest Roenterogram
-  modality: 0
-  bodyRegion: 0
+  requestName: CT Abdomen
+  modality: 1
+  bodyRegion: 1
   requiredKitItems: []
+  requiresPriorIntervention: {fileID: 11400000, guid: b4ca2ac18ad6cf24696ab5ee0d9ecc70, type: 2}
   processingDuration: 10

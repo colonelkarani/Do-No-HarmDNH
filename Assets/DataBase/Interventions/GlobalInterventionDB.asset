@@ -14,3 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InterventionDatabase
   allInterventions:
   - {fileID: 11400000, guid: cd58620df3b78714690b3477066a2144, type: 2}
+  - {fileID: 11400000, guid: 2e82e42cd56a09542be5c9c954f5c901, type: 2}
+  - {fileID: 11400000, guid: b4ca2ac18ad6cf24696ab5ee0d9ecc70, type: 2}

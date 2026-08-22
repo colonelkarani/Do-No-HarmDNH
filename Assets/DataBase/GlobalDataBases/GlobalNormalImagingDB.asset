@@ -25,3 +25,15 @@ MonoBehaviour:
       structures and overlying soft tissues are intact and unremarkable.Diaphragm:
       The diaphragmatic contours are normal. The costophrenic angles are sharp.IMPRESSION:Normal
       X-ray of the chest. No acute cardiopulmonary abnormality.'
+  - modality: 1
+    bodyRegion: 1
+    normalImages:
+    - {fileID: 21300000, guid: bcd1ed547e5b17c42b4b76e76f267627, type: 3}
+    normalReportText: 'EXAMINATION: CHEST, PA AND LATERALINDICATION: Screening /
+      Pre-operative evaluation.COMPARISON: None available.FINDINGS:Lungs: The lungs
+      are clear. No focal consolidation, pneumothorax, or pleural effusion is seen.Heart
+      and Mediastinum: The cardiomediastinal silhouette is normal in size and contour.
+      The mediastinal structures are midline.Bones and Soft Tissues: The imaged osseous
+      structures and overlying soft tissues are intact and unremarkable.Diaphragm:
+      The diaphragmatic contours are normal. The costophrenic angles are sharp.IMPRESSION:Normal
+      X-ray of the chest. No acute cardiopulmonary abnormality.'
