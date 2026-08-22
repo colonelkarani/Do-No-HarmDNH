@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1cb7dbcd66beb9b439f0c9b9c0ab84b4, type: 3}
-  m_Name: MI 1
+  m_Name: CAP
   m_EditorClassIdentifier: Assembly-CSharp::PatientCondition
-  conditionName: Case 002 - Pneumonia
+  conditionName: Case 002 - Community Acquired Pneumonia
   trueDiagnoses:
   - {fileID: 11400000, guid: c37fdad05ef1bd740a26de945ea7df6c, type: 2}
   caseSpecificDifferentials:

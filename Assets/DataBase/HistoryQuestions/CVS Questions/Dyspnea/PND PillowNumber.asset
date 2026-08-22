@@ -10,13 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b2e8fedc8a2520e4098c8a61fc90341d, type: 3}
-  m_Name: Leg Swelling
+  m_Name: PND PillowNumber
   m_EditorClassIdentifier: Assembly-CSharp::HistoryQuestionTemplate
-  questionId: Hx_CVS_LegSwelling
-  system: 0
-  questionText: Have you noticed any swelling in your feet or ankles?
-  defaultNegativeAnswer: 'No swelling in my legs or feet.
-
-'
-  parentQuestionRequirement: {fileID: 0}
-  requiresPositiveParentAnswer: 0
+  questionId: Hx_CVS_PNDPillowNumber
+  category: 0
+  applicableSystems: 0000000001000000
+  questionText: How many pillows do you use to sleep?
+  defaultNegativeAnswer: I use 1 pillow.
+  defaultNegativeChartNote: Uses 1 pillow to sleep
+  parentQuestionRequirement: {fileID: 11400000, guid: 25304940f3ff3244ab868389bf6d2df6, type: 2}
+  requiresPositiveParentAnswer: 1

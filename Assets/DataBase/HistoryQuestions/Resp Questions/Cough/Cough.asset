@@ -10,11 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b2e8fedc8a2520e4098c8a61fc90341d, type: 3}
-  m_Name: SOB
+  m_Name: Cough
   m_EditorClassIdentifier: Assembly-CSharp::HistoryQuestionTemplate
-  questionId: Hx_CVS_SOB
-  system: 0
-  questionText: Do you get short of breath when lying down flat or exert yourself?
-  defaultNegativeAnswer: No, my breathing is normal even when I lie down.
+  questionId: Hx_Resp_Cough
+  category: 0
+  applicableSystems: 0100000000000000
+  questionText: Have you been coughing?
+  defaultNegativeAnswer: No, I've not been coughing.
+  defaultNegativeChartNote: No cough
   parentQuestionRequirement: {fileID: 0}
   requiresPositiveParentAnswer: 0

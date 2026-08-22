@@ -10,13 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b2e8fedc8a2520e4098c8a61fc90341d, type: 3}
-  m_Name: Chest Pain
+  m_Name: Cough Trigger
   m_EditorClassIdentifier: Assembly-CSharp::HistoryQuestionTemplate
-  questionId: Hx_CVS_ChestPain
+  questionId: Hx_Resp_CoughTrigger
   category: 0
-  applicableSystems: 0000000001000000
-  questionText: Have you been experiencing any chest pain or tightness?
-  defaultNegativeAnswer: No, I haven't had any chest pain at all.
-  defaultNegativeChartNote: no chest pain
-  parentQuestionRequirement: {fileID: 0}
-  requiresPositiveParentAnswer: 0
+  applicableSystems: 0100000000000000
+  questionText: Did it begin suddenly after choking, eating, or inhaling something?
+  defaultNegativeAnswer: It does not follow choking.
+  defaultNegativeChartNote: No specific trigger for cough.
+  parentQuestionRequirement: {fileID: 11400000, guid: a13778ec58f286f42b96361f6b9189ee, type: 2}
+  requiresPositiveParentAnswer: 1

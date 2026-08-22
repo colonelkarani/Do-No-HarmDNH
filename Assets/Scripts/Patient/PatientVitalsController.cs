@@ -208,7 +208,7 @@ public class PatientVitalsController : MonoBehaviour
         patient.PlayStageEntryAnimation(template.entryAnimationTrigger);
 
     if (!string.IsNullOrEmpty(template.sustainedAnimationBool))
-        patient.SetStageSustainedAnimation(template.sustainedAnimationBool, true);
+        patient.SetStageSustainedAnimation(template.sustainedAnimationBool, true); 
 
     activeSustainedBool = template.sustainedAnimationBool;
 }

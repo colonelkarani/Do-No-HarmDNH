@@ -17,3 +17,5 @@ MonoBehaviour:
     condition: {fileID: 11400000, guid: 32c3745283e01f74f8852d1b4399c7f2, type: 2}
     compatibleModels:
     - {fileID: 260998114677413453, guid: 2773bab97c1ab24499dcfb5cc51e3297, type: 3}
+    - {fileID: 7447641608404177132, guid: 5d0c110275211a447b97ffd27a976697, type: 3}
+    - {fileID: 6720256000793544898, guid: 39eb43afbfbb1134ba0015ad65a6cda5, type: 3}
