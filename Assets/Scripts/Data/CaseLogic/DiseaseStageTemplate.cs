@@ -47,6 +47,16 @@ public class DiseaseStageTemplate : ScriptableObject
     [Header("Treatment")]
     [Tooltip("What treats, worsens, or has no effect on THIS stage of the disease - regardless of which patient is in it")]
     public List<StageIntervention> availableInterventions = new List<StageIntervention>();
+
+    [Header("Animation")]
+    [Tooltip("Animator TRIGGER fired once, the instant the patient enters this stage " +
+            "(e.g. 'Seize', 'Collapse', 'Flatline'). Leave empty for no one-shot entry animation.")]
+    public string entryAnimationTrigger;
+
+    [Tooltip("Animator BOOL set true for as long as the patient remains in this stage, and " +
+            "set false the moment they leave it (e.g. 'Wheezing', 'Unconscious', 'Shivering'). " +
+            "Leave empty for no sustained animation.")]
+    public string sustainedAnimationBool;
 }
 
 [System.Serializable]

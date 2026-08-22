@@ -154,6 +154,18 @@ private void OnDestroy()
             return true;}
         else return false;
     }
+
+    public void PlayStageEntryAnimation(string triggerName)
+{
+    if (anim == null || string.IsNullOrEmpty(triggerName)) return;
+    anim.SetTrigger(triggerName);
+}
+
+public void SetStageSustainedAnimation(string boolName, bool value)
+{
+    if (anim == null || string.IsNullOrEmpty(boolName)) return;
+    anim.SetBool(boolName, value);
+}
     // Input Action References
     private void EnableAction(InputActionReference actionRef)
     {

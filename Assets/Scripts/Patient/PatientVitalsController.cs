@@ -23,6 +23,8 @@ public class PatientVitalsController : MonoBehaviour
     private float stageTimer;
     private readonly List<ActiveVitalEffect> activeEffects = new List<ActiveVitalEffect>();
 
+    private string activeSustainedBool;
+
     private class ActiveVitalEffect
     {
         public VitalModifier modifier;
@@ -35,6 +37,15 @@ public class PatientVitalsController : MonoBehaviour
     {
         if (patient == null) patient = GetComponent<PatientController>();
     }
+
+    private void Start()
+{
+    // Covers the STARTING stage — AdvanceToStage never runs for the initial
+    // spawn (currentStageIndex is set directly by PatientController.InitializeStageIndex),
+    // so without this the first stage's animation would never fire.
+    ApplyStageAnimation(InReaction ? activeReactionTemplate : patient.CurrentStage?.template);
+}
+
 
     private void Update()
     {
@@ -126,6 +137,7 @@ public class PatientVitalsController : MonoBehaviour
         reactionTimer = 0f;
         activeEffects.Clear();
         diseaseTreatedDuringReaction = false;
+        ApplyStageAnimation(reactionTemplate);
     }
 
     /// Called by InterventionAdministrator whenever a DISEASE-targeted (not reaction-targeted)
@@ -139,6 +151,8 @@ public class PatientVitalsController : MonoBehaviour
     public void ResolveReaction(bool treatedSuccessfully)
     {
         if (!InReaction) return;
+    ApplyStageAnimation(null);
+
         activeReactionTemplate = null;
         reactionTimer = 0f;
         activeEffects.Clear();
@@ -170,6 +184,8 @@ public class PatientVitalsController : MonoBehaviour
         stageTimer = 0f;
         activeEffects.Clear();
 
+        ApplyStageAnimation(patient.condition.stages[index].template);
+
         if (patient.condition.stages[index].template.isFatalEndState)
             PatientDeathHandler.HandleDeath(patient);
     }
@@ -178,4 +194,22 @@ public class PatientVitalsController : MonoBehaviour
     {
         activeEffects.Add(new ActiveVitalEffect { modifier = modifier, startTime = Time.time });
     }
+
+    private void ApplyStageAnimation(DiseaseStageTemplate template)
+{
+    // Clear whichever sustained animation was previously running, unless the new
+    // stage happens to reuse the exact same bool (rare, but don't double-set it).
+    if (!string.IsNullOrEmpty(activeSustainedBool) && activeSustainedBool != template?.sustainedAnimationBool)
+        patient.SetStageSustainedAnimation(activeSustainedBool, false);
+
+    if (template == null) { activeSustainedBool = null; return; }
+
+    if (!string.IsNullOrEmpty(template.entryAnimationTrigger))
+        patient.PlayStageEntryAnimation(template.entryAnimationTrigger);
+
+    if (!string.IsNullOrEmpty(template.sustainedAnimationBool))
+        patient.SetStageSustainedAnimation(template.sustainedAnimationBool, true);
+
+    activeSustainedBool = template.sustainedAnimationBool;
+}
 }
