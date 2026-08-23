@@ -17,6 +17,6 @@ MonoBehaviour:
   applicableSystems: 0100000000000000
   questionText: How much blood was there?
   defaultNegativeAnswer: It was only a small streak.
-  defaultNegativeChartNote: Dry cough.
+  defaultNegativeChartNote: Small streaks of blood in cough.
   parentQuestionRequirement: {fileID: 11400000, guid: fbb097c4a362da541b278952a80f56c3, type: 2}
   requiresPositiveParentAnswer: 1

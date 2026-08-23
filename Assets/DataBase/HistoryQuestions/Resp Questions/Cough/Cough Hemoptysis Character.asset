@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b2e8fedc8a2520e4098c8a61fc90341d, type: 3}
   m_Name: Cough Hemoptysis Character
   m_EditorClassIdentifier: Assembly-CSharp::HistoryQuestionTemplate
-  questionId: Hx_Resp_CoughHemoptysis
+  questionId: Hx_Resp_CoughHemoptysisCharacter
   category: 0
   applicableSystems: 0100000000000000
-  questionText: How much blood was there?
-  defaultNegativeAnswer: It was only a small streak.
-  defaultNegativeChartNote: Dry cough.
+  questionText: Was the blood mixed with sputum or mostly blood?
+  defaultNegativeAnswer: It was mixed with sputum.
+  defaultNegativeChartNote: Blood mixed in sputum.
   parentQuestionRequirement: {fileID: 11400000, guid: fbb097c4a362da541b278952a80f56c3, type: 2}
   requiresPositiveParentAnswer: 1
