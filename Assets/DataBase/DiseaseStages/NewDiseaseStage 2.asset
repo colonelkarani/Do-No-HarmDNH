@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6ea1af15341cd0b4eb1a8d76deca48ad, type: 3}
-  m_Name: NewDiseaseStage 1
+  m_Name: NewDiseaseStage 2
   m_EditorClassIdentifier: Assembly-CSharp::DiseaseStageTemplate
   stageName: STEMI Stage 1
   isHealedEndState: 0
@@ -42,5 +42,3 @@ MonoBehaviour:
       burnoutIncrease: 0
       isFatal: 0
       reactionStageTemplate: {fileID: 0}
-  entryAnimationTrigger: 
-  sustainedAnimationBool: 

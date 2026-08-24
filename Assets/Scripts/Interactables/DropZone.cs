@@ -7,6 +7,7 @@ public class DropZone : MonoBehaviour, IInteractable
     [Tooltip("One entry per physical spot an item can be placed (e.g. each spot on a table).")]
     public List<DropZoneSlot> dropSlots = new List<DropZoneSlot>();
     public bool destroyItemWhenDropped = true;
+    public bool hasInfinitySlots = false;
 
     [Header("Disposal Filter")]
     [Tooltip("Only items with this disposal method can go here. Leave as None to accept anything selected.")]
@@ -34,7 +35,7 @@ public class DropZone : MonoBehaviour, IInteractable
         }
 
         DropZoneSlot freeSlot = dropSlots.Find(s => s.IsFree);
-        if (freeSlot == null)
+        if (freeSlot == null && !hasInfinitySlots)
         {
             WarningUI.Instance?.ShowWarning($"{name} is full.");
             return;

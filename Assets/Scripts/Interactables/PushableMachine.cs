@@ -15,6 +15,11 @@ public class PushableMachine : MonoBehaviour, IInteractable
     private Transform pusher;
     public HospitalStation DockedAtStation { get; private set; }
 
+    //Undock Cooldown
+    private HospitalStation lastUndockedStation;
+    private float undockCooldownUntil;
+    [SerializeField] private float undockCooldownDuration = 0.5f;
+
     private void Awake() => MachineRegistry.Register(this);
     private void OnDestroy() => MachineRegistry.Unregister(this);
 
@@ -25,8 +30,10 @@ public void Interact(PlayerController player)
         pusher = null;
         return;
     }
-    if (DockedAtStation != null)
+   if (DockedAtStation != null)
     {
+        lastUndockedStation = DockedAtStation;
+        undockCooldownUntil = Time.time + undockCooldownDuration;
         DockedAtStation = null;
         pusher = player.transform;
         return;
@@ -65,12 +72,17 @@ public void Interact(PlayerController player)
         Transform bestAnchor = null;
         float bestDistSqr = dockRadius * dockRadius;
 
+        bool inCooldown = Time.time < undockCooldownUntil;
+
         int stationsChecked = 0;
         int stationsWithMatchingAnchor = 0;
 
         foreach (var station in HospitalStation.AllStations)
         {
             stationsChecked++;
+
+            if (inCooldown && station == lastUndockedStation) continue; // <-- key line
+
             Transform anchor = station.GetDockAnchor(machineType);
             if (anchor == null) continue;
 
@@ -78,7 +90,7 @@ public void Interact(PlayerController player)
             bool alreadyOccupied = MachineRegistry.FindDockedAt(station, machineType) != null;
             float dist = Vector3.Distance(anchor.position, transform.position);
 
-            if (logDebug && Time.frameCount % 30 == 0) // throttle so it doesn't spam every frame
+            if (logDebug && Time.frameCount % 30 == 0)
                 Debug.Log($"[{machineName}] -> {station.name} anchor dist={dist:F2} (need <= {dockRadius}) occupied={alreadyOccupied}");
 
             if (alreadyOccupied) continue;

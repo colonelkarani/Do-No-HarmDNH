@@ -853,6 +853,7 @@ MonoBehaviour:
   - point: {fileID: 1822781180}
     occupant: {fileID: 0}
   destroyItemWhenDropped: 0
+  hasInfinitySlots: 0
   acceptedDisposalMethod: 0
 --- !u!65 &90640258
 BoxCollider:
@@ -1183,8 +1184,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f3f6fb8cf725c540898e17bfb566fdc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DropZone
-  dropSlots: []
+  dropSlots:
+  - point: {fileID: 471730000}
+    occupant: {fileID: 0}
   destroyItemWhenDropped: 1
+  hasInfinitySlots: 1
   acceptedDisposalMethod: 3
 --- !u!65 &187132712
 BoxCollider:
@@ -3898,6 +3902,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DropZone
   dropSlots: []
   destroyItemWhenDropped: 1
+  hasInfinitySlots: 0
   acceptedDisposalMethod: 6
 --- !u!54 &762842581
 Rigidbody:
@@ -4463,6 +4468,7 @@ MonoBehaviour:
   followSpeed: 6
   dockRadius: 1
   debugLogging: 1
+  undockCooldownDuration: 2
 --- !u!65 &843825351
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -10821,6 +10827,7 @@ MonoBehaviour:
   followSpeed: 6
   dockRadius: 1
   debugLogging: 1
+  undockCooldownDuration: 0.5
 --- !u!65 &1512591650
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -11133,8 +11140,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f3f6fb8cf725c540898e17bfb566fdc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DropZone
-  dropSlots: []
+  dropSlots:
+  - point: {fileID: 571881670}
+    occupant: {fileID: 0}
   destroyItemWhenDropped: 1
+  hasInfinitySlots: 0
   acceptedDisposalMethod: 5
 --- !u!1 &1601940845
 GameObject:
@@ -15904,13 +15914,17 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5662274392611885486, guid: 2773bab97c1ab24499dcfb5cc51e3297, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6251125852154724974, guid: 2773bab97c1ab24499dcfb5cc51e3297, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6251125852154724974, guid: 2773bab97c1ab24499dcfb5cc51e3297, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.68363
+      value: -0.89
       objectReference: {fileID: 0}
     - target: {fileID: 6251125852154724974, guid: 2773bab97c1ab24499dcfb5cc51e3297, type: 3}
       propertyPath: m_LocalPosition.z

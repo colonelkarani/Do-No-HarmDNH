@@ -60,3 +60,11 @@ MonoBehaviour:
         patientValue: 10
         isAbnormal: 1
     imagingResults: []
+  - template: {fileID: 11400000, guid: de27bada8c3278c48baf90113b00285d, type: 2}
+    historyClues: []
+    examinationClues: []
+    labResults: []
+    panelResults: []
+    bedsideNormalRangeKey: Random
+    authoredBedsideResults: []
+    imagingResults: []

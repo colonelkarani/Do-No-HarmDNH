@@ -32,8 +32,8 @@ MonoBehaviour:
   rrVariance: 1
   availableInterventions:
   - intervention: {fileID: 11400000, guid: cd58620df3b78714690b3477066a2144, type: 2}
-    outcome: 1
-    targetStageIndex: 0
+    outcome: 2
+    targetStageIndex: 1
     adverseTrigger: 0
     specificEffectToTrigger:
       effectName: 
@@ -42,3 +42,5 @@ MonoBehaviour:
       burnoutIncrease: 0
       isFatal: 0
       reactionStageTemplate: {fileID: 0}
+  entryAnimationTrigger: 
+  sustainedAnimationBool: 
