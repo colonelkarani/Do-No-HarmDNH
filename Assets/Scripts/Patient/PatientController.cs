@@ -94,17 +94,11 @@ private void OnDestroy()
     public void OrderToStation(HospitalStation hospitalStation, PlayerController player = null)
     {
         if (hospitalStation == null) { return; }
-        if (!hospitalStation.TryReserve(this))
-        {
-            Debug.Log($"{name}: {hospitalStation.name} is already occupied — staying put.");
-            return;
-        }
-        if (currentStation != null)
-        {
-            currentStation.Release(this);
-            currentStation = null;
-        }
-        if (player != null) assignedPlayer = player;   // remembered for scoring at arrival, not just this trip
+        if (!hospitalStation.TryReserve(this)) { /* unchanged */ return; }
+        if (currentStation != null) { currentStation.Release(this); currentStation = null; }
+
+        ClaimIfUnassigned(player);   // ← was: if (player != null) assignedPlayer = player;
+
         station = hospitalStation;
         agent.isStopped = false;
         agent.SetDestination(hospitalStation.TargetPosition);
@@ -126,6 +120,23 @@ private void OnDestroy()
         profile = newProfile;
         InitializeStageIndex();
     }
+
+    // First player to meaningfully interact with this patient becomes responsible for
+// them — "whoever picked up the chart first." Every patient instance tracks its own
+// owner independently; there's nothing global here, which is the actual requirement
+// for multiplayer, not just an implementation detail.
+public void ClaimIfUnassigned(PlayerController player)
+{
+    if (assignedPlayer == null && player != null)
+        assignedPlayer = player;
+}
+
+// Explicit handoff hook — e.g. a future "transfer care" action. Nothing calls this
+// yet, but it's the right seam to have in place before you need it.
+public void ReassignTo(PlayerController player)
+{
+    assignedPlayer = player;
+}
 
     private void InitializeStageIndex()
     {

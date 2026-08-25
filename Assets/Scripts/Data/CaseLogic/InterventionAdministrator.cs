@@ -15,6 +15,9 @@ public static class InterventionAdministrator
         PlayerInventory inventory,
         DrugInteractionRuleDatabase interactionDb)
     {
+        //Incase other players become malicious
+        var actingPlayer = inventory.GetComponent<PlayerController>();
+
         // --- 1. Kit / primary item checks ---
         var kitCheck = KitRequirementChecker.Check(intervention.proceduralKitRequirements, inventory);
         if (!kitCheck.canProceed)
@@ -125,7 +128,7 @@ public static class InterventionAdministrator
             if (fired.isFatal)
             {
                 int fatalIndex = patient.condition.stages.FindIndex(s => s.template.isFatalEndState);
-                if (fatalIndex >= 0) vitalsController.AdvanceToStage(fatalIndex, deathCause);
+                if (fatalIndex >= 0) vitalsController.AdvanceToStage(fatalIndex, deathCause, actingPlayer);
                 WarningUI.Instance?.ShowWarning($"Adverse reaction: {fired.effectName}");
                 return new AdministrationResult { succeeded = true, message = fired.clinicalDescription, triggeredAdverseEffect = fired };
             }
@@ -133,7 +136,7 @@ public static class InterventionAdministrator
 
         // --- 9. Apply the intervention's intended outcome (reaction-targeted or disease-targeted) ---
         if (stageLookup.foundInCurrentStage)
-            ApplyOutcome(patient, vitalsController, stageLookup.rule, stageLookup.isReactionStage);
+            ApplyOutcome(patient, vitalsController, stageLookup.rule, stageLookup.isReactionStage, actingPlayer);
 
         // --- 10. Consume kit items / primary item ---
         MarkKitItemsUsed(intervention, inventory, primarySlot);
@@ -184,7 +187,7 @@ public static class InterventionAdministrator
         return new StageInterventionLookup(); // not indicated anywhere
     }
 
-    private static void ApplyOutcome(PatientController patient, PatientVitalsController vitals, StageIntervention rule, bool isReactionStage)
+    private static void ApplyOutcome(PatientController patient, PatientVitalsController vitals, StageIntervention rule, bool isReactionStage, PlayerController actingPlayer)
     {
         if (isReactionStage)
         {
@@ -207,7 +210,7 @@ public static class InterventionAdministrator
                 break;
             case InterventionOutcome.WorsensCondition:
                 int target = rule.targetStageIndex >= 0 ? rule.targetStageIndex : patient.currentStageIndex + 1;
-                vitals.AdvanceToStage(target, DeathCause.WrongTreatment);
+                vitals.AdvanceToStage(target, DeathCause.WrongTreatment, actingPlayer);
                 break;
             case InterventionOutcome.ImprovesCondition:
                 int betterTarget = rule.targetStageIndex >= 0 ? rule.targetStageIndex : Mathf.Max(0, patient.currentStageIndex - 1);

@@ -23,13 +23,10 @@ public class PatientInteract : MonoBehaviour, IInteractable
     public void Interact(PlayerController player)
     {
         if (patientController == null) return;
+        patientController.ClaimIfUnassigned(player);   // ← added
 
         var uiManager = player.GetComponentInChildren<UIManager>();
-        if (uiManager == null)
-        {
-            Debug.LogError($"{player.name}: no UIManager found — can't open patient actions.");
-            return;
-        }
+        if (uiManager == null) { Debug.LogError($"{player.name}: no UIManager found — can't open patient actions."); return; }
 
         uiManager.OpenPatientActions(patientController, player);
         player.GetComponentInChildren<TabletViewer>()?.SetTarget(patientController);

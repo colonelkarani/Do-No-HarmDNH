@@ -2,26 +2,26 @@ using UnityEngine;
 
 public static class PatientDeathHandler
 {
-    public static void HandleDeath(PatientController patient, DeathCause cause = DeathCause.NaturalProgression)
+    public static void HandleDeath(PatientController patient, DeathCause cause = DeathCause.NaturalProgression, PlayerController actingPlayer = null)
     {
         Debug.Log($"[Death] {patient.name} has died. Cause: {cause}");
 
-        var player = patient.AssignedPlayer;
-        if (player != null)
+        // Traceable cause → the player who directly caused it. Untraceable (natural
+        // progression, untreated reaction) → whoever's responsible for this patient's care.
+        var responsibleParty = actingPlayer != null ? actingPlayer : patient.AssignedPlayer;
+
+        if (responsibleParty != null)
         {
-            player.GetComponent<PlayerStats>()?.ApplyDeathPenalty(cause);
-            player.GetComponent<PlayerDiagnosisLogic>()?.Clear();
+            responsibleParty.GetComponent<PlayerStats>()?.ApplyDeathPenalty(cause);
+            responsibleParty.GetComponent<PlayerDiagnosisLogic>()?.Clear();
             WarningUI.Instance?.ShowWarning($"{patient.name} has died. ({DescribeCause(cause)})");
         }
         else
         {
-            Debug.LogWarning($"{patient.name} died with no assigned player — skipping malpractice scoring.");
+            Debug.LogWarning($"{patient.name} died with no attributable player — skipping malpractice scoring.");
         }
 
         CaseOutcomeHandler.CloseCase(patient);
-
-        // Delayed so the stage's entryAnimationTrigger (e.g. "Flatline") has time to play
-        // before the GameObject disappears — see the earlier animation-hook fix.
         Object.Destroy(patient.gameObject, 5f);
     }
 

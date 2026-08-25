@@ -4204,6 +4204,7 @@ MonoBehaviour:
   caseDatabase: {fileID: 11400000, guid: 36036db2fd95beb4db60419c7de26afc, type: 2}
   avoidDuplicateActiveCases: 0
   initialStationType: 0
+  isDebugMode: 0
 --- !u!4 &813428260
 Transform:
   m_ObjectHideFlags: 0
@@ -16934,6 +16935,18 @@ PrefabInstance:
     - target: {fileID: 6075905935541394848, guid: 73f142f522ca4f640a2f3a5eb8e88a7a, type: 3}
       propertyPath: m_Name
       value: Cholestrol meter
+      objectReference: {fileID: 0}
+    - target: {fileID: 6852830384834578202, guid: 73f142f522ca4f640a2f3a5eb8e88a7a, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.2761773
+      objectReference: {fileID: 0}
+    - target: {fileID: 6852830384834578202, guid: 73f142f522ca4f640a2f3a5eb8e88a7a, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.1014878
+      objectReference: {fileID: 0}
+    - target: {fileID: 6852830384834578202, guid: 73f142f522ca4f640a2f3a5eb8e88a7a, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.6414236
       objectReference: {fileID: 0}
     - target: {fileID: 6852830384834578202, guid: 73f142f522ca4f640a2f3a5eb8e88a7a, type: 3}
       propertyPath: m_LocalPosition.x

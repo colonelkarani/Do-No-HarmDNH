@@ -21,6 +21,9 @@ public class PatientSpawner : MonoBehaviour
     [Tooltip("Every newly spawned patient is auto-sent to the first free station of this type.")]
     [SerializeField] private StationType initialStationType = StationType.WaitingRoom;
 
+    [Header("Debugging Mode")]
+    public bool isDebugMode = true;
+
     private readonly List<PatientCondition> activeConditions = new List<PatientCondition>();
 
     private void OnEnable() => CaseOutcomeHandler.OnCaseClosed += HandleCaseClosed;
@@ -44,20 +47,20 @@ public class PatientSpawner : MonoBehaviour
         CaseDefinition chosen = PickCase();
         if (chosen == null)
         {
-            Debug.LogWarning("[PatientSpawner] No available case to spawn right now — skipping this cycle.");
+            if(isDebugMode)Debug.LogWarning("[PatientSpawner] No available case to spawn right now — skipping this cycle.");
             return;
         }
 
         HospitalStation targetStation = FindFreeStation(initialStationType);
         if (targetStation == null)
         {
-            Debug.LogWarning($"[PatientSpawner] No free {initialStationType} station — skipping this cycle.");
+            if(isDebugMode)Debug.LogWarning($"[PatientSpawner] No free {initialStationType} station — skipping this cycle.");
             return;
         }
 
         if (chosen.compatibleModels == null || chosen.compatibleModels.Count == 0)
         {
-            Debug.LogError($"[PatientSpawner] '{chosen.condition?.conditionName}' has no compatible models assigned.");
+            if(isDebugMode)Debug.LogError($"[PatientSpawner] '{chosen.condition?.conditionName}' has no compatible models assigned.");
             return;
         }
 
@@ -67,7 +70,7 @@ public class PatientSpawner : MonoBehaviour
         var patient = instance.GetComponent<PatientController>();
         if (patient == null)
         {
-            Debug.LogError($"[PatientSpawner] Model prefab '{modelPrefab.name}' has no PatientController.");
+            if(isDebugMode)Debug.LogError($"[PatientSpawner] Model prefab '{modelPrefab.name}' has no PatientController.");
             Destroy(instance);
             return;
         }

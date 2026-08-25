@@ -174,7 +174,7 @@ public class PatientVitalsController : MonoBehaviour
         diseaseTreatedDuringReaction = false;
     }
 
-    public void AdvanceToStage(int index, DeathCause deathCause = DeathCause.NaturalProgression)
+    public void AdvanceToStage(int index, DeathCause deathCause = DeathCause.NaturalProgression, PlayerController actingPlayer =null)
     {
         if (patient.condition == null) return;
         index = Mathf.Clamp(index, 0, patient.condition.stages.Count - 1);
@@ -185,7 +185,7 @@ public class PatientVitalsController : MonoBehaviour
         ApplyStageAnimation(patient.condition.stages[index].template);
 
         if (patient.condition.stages[index].template.isFatalEndState)
-            PatientDeathHandler.HandleDeath(patient, deathCause);
+            PatientDeathHandler.HandleDeath(patient, deathCause,actingPlayer);
     }
 
     public void ApplyVitalModifier(VitalModifier modifier)
