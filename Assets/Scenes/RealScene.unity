@@ -15689,6 +15689,18 @@ PrefabInstance:
       value: glucometer
       objectReference: {fileID: 0}
     - target: {fileID: 3150609314845107926, guid: 3e033bddb32e6794c96256c0f54a8aa2, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.2761773
+      objectReference: {fileID: 0}
+    - target: {fileID: 3150609314845107926, guid: 3e033bddb32e6794c96256c0f54a8aa2, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.1014878
+      objectReference: {fileID: 0}
+    - target: {fileID: 3150609314845107926, guid: 3e033bddb32e6794c96256c0f54a8aa2, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.6414236
+      objectReference: {fileID: 0}
+    - target: {fileID: 3150609314845107926, guid: 3e033bddb32e6794c96256c0f54a8aa2, type: 3}
       propertyPath: m_LocalPosition.x
       value: 6.3935795
       objectReference: {fileID: 0}
