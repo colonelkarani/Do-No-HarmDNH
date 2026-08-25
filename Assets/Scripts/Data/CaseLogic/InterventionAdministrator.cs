@@ -68,16 +68,30 @@ public static class InterventionAdministrator
         //         targeting an active reaction — you can't have an adverse reaction to
         //         the drug that's treating your adverse reaction in this model) ---
         AdverseEffect fired = null;
+        DeathCause deathCause = DeathCause.WrongTreatment;
+
         if (!stageLookup.isReactionStage)
         {
             if (isAllergic)
+            {
                 fired = intervention.allergicReactionEffect;
+                deathCause = DeathCause.AllergicReaction;
+            }
             else if (isOverdose)
+            {
                 fired = intervention.overdoseEffect;
+                deathCause = DeathCause.Overdose;
+            }
             else if (interactionHit != null)
+            {
                 fired = interactionHit.interactionEffect;
+                deathCause = DeathCause.DrugInteraction;
+            }
             else if (violatedPrecond != null)
+            {
                 fired = violatedPrecond.effectIfViolated;
+                deathCause = DeathCause.MissedSafetyPrecondition;
+            }
             else if (stageLookup.foundInCurrentStage && stageLookup.rule.adverseTrigger == AdverseTrigger.Always)
                 fired = stageLookup.rule.specificEffectToTrigger;
             else if (stageLookup.foundInOtherStage &&
@@ -108,10 +122,10 @@ public static class InterventionAdministrator
                 return new AdministrationResult { succeeded = true, message = fired.clinicalDescription, triggeredAdverseEffect = fired };
             }
 
-            if (fired.isFatal) // no reaction window authored — instant, catastrophic
+            if (fired.isFatal)
             {
                 int fatalIndex = patient.condition.stages.FindIndex(s => s.template.isFatalEndState);
-                if (fatalIndex >= 0) vitalsController.AdvanceToStage(fatalIndex);
+                if (fatalIndex >= 0) vitalsController.AdvanceToStage(fatalIndex, deathCause);
                 WarningUI.Instance?.ShowWarning($"Adverse reaction: {fired.effectName}");
                 return new AdministrationResult { succeeded = true, message = fired.clinicalDescription, triggeredAdverseEffect = fired };
             }
@@ -193,7 +207,7 @@ public static class InterventionAdministrator
                 break;
             case InterventionOutcome.WorsensCondition:
                 int target = rule.targetStageIndex >= 0 ? rule.targetStageIndex : patient.currentStageIndex + 1;
-                vitals.AdvanceToStage(target);
+                vitals.AdvanceToStage(target, DeathCause.WrongTreatment);
                 break;
             case InterventionOutcome.ImprovesCondition:
                 int betterTarget = rule.targetStageIndex >= 0 ? rule.targetStageIndex : Mathf.Max(0, patient.currentStageIndex - 1);

@@ -124,8 +124,9 @@ public class PatientVitalsController : MonoBehaviour
 
         if (!escalate) return;
 
+        // CheckReactionProgression — reaction's own timer ran out, nobody treated it in time.
         if (t.isFatalEndState)
-            PatientDeathHandler.HandleDeath(patient);
+            PatientDeathHandler.HandleDeath(patient, DeathCause.UntreatedReaction);
         else
             ResolveReaction(treatedSuccessfully: false); // ran its course untreated
     }
@@ -167,16 +168,13 @@ public class PatientVitalsController : MonoBehaviour
             // one-stage setback from the ordeal.
             AdvanceToStage(Mathf.Max(0, patient.currentStageIndex - 1));
         }
-        else
-        {
-            // Reaction ran its course untreated AND the disease was ignored — real neglect.
-            AdvanceToStage(patient.currentStageIndex + 1);
-        }
+       else
+            AdvanceToStage(patient.currentStageIndex + 1, DeathCause.UntreatedReaction);
 
         diseaseTreatedDuringReaction = false;
     }
 
-    public void AdvanceToStage(int index)
+    public void AdvanceToStage(int index, DeathCause deathCause = DeathCause.NaturalProgression)
     {
         if (patient.condition == null) return;
         index = Mathf.Clamp(index, 0, patient.condition.stages.Count - 1);
@@ -187,7 +185,7 @@ public class PatientVitalsController : MonoBehaviour
         ApplyStageAnimation(patient.condition.stages[index].template);
 
         if (patient.condition.stages[index].template.isFatalEndState)
-            PatientDeathHandler.HandleDeath(patient);
+            PatientDeathHandler.HandleDeath(patient, deathCause);
     }
 
     public void ApplyVitalModifier(VitalModifier modifier)

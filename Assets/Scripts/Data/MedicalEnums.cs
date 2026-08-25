@@ -231,3 +231,14 @@ public enum TabletTab {Chart, History, Exam, Labs, Imaging, Bedside }
 public enum MachineType { None, ECG, PortableUltrasound, CrashCart }
 
 public enum ComparisonType { LessThan, LessThanOrEqual, GreaterThan, GreaterThanOrEqual }
+
+public enum DeathCause
+{
+    NaturalProgression,       // disease ran its course untreated — case was hard, or player was slow, but no direct error
+    WrongTreatment,           // intervention actively worsened the condition, or was given for the wrong stage/indication
+    AllergicReaction,         // known allergy, on the chart, administered anyway
+    Overdose,                 // repeat dosing exceeded the safe threshold
+    DrugInteraction,          // two interacting drugs given together
+    MissedSafetyPrecondition, // e.g. contrast given without checking renal function, and it was out of range
+    UntreatedReaction         // an adverse reaction (of any origin) was left untreated until its own timer killed the patient
+}
