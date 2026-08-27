@@ -1,66 +1,49 @@
-using System.Collections;
 using UnityEngine;
 using UnityEngine.Animations.Rigging;
+using System.Collections;
 
-public class WorldItem : MonoBehaviour, IInteractable
+public class WorldItem : MonoBehaviour, IInteractable, IServiceConsumer
 {
     [Header("Item Info")]
-    public ItemData itemData; // Drag your ScriptableObject here
-
-    // [Header("IK Settings (Same as your old RedSphere script)")]
-    // [SerializeField] private TwoBoneIKConstraint armConstraint; 
-    // [SerializeField] private Transform handIKTarget;           
-    // [SerializeField] private Transform handIKHint; 
-    // [SerializeField] private Transform shoulderBone; 
-    // [SerializeField] private Transform pocketAnchor;           
-
+    public ItemData itemData;
     [Header("Animation & Timings")]
-    [SerializeField] private float reachDuration = 0.5f;   
+    [SerializeField] private float reachDuration = 0.5f;
     [SerializeField] private float toPocketSpeed = 2.5f;
-    [SerializeField] private float blendSpeed = 4f;        
-    // [SerializeField] private float elbowOutwardOffset = 0.3f;
-
-
+    [SerializeField] private float blendSpeed = 4f;
     private bool isBeingPickedUp = false;
 
-public void Interact(PlayerController player)
-{
-    if (isBeingPickedUp) return;
+    private IWarningPresenter _warnings;
+    public void Inject(IGameServices services) => _warnings = services.Warnings;
 
-    var rig = player.GetComponent<PlayerIKDrop>();
-    var inventory = player.GetComponent<PlayerInventory>();
-    if (rig == null || inventory == null) return;
-
-    if (inventory.IsFull)
+    public void Interact(PlayerController player)
     {
-        WarningUI.Instance.ShowWarning("Hands are full! Drop something first.");
-        return;
+        if (isBeingPickedUp) return;
+        var rig = player.GetComponent<PlayerIKDrop>();
+        var inventory = player.GetComponent<PlayerInventory>();
+        if (rig == null || inventory == null) return;
+        if (inventory.IsFull)
+        {
+            _warnings?.ShowWarning("Hands are full! Drop something first.");
+            return;
+        }
+        var occupantTag = GetComponent<DropZoneSlotOccupant>();
+        if (occupantTag != null)
+        {
+            occupantTag.zone.ReleaseSlot(occupantTag.slot);
+            Destroy(occupantTag);
+        }
+        StartCoroutine(PickupSequence(player, rig, inventory));
     }
-
-    var occupantTag = GetComponent<DropZoneSlotOccupant>();
-    if (occupantTag != null)
-    {
-        occupantTag.zone.ReleaseSlot(occupantTag.slot);
-        Destroy(occupantTag);
-    }
-
-    StartCoroutine(PickupSequence(player, rig, inventory));
-}
 
     private IEnumerator PickupSequence(PlayerController player, PlayerIKDrop rig, PlayerInventory inventory)
     {
-        var playerAnimator = player.GetComponent<Animator>(); 
-        playerAnimator = player.GetComponent<Animator>();
+        var playerAnimator = player.GetComponent<Animator>();
         isBeingPickedUp = true;
-
-        // 1. Instantly update targets to the object side before blending
         rig.HandIKTarget.position = transform.position;
         rig.UpdateHintPosition();
-
         if (playerAnimator != null) playerAnimator.SetTrigger("Grab");
         yield return new WaitForSeconds(reachDuration);
 
-        // 2. Blend IK weight to 1
         float blendTime = 0;
         while (blendTime < 1f)
         {
@@ -70,11 +53,9 @@ public void Interact(PlayerController player)
             yield return null;
         }
 
-        // 3. Parent object to hand target
         transform.SetParent(rig.HandIKTarget);
-        transform.localPosition = Vector3.zero; 
+        transform.localPosition = Vector3.zero;
 
-        // 4. Drag hand back to pocket
         float trackTime = 0;
         Vector3 reachedItemPos = rig.HandIKTarget.position;
         while (trackTime < 1f)
@@ -87,11 +68,6 @@ public void Interact(PlayerController player)
 
         isBeingPickedUp = false;
 
-
-        // ==========================================
-        // 5. THE ONLY PART THAT CHANGED:
-        // Instead of Destroy(gameObject), we store it!
-        // ==========================================
         if (itemData != null)
         {
             inventory.StoreItem(itemData, this.gameObject);
@@ -103,7 +79,6 @@ public void Interact(PlayerController player)
             inventory.StoreItem(fallback, this.gameObject);
         }
 
-        // 6. Blend IK out
         blendTime = 0;
         while (blendTime < 1f)
         {
@@ -111,10 +86,7 @@ public void Interact(PlayerController player)
             rig.ArmConstraint.weight = Mathf.Lerp(1f, 0f, blendTime);
             yield return null;
         }
-
-        
     }
-
 
     public string GetInteractPrompt(PlayerController player)
     {

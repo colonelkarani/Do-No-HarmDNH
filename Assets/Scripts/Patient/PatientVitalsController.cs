@@ -2,28 +2,31 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(PatientController))]
-public class PatientVitalsController : MonoBehaviour
+public class PatientVitalsController : MonoBehaviour, IServiceConsumer
 {
     [SerializeField] private PatientController patient;
-
     public int HeartRate { get; private set; }
     public int SystolicBP { get; private set; }
     public int DiastolicBP { get; private set; }
     public float OxygenSaturation { get; private set; }
     public float Temperature { get; private set; }
     public int RespiratoryRate { get; private set; }
-
     public bool InReaction => activeReactionTemplate != null;
     public DiseaseStageTemplate ActiveReactionTemplate => activeReactionTemplate;
 
     private DiseaseStageTemplate activeReactionTemplate;
     private float reactionTimer;
     private bool diseaseTreatedDuringReaction;
-
     private float stageTimer;
     private readonly List<ActiveVitalEffect> activeEffects = new List<ActiveVitalEffect>();
-
     private string activeSustainedBool;
+
+    // Was a static PatientDeathHandler.HandleDeath(...) call - PatientVitalsController
+    // lives on the patient prefab, which PatientSpawner already runs through
+    // GameBootstrapper.InjectInto() right after Instantiate(), so this gets
+    // wired automatically with no extra spawner changes needed.
+    private IPatientDeathHandler _deathHandler;
+    public void Inject(IGameServices services) => _deathHandler = services.DeathHandler;
 
     private class ActiveVitalEffect
     {
@@ -39,25 +42,18 @@ public class PatientVitalsController : MonoBehaviour
     }
 
     private void Start()
-{
-    // Covers the STARTING stage — AdvanceToStage never runs for the initial
-    // spawn (currentStageIndex is set directly by PatientController.InitializeStageIndex),
-    // so without this the first stage's animation would never fire.
-    ApplyStageAnimation(InReaction ? activeReactionTemplate : patient.CurrentStage?.template);
-}
-
+    {
+        ApplyStageAnimation(InReaction ? activeReactionTemplate : patient.CurrentStage?.template);
+    }
 
     private void Update()
     {
         DiseaseStageTemplate template = InReaction ? activeReactionTemplate : patient.CurrentStage?.template;
         if (template == null) return;
-
         if (InReaction) reactionTimer += Time.deltaTime;
-        else stageTimer += Time.deltaTime; // disease clock pauses while a reaction is being dealt with
-
+        else stageTimer += Time.deltaTime;
         activeEffects.RemoveAll(e => e.IsExpired);
         RecomputeVitals(template);
-
         if (InReaction) CheckReactionProgression(template);
         else CheckStageProgression(template);
     }
@@ -66,7 +62,6 @@ public class PatientVitalsController : MonoBehaviour
     {
         int hr = t.heartRate, sbp = t.systolicBP, dbp = t.diastolicBP, rr = t.respiratoryRate;
         float spo2 = t.oxygenSaturation, temp = t.temperature;
-
         foreach (var e in activeEffects)
         {
             float progress = Mathf.Clamp01(
@@ -78,7 +73,6 @@ public class PatientVitalsController : MonoBehaviour
             spo2 += e.modifier.oxygenSaturationChange * progress;
             rr += Mathf.RoundToInt(e.modifier.respiratoryRateChange * progress);
         }
-
         HeartRate = hr + Random.Range(-t.heartRateVariance, t.heartRateVariance + 1);
         SystolicBP = sbp + Random.Range(-t.bpVariance, t.bpVariance + 1);
         DiastolicBP = dbp + Random.Range(-t.bpVariance, t.bpVariance + 1);
@@ -90,12 +84,10 @@ public class PatientVitalsController : MonoBehaviour
     private void CheckStageProgression(DiseaseStageTemplate t)
     {
         if (t.isHealedEndState || t.isFatalEndState) return;
-
         bool timeUp = stageTimer >= t.durationInSeconds;
         bool vitalHit =
             (t.triggerHeartRateThreshold >= 0 && HeartRate >= t.triggerHeartRateThreshold) ||
             (t.triggerSystolicBPThreshold >= 0 && SystolicBP >= t.triggerSystolicBPThreshold);
-
         bool advance = t.progressionType switch
         {
             StageProgressionType.TimeOnly => timeUp,
@@ -103,7 +95,6 @@ public class PatientVitalsController : MonoBehaviour
             StageProgressionType.TimeOrVitalThreshold => timeUp || vitalHit,
             _ => false
         };
-
         if (advance) AdvanceToStage(patient.currentStageIndex + 1);
     }
 
@@ -113,7 +104,6 @@ public class PatientVitalsController : MonoBehaviour
         bool vitalHit =
             (t.triggerHeartRateThreshold >= 0 && HeartRate >= t.triggerHeartRateThreshold) ||
             (t.triggerSystolicBPThreshold >= 0 && SystolicBP >= t.triggerSystolicBPThreshold);
-
         bool escalate = t.progressionType switch
         {
             StageProgressionType.TimeOnly => timeUp,
@@ -121,14 +111,11 @@ public class PatientVitalsController : MonoBehaviour
             StageProgressionType.TimeOrVitalThreshold => timeUp || vitalHit,
             _ => false
         };
-
         if (!escalate) return;
-
-        // CheckReactionProgression — reaction's own timer ran out, nobody treated it in time.
         if (t.isFatalEndState)
-            PatientDeathHandler.HandleDeath(patient, DeathCause.UntreatedReaction);
+            _deathHandler.HandleDeath(patient, DeathCause.UntreatedReaction);
         else
-            ResolveReaction(treatedSuccessfully: false); // ran its course untreated
+            ResolveReaction(treatedSuccessfully: false);
     }
 
     public void TriggerReaction(DiseaseStageTemplate reactionTemplate)
@@ -141,9 +128,6 @@ public class PatientVitalsController : MonoBehaviour
         ApplyStageAnimation(reactionTemplate);
     }
 
-    /// Called by InterventionAdministrator whenever a DISEASE-targeted (not reaction-targeted)
-    /// intervention is successfully applied while a reaction is in progress. Suppresses the
-    /// automatic setback/neglect adjustment below, since the player's own outcome already applied.
     public void NotifyDiseaseTreated()
     {
         diseaseTreatedDuringReaction = true;
@@ -152,40 +136,32 @@ public class PatientVitalsController : MonoBehaviour
     public void ResolveReaction(bool treatedSuccessfully)
     {
         if (!InReaction) return;
-    ApplyStageAnimation(null);
-
+        ApplyStageAnimation(null);
         activeReactionTemplate = null;
         reactionTimer = 0f;
         activeEffects.Clear();
-
         if (diseaseTreatedDuringReaction)
         {
-            // Disease outcome already applied live during the reaction — leave it as-is.
         }
         else if (treatedSuccessfully)
         {
-            // Reaction was handled, but the underlying disease was never addressed —
-            // one-stage setback from the ordeal.
             AdvanceToStage(Mathf.Max(0, patient.currentStageIndex - 1));
         }
-       else
+        else
             AdvanceToStage(patient.currentStageIndex + 1, DeathCause.UntreatedReaction);
-
         diseaseTreatedDuringReaction = false;
     }
 
-    public void AdvanceToStage(int index, DeathCause deathCause = DeathCause.NaturalProgression, PlayerController actingPlayer =null)
+    public void AdvanceToStage(int index, DeathCause deathCause = DeathCause.NaturalProgression, PlayerController actingPlayer = null)
     {
         if (patient.condition == null) return;
         index = Mathf.Clamp(index, 0, patient.condition.stages.Count - 1);
         patient.currentStageIndex = index;
         stageTimer = 0f;
         activeEffects.Clear();
-
         ApplyStageAnimation(patient.condition.stages[index].template);
-
         if (patient.condition.stages[index].template.isFatalEndState)
-            PatientDeathHandler.HandleDeath(patient, deathCause,actingPlayer);
+            _deathHandler.HandleDeath(patient, deathCause, actingPlayer);
     }
 
     public void ApplyVitalModifier(VitalModifier modifier)
@@ -194,20 +170,14 @@ public class PatientVitalsController : MonoBehaviour
     }
 
     private void ApplyStageAnimation(DiseaseStageTemplate template)
-{
-    // Clear whichever sustained animation was previously running, unless the new
-    // stage happens to reuse the exact same bool (rare, but don't double-set it).
-    if (!string.IsNullOrEmpty(activeSustainedBool) && activeSustainedBool != template?.sustainedAnimationBool)
-        patient.SetStageSustainedAnimation(activeSustainedBool, false);
-
-    if (template == null) { activeSustainedBool = null; return; }
-
-    if (!string.IsNullOrEmpty(template.entryAnimationTrigger))
-        patient.PlayStageEntryAnimation(template.entryAnimationTrigger);
-
-    if (!string.IsNullOrEmpty(template.sustainedAnimationBool))
-        patient.SetStageSustainedAnimation(template.sustainedAnimationBool, true); 
-
-    activeSustainedBool = template.sustainedAnimationBool;
-}
+    {
+        if (!string.IsNullOrEmpty(activeSustainedBool) && activeSustainedBool != template?.sustainedAnimationBool)
+            patient.SetStageSustainedAnimation(activeSustainedBool, false);
+        if (template == null) { activeSustainedBool = null; return; }
+        if (!string.IsNullOrEmpty(template.entryAnimationTrigger))
+            patient.PlayStageEntryAnimation(template.entryAnimationTrigger);
+        if (!string.IsNullOrEmpty(template.sustainedAnimationBool))
+            patient.SetStageSustainedAnimation(template.sustainedAnimationBool, true);
+        activeSustainedBool = template.sustainedAnimationBool;
+    }
 }

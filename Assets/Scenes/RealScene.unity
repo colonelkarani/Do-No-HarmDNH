@@ -119,6 +119,51 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &15870372
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 15870374}
+  - component: {fileID: 15870373}
+  m_Layer: 0
+  m_Name: _GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &15870373
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 15870372}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1fcd70d17028663489cbad76f9506783, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameplayInputLock
+  cameraInputController: {fileID: 1448852034}
+--- !u!4 &15870374
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 15870372}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 6.39067, y: 0.68137, z: -3.42359}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &32057760
 GameObject:
   m_ObjectHideFlags: 0
@@ -3533,6 +3578,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 673194281}
+  - component: {fileID: 673194282}
   m_Layer: 5
   m_Name: ProcessIndicator
   m_TagString: Untagged
@@ -3561,6 +3607,22 @@ RectTransform:
   m_AnchoredPosition: {x: -186.207, y: -69.416}
   m_SizeDelta: {x: 372.415, y: 138.831}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &673194282
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 673194280}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4207aef43904dbc4598e079d329156bc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProcessingIndicatorUI
+  indicatorRoot: {fileID: 673194280}
+  spinnerIcon: {fileID: 1476598614}
+  processingText: {fileID: 426342560}
+  spinSpeed: 180
 --- !u!1 &699128080
 GameObject:
   m_ObjectHideFlags: 0
@@ -7516,12 +7578,7 @@ PrefabInstance:
       objectReference: {fileID: 9100000, guid: cedc5f2c426f01e4e8800d373b6fc24d, type: 2}
     - target: {fileID: 5866666021909216657, guid: eda24019789a4bc41bb89dfda9dc2952, type: 3}
       propertyPath: m_WarningMessage
-      value: "\nBinding warning: Some generic clip(s) animate transforms that are
-        already bound by a Humanoid avatar. These transforms can only be changed
-        by Humanoid clips.\n\tTransform 'mixamorig:LeftArm'\n\tTransform 'mixamorig:LeftForeArm'\n\tTransform
-        'mixamorig:LeftHand'\n\tTransform 'mixamorig:LeftArm'\n\tTransform 'mixamorig:LeftForeArm'\n\tTransform
-        'mixamorig:LeftHand'\n\tTransform 'mixamorig:LeftArm'\n\tTransform 'mixamorig:LeftForeArm'\n\tTransform
-        'mixamorig:LeftHand'"
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: eda24019789a4bc41bb89dfda9dc2952, type: 3}
       propertyPath: m_ApplyRootMotion
@@ -7841,9 +7898,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: eda24019789a4bc41bb89dfda9dc2952, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1658686706}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: eda24019789a4bc41bb89dfda9dc2952, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1658686715}
   m_SourcePrefab: {fileID: 100100000, guid: eda24019789a4bc41bb89dfda9dc2952, type: 3}
 --- !u!1 &1033477942
 GameObject:
@@ -8430,6 +8484,11 @@ CapsuleCollider:
   m_Height: 1.761223
   m_Direction: 1
   m_Center: {x: -0.005274594, y: 0.89396507, z: 0.01237002}
+--- !u!1 &1103269064 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 260998114677413453, guid: 2773bab97c1ab24499dcfb5cc51e3297, type: 3}
+  m_PrefabInstance: {fileID: 1961502693159493084}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1115292973
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11193,7 +11252,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1601940845}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f36e8ada1a5a1d54f90491b02d95a2d6, type: 3}
+  m_Script: {fileID: 11500000, guid: 10a09df1d336ccb4e8d89696db3112fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarningUI
   warningText: {fileID: 771357084}
@@ -11615,18 +11674,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 116
   m_CollisionDetection: 0
---- !u!114 &1658686715
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1658686703}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0ab7d417b59b6304d92e863d015098aa, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerBedsideResults
 --- !u!1001 &1672485328
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14215,16 +14262,10 @@ GameObject:
   - component: {fileID: 2045791399}
   - component: {fileID: 2045791400}
   - component: {fileID: 2045791402}
-  - component: {fileID: 2045791404}
-  - component: {fileID: 2045791403}
   - component: {fileID: 2045791406}
-  - component: {fileID: 2045791405}
   - component: {fileID: 2045791407}
   - component: {fileID: 2045791408}
   - component: {fileID: 2045791409}
-  - component: {fileID: 2045791410}
-  - component: {fileID: 2045791412}
-  - component: {fileID: 2045791413}
   - component: {fileID: 2045791414}
   m_Layer: 5
   m_Name: Canvas
@@ -14384,8 +14425,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0ba2d77a2974a2c41bff9b9840672335, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PatientExaminationView
-  examCamera: {fileID: 1978497468}
-  clickHandler: {fileID: 1978497472}
 --- !u!114 &2045791402
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14398,42 +14437,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4780bfa39d0b7ac4fae9e15a2fe2c723, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerTabletExam
---- !u!114 &2045791403
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2045791393}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 534be8f42274ec54d846bb9f3949711f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerLabResults
---- !u!114 &2045791404
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2045791393}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 48c7ad866438b0d44a8eb3fbba78d3e8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerLabOrders
---- !u!114 &2045791405
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2045791393}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fd1960a77437d4048bf668ad14af1fb9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerImagingResults
 --- !u!114 &2045791406
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14446,7 +14449,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 93469712ea51ab04b9444c395f3a66ae, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ImagingProcessor
-  normalDatabase: {fileID: 11400000, guid: 8ecdc36b7ad5f484e94b183aa73d3478, type: 2}
 --- !u!114 &2045791407
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14494,10 +14496,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e2b3c333324601f46809b4638f545b8f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProcessingIndicatorUI
-  indicatorRoot: {fileID: 673194280}
-  spinnerIcon: {fileID: 1476598614}
-  processingText: {fileID: 426342560}
-  spinSpeed: 154.5
 --- !u!114 &2045791409
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14549,43 +14547,6 @@ MonoBehaviour:
     screenObject: {fileID: 293004630}
   - screenId: BedsideTestList
     screenObject: {fileID: 1058455106}
---- !u!114 &2045791410
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2045791393}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 54e990be029b70241881a6e45be5fabb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GameplayInputLock
-  cameraInputController: {fileID: 1448852034}
---- !u!114 &2045791412
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2045791393}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4435dd19bb7470f4d8a0fb1faf87ad49, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InterventionProcessor
---- !u!114 &2045791413
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2045791393}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cc5fc618cf95f8642a78027ee5e68a21, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerInterventionHistory
 --- !u!114 &2045791414
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15990,7 +15951,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 260998114677413453, guid: 2773bab97c1ab24499dcfb5cc51e3297, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6969196625378153783}
   m_SourcePrefab: {fileID: 100100000, guid: 2773bab97c1ab24499dcfb5cc51e3297, type: 3}
 --- !u!114 &2135313587672738770
 MonoBehaviour:
@@ -16092,7 +16056,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7965448119313857816, guid: 2773bab97c1ab24499dcfb5cc51e3297, type: 3}
   m_PrefabInstance: {fileID: 1961502693159493084}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1103269064}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 512a8cf925f14b84e8464490a77e3d0e, type: 3}
@@ -16573,7 +16537,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 597679302490994034, guid: 2773bab97c1ab24499dcfb5cc51e3297, type: 3}
   m_PrefabInstance: {fileID: 1961502693159493084}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1103269064}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 939b938eb2bcb8f48aa9673fccef0b3d, type: 3}
@@ -16630,6 +16594,20 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6251125852154724974, guid: 2773bab97c1ab24499dcfb5cc51e3297, type: 3}
   m_PrefabInstance: {fileID: 1961502693159493084}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &6969196625378153783
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1103269064}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86cc736e59529af418c4ec79a2815cf8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PatientExaminationView
+  examCamera: {fileID: 1448852038}
+  clickHandler: {fileID: 1978497472}
 --- !u!1 &7329165200137105596
 GameObject:
   m_ObjectHideFlags: 0
@@ -17180,3 +17158,4 @@ SceneRoots:
   - {fileID: 1392464218}
   - {fileID: 827558304}
   - {fileID: 839103313}
+  - {fileID: 15870374}

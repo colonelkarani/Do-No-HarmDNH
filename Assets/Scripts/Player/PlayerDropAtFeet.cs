@@ -1,19 +1,20 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class DropAtFeet : MonoBehaviour
+public class DropAtFeet : MonoBehaviour, IServiceConsumer
 {
     [Header("Input")]
     [Tooltip("Assign your new Drop action here (e.g., mapped to the Q key)")]
     [SerializeField] private InputActionReference dropAction;
-
     [Header("Drop Settings")]
     [Tooltip("How far in front of the player the item will land")]
-    [SerializeField] private float dropDistance = 1.0f; 
+    [SerializeField] private float dropDistance = 1.0f;
 
-    // We will find these automatically on the Player
     private PlayerInventory inventory;
     private PlayerIKDrop ikDrop;
+    private IWarningPresenter _warnings;
+
+    public void Inject(IGameServices services) => _warnings = services.Warnings;
 
     private void Awake()
     {
@@ -33,11 +34,8 @@ public class DropAtFeet : MonoBehaviour
 
     private void Update()
     {
-        // Check if the drop button was pressed this frame
         if (dropAction != null && dropAction.action.WasPressedThisFrame())
-        {
             TryDropItem();
-        }
     }
 
     private void TryDropItem()
@@ -49,7 +47,7 @@ public class DropAtFeet : MonoBehaviour
         var selected = inventory.SelectedSlot;
         if (selected == null)
         {
-            WarningUI.Instance?.ShowWarning("Select an item first.");
+            _warnings?.ShowWarning("Select an item first.");
             return;
         }
 
