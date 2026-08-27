@@ -41,6 +41,9 @@ public class PlayerController : MonoBehaviour
     [Header("UI Link")]
     [SerializeField] private UIManager uiManager;
 
+    public IGameServices Services { get; private set; }
+    public void Inject(IGameServices services) => Services = services;
+
 
 
     [HideInInspector] public Rigidbody rb;

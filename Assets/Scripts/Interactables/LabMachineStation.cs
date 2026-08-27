@@ -1,27 +1,24 @@
 using UnityEngine;
-using System.Collections.Generic;
 
-public class LabMachineStation : MonoBehaviour, IInteractable
+public class LabMachineStation : MonoBehaviour, IInteractable, IServiceConsumer
 {
     [Header("Machine Identity")]
-    [Tooltip("Every panel THIS machine knows how to run. Multiple panels sharing the same required " +
-             "sample source can all be run off one draw — e.g. a Chemistry Analyzer running CBC, U&E, and LFTs off one blood tube.")]
-    public List<LabPanelTemplate> compatiblePanels = new List<LabPanelTemplate>();
-
+    public System.Collections.Generic.List<LabPanelTemplate> compatiblePanels = new System.Collections.Generic.List<LabPanelTemplate>();
     public UIManager uiManager;
+
+    private IGameServices _services;
+    public void Inject(IGameServices services) => _services = services;
 
     public void Interact(PlayerController player)
     {
         var inventory = player.GetComponent<PlayerInventory>();
         if (inventory == null) return;
-
         InventorySlot sampleSlot = FindCompatibleSample(inventory);
         if (sampleSlot == null)
         {
-            WarningUI.Instance?.ShowWarning("No compatible sample to process here.");
+            _services.Warnings.ShowWarning("No compatible sample to process here.");
             return;
         }
-
         SampleInstance sample = sampleSlot.worldObject.GetComponent<SampleInstance>();
         uiManager.OpenLabMachineFlow(this, sample, player);
     }
@@ -35,29 +32,24 @@ public class LabMachineStation : MonoBehaviour, IInteractable
         });
     }
 
-    // Called by LabMachineFlowBuilder when the player picks a specific panel from the menu.
     public void RunPanel(SampleInstance sample, LabPanelTemplate panel)
     {
         PatientController patient = sample.sourcePatient;
         if (patient == null || patient.condition == null) return;
-
         int stageIndex = sample.stageIndexAtCollection;
         if (stageIndex < 0 || stageIndex >= patient.condition.stages.Count) return;
-
         PatientStage stage = patient.condition.stages[stageIndex];
         LabPanelResult authoredResult = stage.panelResults.Find(r => r.panelTemplate == panel);
         LabPanelResult finalResult = BuildFinalPanelResult(panel, authoredResult, patient.profile);
-
-        PlayerLabResults.Instance?.AddResult(patient, finalResult);
-        PlayerLabOrders.Instance?.MarkOrdered(patient, panel, stageIndex);
-        WarningUI.Instance?.ShowWarning($"{panel.panelName} results ready.");
+        _services.LabResults.AddResult(patient, finalResult);
+        _services.LabOrders.MarkOrdered(patient, panel, stageIndex);
+        _services.Warnings.ShowWarning($"{panel.panelName} results ready.");
     }
 
     private LabPanelResult BuildFinalPanelResult(LabPanelTemplate panel, LabPanelResult authoredResult, PatientProfile profile)
     {
-        // unchanged from your current implementation
-        LabPanelResult finalResult = new LabPanelResult { panelTemplate = panel, componentResults = new List<ComponentResult>() };
-        string sexRangeName = (profile != null) ? profile.sex.ToString() : null;
+        LabPanelResult finalResult = new LabPanelResult { panelTemplate = panel, componentResults = new System.Collections.Generic.List<ComponentResult>() };
+        string sexRangeName = profile != null ? profile.sex.ToString() : null;
         foreach (LabTestTemplate componentTemplate in panel.includedComponents)
         {
             if (componentTemplate == null) continue;
@@ -69,7 +61,6 @@ public class LabMachineStation : MonoBehaviour, IInteractable
 
     private ComponentResult GenerateNormalComponentResult(LabTestTemplate componentTemplate, string sexRangeName)
     {
-        // unchanged
         MinMaxRange range = !string.IsNullOrEmpty(sexRangeName) ? componentTemplate.GetRange(sexRangeName) : componentTemplate.defaultRange;
         float randomValue = Random.Range(range.Min, range.Max);
         return new ComponentResult { componentTemplate = componentTemplate, patientValue = randomValue.ToString("0.0"), isAbnormal = false, autoInterpretation = "" };
