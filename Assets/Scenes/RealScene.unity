@@ -129,6 +129,9 @@ GameObject:
   m_Component:
   - component: {fileID: 15870374}
   - component: {fileID: 15870373}
+  - component: {fileID: 15870377}
+  - component: {fileID: 15870376}
+  - component: {fileID: 15870375}
   m_Layer: 0
   m_Name: _GameManager
   m_TagString: Untagged
@@ -164,6 +167,49 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &15870375
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 15870372}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92f87585532c1b94fbf61a5df38fc82d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InterventionProcessor
+--- !u!114 &15870376
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 15870372}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d07dd69f5b333f4db6994ebca9b91ad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ImagingProcessor
+  normalDatabase: {fileID: 11400000, guid: 8ecdc36b7ad5f484e94b183aa73d3478, type: 2}
+--- !u!114 &15870377
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 15870372}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0e1cc61a7303d144b055c9f23ba1b87, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameBootstrapper
+  warningUI: {fileID: 1601940847}
+  processingIndicator: {fileID: 673194282}
+  gameplayInputLock: {fileID: 15870373}
+  examinationView: {fileID: 6969196625378153783}
+  imagingProcessor: {fileID: 15870376}
+  interventionProcessor: {fileID: 15870375}
 --- !u!1 &32057760
 GameObject:
   m_ObjectHideFlags: 0
@@ -10531,7 +10577,7 @@ MonoBehaviour:
   PivotOffset: {x: 0, y: 0, z: 0}
   AmplitudeGain: 1
   FrequencyGain: 1
-  m_NoiseOffsets: {x: -33.70822, y: 474.99484, z: -567.97534}
+  m_NoiseOffsets: {x: -284.38577, y: -957.12134, z: -627.71326}
 --- !u!114 &1448852036
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11639,7 +11685,7 @@ MonoBehaviour:
     m_Bits: 8
   InteractText: {fileID: 1073039207}
   anim: {fileID: 1658686704}
-  patientExaminationView: {fileID: 0}
+  patientExaminationView: {fileID: 6969196625378153783}
   uiManager: {fileID: 2045791398}
   rb: {fileID: 0}
   moveInput: {x: 0, y: 0}
@@ -14259,12 +14305,7 @@ GameObject:
   - component: {fileID: 2045791395}
   - component: {fileID: 2045791394}
   - component: {fileID: 2045791398}
-  - component: {fileID: 2045791399}
-  - component: {fileID: 2045791400}
-  - component: {fileID: 2045791402}
-  - component: {fileID: 2045791406}
   - component: {fileID: 2045791407}
-  - component: {fileID: 2045791408}
   - component: {fileID: 2045791409}
   - component: {fileID: 2045791414}
   m_Layer: 5
@@ -14401,54 +14442,6 @@ MonoBehaviour:
   globalInteractionDatabase: {fileID: 11400000, guid: 41c9ac3d28d84ed43aa77ce6400956b1, type: 2}
   globalBedsideTestDatabase: {fileID: 11400000, guid: 2b52808b81bceaa4f9505a6232bcaabc, type: 2}
   globalSampleKitDatabase: {fileID: 11400000, guid: 966de8edcf241104bb2c1891c8533bc5, type: 2}
---- !u!114 &2045791399
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2045791393}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d59a1d29822081a4f8f45a5d1ee1bbcb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerTabletHistory
---- !u!114 &2045791400
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2045791393}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0ba2d77a2974a2c41bff9b9840672335, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PatientExaminationView
---- !u!114 &2045791402
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2045791393}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4780bfa39d0b7ac4fae9e15a2fe2c723, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerTabletExam
---- !u!114 &2045791406
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2045791393}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 93469712ea51ab04b9444c395f3a66ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ImagingProcessor
 --- !u!114 &2045791407
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14484,18 +14477,6 @@ MonoBehaviour:
   - {fileID: 1672485332}
   - {fileID: 2074498309}
   listItemButtonPrefab: {fileID: 7072562858989682312, guid: 164345702611f0a45b510420f504979e, type: 3}
---- !u!114 &2045791408
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2045791393}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e2b3c333324601f46809b4638f545b8f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ProcessingIndicatorUI
 --- !u!114 &2045791409
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16606,7 +16587,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 86cc736e59529af418c4ec79a2815cf8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PatientExaminationView
-  examCamera: {fileID: 1448852038}
+  examCamera: {fileID: 1978497468}
   clickHandler: {fileID: 1978497472}
 --- !u!1 &7329165200137105596
 GameObject:
