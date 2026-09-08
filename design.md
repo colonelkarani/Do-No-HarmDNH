@@ -1,861 +1,189 @@
-# Do No Harm (DNH) — Game Design & Technical Architecture
+# Do No Harm — Design & Technical Reference
 
-> **Last updated:** August 2026  
-> **Engine:** Unity (Cinemachine, Input System, NavMesh, TextMeshPro)  
-> **Primary scene:** `Assets/Scenes/RealScene.unity`  
-> **Codebase:** ~103 C# scripts in `Assets/Scripts/`
+*A third-person medical hospital simulation/strategy game. Built in Unity. PC-first, mobile later.*
 
 ---
 
-## Table of Contents
+## 1. Vision
 
-1. [Vision & Elevator Pitch](#1-vision--elevator-pitch)
-2. [Core Gameplay Loop](#2-core-gameplay-loop)
-3. [High-Level Architecture](#3-high-level-architecture)
-4. [Project Structure](#4-project-structure)
-5. [Data Model](#5-data-model)
-6. [System Specifications](#6-system-specifications)
-7. [UI & Navigation Flows](#7-ui--navigation-flows)
-8. [Interaction Model](#8-interaction-model)
-9. [Implemented vs Planned](#9-implemented-vs-planned)
-10. [Known Flaws & Technical Debt](#10-known-flaws--technical-debt)
-11. [Future Plans — Making This Game Awesome](#11-future-plans--making-this-game-awesome)
-12. [Content Authoring Guide](#12-content-authoring-guide)
-13. [Appendix: Script Inventory](#13-appendix-script-inventory)
+You play a junior doctor inside a single hospital environment, working real patient cases from first contact to discharge (or death). The game is built for a medically-literate audience — medical students, nurses, doctors — who want the *texture* of real clinical reasoning (history-taking, examination, targeted investigations, safe prescribing) wrapped in something that feels like a game rather than a study tool. It should be genuinely fun under time and resource pressure, not just a serious simulator with jokes removed.
 
----
+## 2. Design Pillars
 
-## 1. Vision & Elevator Pitch
+- **Systemic Scarcity** — you rarely have everything you need instantly. Items live in a cupboard, samples need to be physically carried to a machine, machines need to be pushed to a bedside. Friction is deliberate.
+- **Weight of Choice** — every action has a consequence tracked through Reputation and Burnout. Wrong treatment, missed allergy, overdose, or a treated-but-untreated adverse reaction all cost you differently (see §9.3).
+- **Cognitive Fatigue Simulation** — burnout should eventually degrade the player's own effectiveness, not just be a number (currently tracked but not yet feeding back into gameplay — see §13).
+- **Earned Progression** — competence comes from the player's own clinical reasoning, not from the game solving cases for them. (This is a hard constraint — see §8.5, no auto-diagnosis engine.)
+- **Real Medical Knowledge** — differentials, interventions, drug interactions, and safety preconditions should hold up to scrutiny from an actual clinician.
 
-**Do No Harm** is a first-person medical simulation where the player acts as a clinician in a 3D hospital. The goal is not just to "pick the right answer" — it is to **think like a doctor**: take a structured history, perform a focused exam, order the right investigations with the right equipment, build a differential diagnosis with evidence, and administer safe, timely treatment.
+## 3. Platform & Audience
 
-The game blends:
-- **Procedural realism** — you need gloves, the right tube, and a sterile technique to draw blood
-- **Clinical reasoning** — findings are logged to a tablet; positives and negatives matter
-- **Time pressure (planned)** — disease stages advance; vitals drift; wrong delays hurt the patient
-- **Consequence (planned)** — adverse drug reactions, burnout, reputation, and patient outcomes
+- Primary: PC, third-person, Unity Input System, Cinemachine.
+- Secondary (later): mobile port — not yet a design constraint on current systems, but worth keeping UI flows list-based and touch-friendly (already true — the `SelectableListScreen`/`AnswerableListScreen` pattern maps cleanly to touch).
+- Audience: medical students and professionals first; general players second.
 
-**Target audience:** Medical students, nursing students, clinical reasoning enthusiasts, and sim-game players who want depth over arcade action.
+## 4. Core Gameplay Loop
 
-**Tone:** Serious but approachable. Educational without being a textbook. Mistakes should feel costly but instructive.
+1. A patient is spawned (`PatientSpawner`) and routed to a `HospitalStation` (waiting room, bed, chair).
+2. Player interacts with the patient (`PatientInteract`) to open the action menu (`PatientActionFlow`).
+3. Player takes history, examines, orders bedside tests, draws samples, orders imaging, administers interventions — in whatever order and combination they choose.
+4. Findings accumulate on the patient's tablet chart (`PlayerTabletHistory`, `PlayerTabletExam`, lab/imaging/bedside result stores).
+5. Disease progresses in real time via `DiseaseStageTemplate` stages, driven by `PatientVitalsController` — time-based, vital-threshold-based, or both.
+6. Player forms a working differential list manually, administers treatment, and either submits a diagnosis / discharges, or the patient dies from natural progression, wrong treatment, allergy, overdose, drug interaction, missed safety precondition, or an untreated adverse reaction.
+7. Case closes (`CaseLifecycle.CloseCase`), all per-patient records are cleared, reputation/burnout adjust, next patient spawns.
 
----
+## 5. Architecture Overview
 
-## 2. Core Gameplay Loop
+### 5.1 Service Locator + Manual DI
 
-```
-┌─────────────────────────────────────────────────────────────────────────┐
-│                         INTENDED FULL LOOP                              │
-├─────────────────────────────────────────────────────────────────────────┤
-│  Triage → History → Physical Exam → Investigations → Differential     │
-│       → Treatment → Monitor Outcome → Debrief                          │
-└─────────────────────────────────────────────────────────────────────────┘
-```
+`GameBootstrapper` builds one `GameServices` instance at scene `Awake()` and injects it into every `IServiceConsumer` in the scene via `FindObjectsByType`. Spawned prefabs (patients) get injected separately via `GameBootstrapper.InjectInto(spawnedRoot, services)`.
 
-### Current playable loop (MVP)
+`IGameServices` exposes: `Warnings`, `Processing`, `InputLock`, `Examination`, `ImagingProcessor`, `InterventionProcessor`, `LabOrders`, `LabResults`, `ImagingResults`, `InterventionHistory`, `TabletHistory`, `TabletExam`, `BedsideResults`, `Machines`, `Stations`, `InterventionAdministrator`, `CaseLifecycle`, `DeathHandler`, `DischargeHandler`, `BedsidePerformer`, `SafetyChecker`, `SampleCollector`, `ChartFormatter`.
 
-| Phase | Status | What the player does |
-|-------|--------|----------------------|
-| **Arrive & interact** | ✅ Done | Walk hospital, press interact near patient |
-| **Take history** | ✅ Done | Category → (ROS system) → question → tag +/- on tablet |
-| **Physical exam (chart)** | ✅ Done | System → Exam type → Site → tag +/- on tablet |
-| **Physical exam (bedside)** | ✅ Done | Cinemachine camera + body-region hotspots |
-| **Order labs** | ✅ Done | Select sample source → panel → kit check → collect sample |
-| **Process labs** | ✅ Done | Drop sample at lab machine → results on tablet |
-| **Order imaging** | ✅ Done | Patient at imaging bay → modality console → region → study |
-| **Review tablet** | ✅ Done | History / Exam / Labs / Imaging tabs |
-| **Route patient** | ✅ Done | Send to Chair / Bed / Billing / Imaging Bay |
-| **Inventory management** | ✅ Done | 3 slots, pick up / drop / dispose / select |
-| **Hand hygiene** | ✅ Done | Timed wash at sink with progress bar |
-| **Build differential** | ⚠️ Partial | Logic exists (`PlayerDiagnosisLogic`); **no UI** |
-| **Administer treatment** | ❌ Not built | Data model complete; **no runtime** |
-| **Disease progression** | ❌ Not built | Stages defined; `currentStageIndex` never advances |
-| **Scoring / debrief** | ❌ Not built | Reputation, burnout referenced in data only |
+This is a clean, testable seam — every game system talks to interfaces, not concrete classes. It is also the seam that will need to become a client/server boundary if/when multiplayer happens (see §14).
 
----
+### 5.2 Data-driven authoring via ScriptableObjects
 
-## 3. High-Level Architecture
+Nearly everything a case designer touches is a `ScriptableObject` asset, editable through a dedicated in-editor tool (`CaseCreatorWindow`, menu: `DoNoHarm/Case Creator`). See §11 for the authoring pipeline and §12 for known gaps in it.
 
-### 3.1 Three State Machines
+### 5.3 UI: stack-based navigator + declarative flow builders
 
-The game orchestrates behavior through **three parallel finite state machines**, all using the same interface pattern (`EnterState`, `UpdateState`, `ExitState`):
+`UINavigator` is a simple screen stack (`Push`/`Back`/`Replace`/`CloseAll`) over pre-bound `GameObject` screens implementing `IUIScreen`. Screens are generic — `SelectableListScreen` (simple tappable list) and `AnswerableListScreen` (list where each option resolves to a spoken/chart answer, can branch into follow-up questions, and can be saved as a positive/negative finding).
 
-| FSM | Owner | States |
-|-----|-------|--------|
-| **Player** | `PlayerController` | Idle, Moving, Sitting, WashingHands, ExaminingPatient |
-| **Patient** | `PatientController` | Idle, Moving, Sitting, Sleeping |
-| **UI** | `UIManager` → `UIStateMachine` | HUD + 12 menu states |
+Flow *content* (what options exist, what happens when tapped) is built by static `*FlowBuilder` classes (`HistoryFlowBuilder`, `ExamFlowBuilder`, `ImagingFlowBuilder`, `InterventionFlowBuilder`, `DifferentialFlowBuilder`, `DrawSampleFlowBuilder`, `BedsideTestFlowBuilder`, `LabMachineFlowBuilder`, `CupboardFlowBuilder`, `StationFlowBuilder`, `PatientActionFlow`) which return a `*Request` object consumed by the generic screen. This keeps UI presentation and clinical logic separate — the same two screen types serve every clinical workflow.
 
-The UI state machine adds **stack-based back navigation**: `ChangeState` pushes the previous state; `GoBack` pops; `GoToRoot` clears the stack.
+## 6. Player Systems
 
-### 3.2 ScriptableObject Data Layer
+- **Movement**: Rigidbody-based, camera-relative, sprint, jump-buffered ground jump. State machine (`PlayerStateMachine`): Idle, Moving, Sitting, WashingHands, ExaminingPatient.
+- **Interaction**: single closest-`IInteractable`-in-radius model (`PlayerController.UpdateInteractUI`), re-queried every frame, not event-driven.
+- **Inventory**: fixed-slot pocket (`PlayerInventory`, default 3 slots), single selected slot at a time, world objects reparented onto an IK hand target for pickup/drop animation (`PlayerIKDrop`, `WorldItem`).
+- **Diagnosis tracking**: `PlayerDiagnosisLogic` — a working list of `WorkingDifferential` (a `DifferentialData` + free-text `DifferentialReason` entries the player themself decides to log). This is **entirely player-driven** — nothing in the game auto-populates or auto-removes entries here (see §8.5).
+- **Stats**: `PlayerStats` — Reputation (0–100, starts at max) and Burnout (0–100, starts at min), adjusted via `ApplyPenalty`/`ApplyDeathPenalty`.
 
-Content is **data-driven**. Global templates live in databases; per-case overrides live on `PatientCondition` stages.
+## 7. Patient Systems
 
-```
-Global Database (ScriptableObject)
-    └── Template assets (HistoryQuestionTemplate, ExaminationTemplate, LabPanelTemplate, …)
-            └── Per-case overrides in PatientCondition.stages[]
-                    ├── historyClues[]      → positive answers for THIS patient
-                    ├── examinationClues[]  → positive findings for THIS patient
-                    ├── panelResults[]      → abnormal lab values for THIS stage
-                    ├── imagingResults[]    → abnormal imaging for THIS stage
-                    └── availableInterventions[] → what can be given at this stage
-```
+- **`PatientController`**: holds the case data (`PatientCondition`, `PatientProfile`), current stage index, NavMeshAgent-driven station routing, its own state machine (Idle, Moving, Sitting, Sleeping).
+- **`PatientVitalsController`**: computes live HR/BP/SpO2/Temp/RR from the current `DiseaseStageTemplate` plus any active `VitalModifier`s from administered interventions, with per-vital variance for realism. Drives stage progression (`StageProgressionType`: TimeOnly / VitalThreshold / TimeOrVitalThreshold) and handles the separate "reaction" sub-state machine for adverse effects (its own vitals/timer, returns to the prior disease stage on resolution, or its own fatal end state if untreated).
+- **Examination viewpoints**: hand-authored per-prefab camera anchors (`PatientExamViewpoints`) and click-to-focus hotspots (`ExamHotspot`, `ExamHotspotClickHandler`) driving a dedicated exam Cinemachine camera (`PatientExaminationView`).
 
-**Design principle:** The player always queries the **global template list** (all possible questions, all exam sites). Whether a finding is positive is determined by whether a matching clue exists in the patient's **current disease stage**.
+## 8. Case Data Model
 
-### 3.3 Singleton Services
+### 8.1 Identity & background
+- `PatientProfile` — demographics, `nurseReport`/`chiefComplaint`, `knownAllergies` (List<`AllergenData`>), `currentHomeMedications` (List<`HomeMedication`>, each an `InterventionData` + regimen string), PMHx, social history (smoker/alcohol/recreational drugs).
 
-Runtime patient data is stored in scene-scoped singletons:
+### 8.2 Condition & progression
+- `PatientCondition` — `trueDiagnoses` (hidden answer key), `caseSpecificDifferentials` (visible pool — **must be a superset of `trueDiagnoses`** or the case is unwinnable), `urgency`, `startingStageIndex`, and an ordered `stages` list (healed → worst/fatal).
+- `PatientStage` — wraps a reusable `DiseaseStageTemplate` with this specific patient's authored findings: `historyClues`, `examinationClues`, `labResults`/`panelResults`, `authoredBedsideResults`, `imagingResults`, and a `bedsideNormalRangeKey`.
+- `DiseaseStageTemplate` — reusable vitals profile (HR/BP/SpO2/Temp/RR + variance), progression rule, `isHealedEndState`/`isFatalEndState` flags, entry/sustained animation hooks, and `availableInterventions` (List<`StageIntervention`>: which interventions do what at this stage — cure, halt, worsen, improve, no effect — and what `AdverseTrigger` fires an `AdverseEffect` if given here).
 
-| Singleton | Responsibility |
-|-----------|----------------|
-| `PlayerTabletHistory` | Per-patient history chart (positives / negatives) |
-| `PlayerTabletExam` | Per-patient exam chart |
-| `PlayerLabOrders` | Which panels were ordered per patient |
-| `PlayerLabResults` | Processed lab results per patient |
-| `PlayerImagingResults` | Imaging results per patient |
-| `ImagingProcessor` | Async imaging coroutine + normal fallback |
-| `PatientExaminationView` | Bedside exam camera + hotspot system |
-| `PlayerIKDrop` | Hand IK animation for placing items |
-| `WarningUI` | Toast warnings (missing kit, results ready) |
-| `ProcessingIndicatorUI` | "Processing…" overlay during imaging |
+### 8.3 Vocabulary (reusable, shared across every case)
+| Template | Purpose |
+|---|---|
+| `AllergenData` / `AllergenDatabase` | Named allergens, cross-referenced **by asset identity** between profiles and interventions |
+| `ItemData` | Physical pickup items — sterility, disposal method, used/contaminated visuals, consumable flag |
+| `HistoryQuestionTemplate` / `HistoryQuestionDatabase` | Clerking questions, categorized (`HistoryCategory`), with parent/follow-up chaining |
+| `ExaminationTemplate` / `ExaminationDatabase` | Exam sites, categorized by `MedicalSystem` + `ExamType` |
+| `LabTestTemplate` / `LabTestDatabase`, `LabPanelTemplate` / `LabPanelDatabase` | Individual lab components grouped into orderable panels |
+| `SampleCollectionKit` / `SampleCollectionKitDatabase` | What consumables + container types a given sample draw needs |
+| `BedsideTestData` / `BedsideTestDatabase` (+ `BedsideComponentTemplate` for panels) | Point-of-care tests — item- or docked-machine-gated, with named/sex-keyed normal ranges and optional image results |
+| `ImagingRequestTemplate` / `ImagingRequestDatabase`, `ImagingNormalDatabase` | Orderable studies with fallback normal images/reports per modality+region |
+| `InterventionData` / `InterventionDatabase` | Drugs/procedures — route, dosage, kit requirements, allergen list, adverse effects, overdose tracking, drug-active window, safety preconditions, prerequisite interventions, vital modifiers |
+| `DrugInteractionRule` / `DrugInteractionRuleDatabase` | Pairwise drug interaction consequences |
+| `DifferentialData` / `DifferentialDatabase` | Diagnosis metadata + the "Clinical Reasoning Web" (see §8.4) |
 
-No `DontDestroyOnLoad` — all are scene-bound.
+### 8.4 The Clinical Reasoning Web — intended use
+`DifferentialData` carries `pathognomonicExamSigns`, `supportingHistoryQuestions`, `redFlagExamRulesOut`, `redFlagHistoryRulesOut`, and `standardInvestigations`. **As of the current codebase, nothing reads any of these at runtime** — they are pure reference data. The design intent (confirmed) is:
 
-### 3.4 Architecture Diagram
+- They are **not** to be used to auto-suggest, auto-add, or auto-remove differentials from the player's working list. Diagnosis stays 100% manual.
+- They **are** to be used as an answer key for a separate **Workup Completeness** report, computed once at case submission/discharge: for the true diagnosis(es), which of the expected history questions/exam signs/red-flag checks/labs were never actually performed by the player. This is a debrief tool, not a hint system — it should only be revealed after the case ends.
+- Two fields need to be **added** to fully cover this: `standardImaging` (List<`ImagingRequestTemplate`>) and `standardBedsideTests` (List<`BedsideTestData`>) — currently only lab panels have an "expected investigations" field.
+- Implementation sketch: a new `CaseLifecycle.EvaluateWorkup(PatientController patient)` method, sitting alongside the existing `EvaluateDiagnosis`, using the record stores `CaseLifecycle` already holds (`_tabletHistory`, `_tabletExam`, `_labResults`, `_imagingResults`, `_bedsideResults` — no new service wiring needed). Check `_labResults.GetResultsFor(patient)` for panel completeness rather than `_labOrders.WasOrderedThisStage`, since the latter is stage-scoped and completeness should span the whole encounter.
+- Keep it a pure, side-effect-free read/derive function. If you later want missed-red-flag checks to cost reputation, route that through whatever authoritative-mutation path exists at the time (important for multiplayer — see §14) rather than calling `stats.ApplyPenalty` directly from the report screen.
 
-```
-                    ┌──────────────────┐
-                    │   UIManager      │  ← God object: DBs, panels, context, states
-                    │  (UIStateMachine)│
-                    └────────┬─────────┘
-                             │ contextPatient, contextPlayer
-         ┌───────────────────┼───────────────────┐
-         ▼                   ▼                   ▼
-┌─────────────────┐  ┌───────────────┐  ┌──────────────────┐
-│ PlayerController│  │PatientController│ │ TabletViewer     │
-│ (Player FSM)    │  │ (Patient FSM)  │ │ (reads all       │
-└────────┬────────┘  └───────┬───────┘ │  Player*Results)  │
-         │                   │         └──────────────────┘
-         │ Interact()        │ condition + profile
-         ▼                   ▼
-┌─────────────────────────────────────────┐
-│           IInteractable                 │
-│  PatientInteract | WorldItem | LabMachine│
-│  ImagingMachine | DropZone | WashStation│
-└─────────────────────────────────────────┘
-         │
-         ▼
-┌─────────────────────────────────────────┐
-│     ScriptableObject Content            │
-│  PatientCondition | GlobalHistoryDB | … │
-└─────────────────────────────────────────┘
-```
+### 8.5 Hard constraint: no auto-diagnosis
+`PlayerDiagnosisLogic.AddDifferential`/`RemoveDifferential`/`AddReasonTo` are only ever called from explicit player taps in `DifferentialFlowBuilder`. This must stay true. `AddReasonTo` in particular is currently dead code (built, never called) — leave it unused rather than wiring it to auto-fire from exam/history resolution, unless a future explicit player action ("attach this finding as a reason") calls it.
 
----
+## 9. Core Workflows
 
-## 4. Project Structure
+### 9.1 History & Examination
+Structurally identical patterns: category/system → question or site list → `AnswerableOption.Resolve()` returns spoken answer + chart note + positive/negative, tablet marks it "asked"/"performed" so it isn't re-triggered, player can optionally flag it as an important positive or negative for the chart. History supports parent/follow-up question chaining (`parentQuestionRequirement`, `requiresPositiveParentAnswer`); Examination does not currently support follow-ups.
 
-```
-Do No Harm(DNH)/
-├── design.md                          ← You are here
-├── Assets/
-│   ├── Scripts/                       ← 103 C# game scripts
-│   │   ├── Camera/                    CameraFramingHelper
-│   │   ├── Data/
-│   │   │   ├── MedicalEnums.cs        All domain enums (20+)
-│   │   │   ├── CaseLogic/             Cases, diagnoses, interventions
-│   │   │   ├── History/               History & exam templates + DBs
-│   │   │   ├── Imaging/               Imaging request templates + DBs
-│   │   │   ├── Items/                 ItemData
-│   │   │   └── Labs/                  Lab panels, tests, kit checker
-│   │   ├── Editor/                    CaseCreatorWindow (commented out)
-│   │   ├── Interactables/             World interaction components
-│   │   ├── Patient/
-│   │   │   ├── Examination/           Bedside exam camera/hotspots
-│   │   │   ├── States/                Patient FSM
-│   │   │   └── PatientController.cs
-│   │   ├── Player/
-│   │   │   ├── States/                Player FSM
-│   │   │   └── PlayerController.cs, IK, drop, consumables
-│   │   ├── Systems/                   Runtime patient-data services
-│   │   ├── UI/
-│   │   │   ├── Core/                  UIManager, UIStateMachine, IUIState
-│   │   │   ├── Panels/                20+ UI panel MonoBehaviours
-│   │   │   └── States/                13 UI state classes
-│   │   └── World/                     HospitalStation
-│   ├── DataBase/                      ScriptableObject content
-│   │   ├── CaseDatabase/              e.g. MI.asset (myocardial infarction)
-│   │   ├── GlobalDataBases/           GlobalHistoryDB, GlobalExamDB, …
-│   │   ├── HistoryQuestions/          Per-question .asset files
-│   │   ├── ExaminationDB/
-│   │   ├── Imaging/
-│   │   ├── Labs/
-│   │   ├── ItemData/                  Gloves, Syringe, EDTA Tube, …
-│   │   └── PatientProfiles/
-│   ├── Scenes/
-│   │   ├── RealScene.unity            Primary playable scene
-│   │   └── SampleScene.unity
-│   └── UI/                            Prefabs, fonts, sprites
-└── EditorThemes/                      Unity editor theming (non-game)
-```
+### 9.2 Diegetic sample → lab pipeline
+Draw sample at bedside (`DrawSampleFlowBuilder` → `LabSampleCollector`, consumes kit consumables, spawns a `SampleInstance` per matching tube in inventory) → carry the physical tube to a `LabMachineStation` → machine offers only panels whose `requiredSampleSource` matches the sample → `RunPanel` builds the final result (authored-if-present, else randomly generated within normal range) → result lands in `PlayerLabResults`, visible on the tablet later.
+
+### 9.3 Interventions & consequences
+`InterventionAdministrator.TryAdminister` runs, in order: kit/primary-item check → allergy check (asset-reference match against `PatientProfile.knownAllergies`) → overdose check (`maxSafeDosesInSystem` vs `CountActiveDoses`) → drug interaction check (active drugs vs `DrugInteractionRuleDatabase`) → safety precondition check (lab value threshold) → stage-appropriateness check (`StageIntervention.adverseTrigger`: Always / IfWrongStage / IfUnnecessary / Never). First one that fires wins and determines the `AdverseEffect` (which may push the patient into a dedicated reaction sub-stage, or be instantly fatal). If nothing adverse fires, the stage's authored `InterventionOutcome` (CuresPatient/HaltsProgression/WorsensCondition/ImprovesCondition/NoEffect) applies.
+
+**Critical authoring requirement**: at least one stage must have `isHealedEndState = true` and one `isFatalEndState = true`, or `CuresPatient` outcomes and fatal `AdverseEffect`s silently no-op (`FindIndex` returns -1, guarded by `if (index >= 0)`, so nothing visibly breaks — the patient just never resolves).
+
+### 9.4 Death & discharge
+`PatientDeathHandler`/`PatientDischargeHandler` both apply stats penalties (death penalty scaled by `DeathCause`; discharge scored via `EvaluateDiagnosis`), then hand off to `CaseLifecycle.CloseCase`, which clears every per-patient record store and fires `OnCaseClosed` (consumed by `PatientSpawner` to free up the case pool if `avoidDuplicateActiveCases` is set).
+
+## 10. Vitals & UI Presentation
+`PatientVitalsDisplay` billboards toward the camera and refreshes once a second (not per-frame) with configurable normal ranges purely for visual green/red flagging — this is cosmetic and independent of the actual clinical safety-precondition logic, which reads raw values, not this display's color thresholds.
+
+## 11. Case Authoring Pipeline (`CaseCreatorWindow`)
+
+Four tabs: **Cases**, **Profiles**, **Vocabulary**, **Validate**.
+
+Recommended authoring order for a new case:
+1. **Vocabulary tab** — create every atom the case needs (allergens, items, history questions, exam sites, lab tests → panels, sample kits, bedside tests, imaging requests, interventions, interaction rules, differentials, disease stage templates).
+2. **Profiles tab** — author the `PatientProfile`.
+3. **Cases tab** — new case, assign `trueDiagnoses`/`caseSpecificDifferentials` (use "Sync Missing" prompt), assign `compatibleModels` (fully-configured patient prefabs with `condition`/`profile` left empty), author each `PatientStage`.
+4. **Validate tab** — run it, fix everything flagged.
+5. **Scene wiring** (not covered by the tool at all): `PatientSpawner.caseDatabase`; `UIManager`'s eight `global*Database` fields; `ImagingProcessor.normalDatabase`.
+
+### 11.1 Known gaps in the authoring tool (read before every authoring session)
+- **The Vocabulary tab creates loose assets — it does not register them into the matching global Database asset.** Creating an `InterventionData` there does not add it to `GlobalInterventionDB.allInterventions`; same for every other vocabulary type against its Global*DB. `RunValidation()` does not check this either. A case can validate perfectly clean and still be functionally empty at runtime because a referenced intervention/question/exam site was never added to the database the UI actually iterates. **Always manually drag new vocabulary assets into their Global*DB list.**
+- **Allergen cross-checks are by asset reference, not name.** Reusing the exact same `AllergenData` object in both `PatientProfile.knownAllergies` and `InterventionData.containsAllergens` is mandatory — two separately-created "Penicillin" assets will never match each other.
+- **Healed/fatal stage requirement** — see §9.3.
+
+## 12. Audited-but-unused template fields
+
+These exist in the data model, are authorable, but currently have **zero effect** on gameplay logic — worth knowing so you don't spend authoring time on them expecting an effect, or so you remember to wire them up if/when you want the effect:
+
+| Field / Enum | Where authored | Why it's currently inert |
+|---|---|---|
+| `KitRequirementType.BestPractice` | Any `KitRequirement` list | `KitRequirementChecker.Check` only branches on `RequiredToProceed`/`SafetyRequired` |
+| `ItemState.InUse` | (runtime state) | Never assigned anywhere; items only ever move Unused → Used/Contaminated |
+| `BedsideTestData.GetRange(BiologicalSex sex)` | — | `BedsideTestPerformer` only calls the string-key overload via `stage.bedsideNormalRangeKey` |
+| `ItemCategory` | `ItemData.category` | Set on every item, never queried/filtered on anywhere |
+| `ExamCondition`, `ExamAction` | (presumed `ExaminationTemplate` fields) | No animation/gating logic reads either |
+| `SampleCollectionMethod` | — | Fully unreferenced anywhere in the codebase |
+| `LabDiscipline` | `LabResult.discipline` | Stored, never filtered/grouped on |
+| `SampleState.Processing / Processed / Contaminated` | `SampleInstance.currentState` | Only ever set to `Collected`; `LabMachineStation.RunPanel` never advances it |
+| `TriageUrgency` | `PatientCondition.urgency` | Shown as a label only; `PatientSpawner.PickCase()` picks uniformly at random, doesn't prioritize Urgent/Critical |
+| `DifferentialData`'s reasoning web fields | See §8.4 | Currently pure reference data — intended repurpose documented above |
+
+## 13. Planned / In-Progress Features (not yet built)
+
+- Restructure History module into real clerking categories (HPI, PMH, PSH, DH, Allergy, FH, SH, O&G, ROS) using the existing but currently unused `HistoryCategory` enum values properly.
+- Convert UI panels (History System/Question, Exam System/Type/Site, PatientAction) into reusable prefabs.
+- First worked example case: Acute MI (Differential + Profile + Condition/Stages + Aspirin/GTN/Oxygen/PCI interventions).
+- Talking yes/no head animations (Mixamo-based, planned as a quick win).
+- Diegetic camera-based examination with IK hand animations (longer-term — needs Animation Layers/Events work).
+- Visual findings (bruising, sweat, blood) via sprite overlays/decals rather than full 3D VFX.
+- Workup Completeness scoring system (§8.4) — designed, not yet implemented.
+- Burnout actually degrading player capability (currently tracked as a pure number with no gameplay feedback loop — needed to fully realize the "Cognitive Fatigue Simulation" pillar).
+- Mobile port (later; UI pattern already reasonably touch-compatible).
+
+## 14. Multiplayer Readiness Assessment
+
+**Bottom line: the data model is a strong foundation for multiplayer; the call pattern is not, and no amount of careful new-feature design elsewhere avoids that separate piece of work.**
+
+What's already in good shape:
+- Record stores (`PlayerLabResults`, `PlayerTabletHistory`, `PlayerTabletExam`, `PlayerBedsideResults`, `PlayerImagingResults`, `PlayerInterventionHistory`) are keyed by `PatientController`, i.e. inherently shared/patient-centric data rather than per-player — this is the right shape for a coop game where multiple doctors work the same patient.
+- `AdvanceToStage`/`HandleDeath` already accept an explicit `actingPlayer` parameter rather than always trusting a single stored owner — a partial start toward multi-actor attribution.
+- `GameServices` as a single authoritative instance maps reasonably well onto a "host owns the one true `GameServices`" model conceptually.
+
+What will need real rework when the time comes:
+- **No command/authority boundary anywhere.** Every UI closure (`ListOption.OnSelected`, `AnswerableOption.Resolve`) mutates shared state directly and immediately on whichever machine clicked it. A networked build needs a request → validate-on-authority → replicate-result layer inserted between the flow builders and `GameServices` — this touches nearly every flow builder file, not just one system.
+- Nothing currently stops direct local mutation of `GameServices` from any client; that boundary doesn't exist yet because it's never needed to.
+- Record dictionaries are plain in-memory `Dictionary<PatientController, ...>` — correct shape, but zero replication mechanism yet.
+- `PatientController.assignedPlayer` single-owner attribution needs an actual multiplayer rule decided (blame whoever performed the fatal action vs. shared team reputation) before malpractice scoring makes sense with more than one doctor present.
+- State machines (`PatientStateMachine`, `PlayerStateMachine`) tick locally assuming they're the sole source of truth — no interpolation/reconciliation exists.
+
+Practical guidance for now: keep building single-player features exactly as done so far (pure services, explicit `actingPlayer`/`patient` parameters instead of implicit singletons, side-effect-free read methods where possible) — that discipline is what will make the eventual authority-layer insertion tractable. Just don't expect any single feature, however carefully designed, to make the *existing* direct-call UI pattern multiplayer-safe; that's a dedicated architectural pass of its own.
 
 ---
-
-## 5. Data Model
-
-### 5.1 Case Answer Key — `PatientCondition`
-
-The central case asset. Contains the hidden truth and the visible differential pool.
-
-| Field | Purpose |
-|-------|---------|
-| `trueDiagnoses` | Hidden answer key — what the patient actually has |
-| `caseSpecificDifferentials` | Visible suspect list shown to player (true dx must be in here) |
-| `urgency` | Triage level: Routine / Urgent / Critical |
-| `stages[]` | Disease progression stages (see below) |
-
-### 5.2 Disease Stage — `DiseaseStage`
-
-Each stage is a snapshot of the patient's clinical state.
-
-| Category | Fields | Used at runtime? |
-|----------|--------|------------------|
-| **Identity** | `stageName`, `isHealedEndState`, `isFatalEndState` | ❌ Not yet |
-| **Timing** | `durationInSeconds`, `progressionType`, vital thresholds | ❌ Not yet |
-| **Vitals** | HR, BP, SpO2, temp, RR + variance | ❌ Not yet |
-| **History** | `historyClues[]` | ✅ Yes |
-| **Exam** | `examinationClues[]` | ✅ Yes |
-| **Labs** | `labResults[]`, `panelResults[]` | ✅ Yes |
-| **Imaging** | `imagingResults[]` | ✅ Yes |
-| **Treatment** | `availableInterventions[]` | ❌ Not yet |
-
-**Stage capture:** When a lab sample is collected or imaging is ordered, `patient.currentStageIndex` is frozen on the `SampleInstance` / captured in the imaging coroutine. Results reflect the stage at order time, not processing time.
-
-### 5.3 Patient Identity — `PatientProfile`
-
-Demographics and background that filter content (e.g., skip O&G questions for male patients).
-
-- Name, age, sex, PMH, allergies, home medications
-
-### 5.4 Differential Reasoning — `DifferentialData`
-
-Each diagnosis in the master list carries clinical reasoning metadata:
-
-| Field | Purpose |
-|-------|---------|
-| `pathognomonicExamSigns` | Findings that strongly support this dx |
-| `supportingHistoryQuestions` | History answers that support this dx |
-| `redFlagExamRulesOut` | Findings that rule this dx out |
-| `redFlagHistoryRulesOut` | History answers that rule this dx out |
-| `standardInvestigations` | Typical workup panels for this dx |
-
-**Planned use:** Auto-suggest differentials, score player reasoning, hint system.
-
-### 5.5 Interventions — `InterventionData`
-
-Fully modeled pharmacological and procedural interventions:
-
-- Route, dosage, primary item, procedural kit requirements
-- Allergen cross-check list
-- `VitalModifier` (HR/BP/SpO2/RR changes with timing)
-- `AdverseEffect` (reputation penalty, burnout, fatality flag)
-- Linked via `StageIntervention` → `InterventionOutcome` (Cures / Halts / Worsens / NoEffect)
-
-### 5.6 Global Templates
-
-| Template | Database | Key fields |
-|----------|----------|------------|
-| `HistoryQuestionTemplate` | `HistoryQuestionDatabase` | Category, ROS systems, parent/follow-up rules, default negative answer |
-| `ExaminationTemplate` | `ExaminationDatabase` | Body part, exam type, required tool, default negative finding |
-| `LabPanelTemplate` | `LabPanelDatabase` | Sample source, kit requirements, component test list |
-| `LabTestTemplate` | `LabTestDatabase` | Units, sex-specific normal ranges (`NamedRange`) |
-| `ImagingRequestTemplate` | `ImagingRequestDatabase` | Modality, body region, processing duration |
-| `ItemData` | (direct assets) | Category, usage type, disposal method, sterility flag |
-
-### 5.7 Domain Enums — `MedicalEnums.cs`
-
-Central enum file covering the full medical domain:
-
-- `MedicalSystem`, `ExamType`, `ExamAction`, `BodyRegion`, `SampleSourceType`
-- `ImagingModality`, `InterventionCategory`, `RouteOfAdministration`
-- `KitRequirementType` (Required / Safety / BestPractice)
-- `ItemState` (Unused / InUse / Used / Contaminated)
-- `StageProgressionType`, `TriageUrgency`, `InterventionOutcome`, `AdverseTrigger`
-- And more — see file for full list
-
----
-
-## 6. System Specifications
-
-### 6.1 Player System
-
-**Files:** `Player/PlayerController.cs`, `Player/States/*`, `Player/PlayerIKDrop.cs`, `Player/PlayerDropAtFeet.cs`, `Player/PlayerUseConsumable.cs`
-
-| Feature | Implementation |
-|---------|-----------------|
-| Movement | Rigidbody, camera-relative, sprint multiplier |
-| Jump | Ground check + jump buffer |
-| Interaction | OverlapSphere → closest `IInteractable` → prompt text |
-| Input | Unity Input System (`InputActionReference`) |
-| States | Idle ↔ Moving; Sit toggle; Wash; Examine |
-
-**State transitions:**
-```
-Idle ←→ Moving
-Idle → Sitting (toggle)
-Idle/Moving → ExaminingPatient (via patient menu OR examine key — see bugs)
-Any → WashingHands (via WashingStation)
-```
-
-### 6.2 Patient System
-
-**Files:** `Patient/PatientController.cs`, `Patient/PatientInteractable.cs` (class: `PatientInteract`), `Patient/States/*`
-
-| Feature | Implementation |
-|---------|-----------------|
-| Movement | NavMeshAgent to `HospitalStation.TargetPosition` |
-| Station reservation | `TryReserve` / `Release` — one patient per station |
-| Animation | Walk, sit, sleep via Animator |
-| Case data | `PatientCondition condition`, `PatientProfile profile`, `int currentStageIndex` |
-| Current stage | `CurrentStage` property → `condition.stages[currentStageIndex]` |
-
-**Note:** Patient initializes in `PatientMovingState`, not Idle. Movement in `ApplyPatientMovement()` is commented out; actual movement happens via `OrderToStation()`.
-
-### 6.3 History Taking
-
-**Flow:**
-```
-PatientAction → History → Category (e.g. Presenting Complaint, ROS)
-    → [if ROS] System (e.g. Cardiovascular)
-    → Question list
-    → Show patient answer
-    → Player tags: Positive / Negative → logged to tablet
-```
-
-**Positive answer resolution:**
-1. Look up `HistoryClue` in `patient.CurrentStage.historyClues` matching the question template
-2. If found → use `patientAnswerText` / `chartNote`
-3. If not found → use template's `defaultNegativeAnswer`
-
-**Follow-ups:** Questions can have parent questions; follow-ups only appear after parent is asked.
-
-**Sex filtering:** O&G category skipped for male patients in `HistoryCategorySelectUI`.
-
-**Storage:** `PlayerTabletHistory` — per-patient dictionary, entries split into Important Positives / Negatives.
-
-### 6.4 Physical Examination
-
-**Two modes:**
-
-#### A. Chart Exam (UI menu)
-```
-PatientAction → Exam → System → Exam Type (Inspection/Auscultation/Percussion/Palpation)
-    → Site list (filtered from ExaminationDatabase)
-    → Show finding → Player tags Positive/Negative → tablet
-```
-
-Same positive/negative resolution pattern as history, using `ExaminationClue` on the current stage.
-
-#### B. Bedside Exam (3D)
-- `PatientExaminationView` activates Cinemachine exam camera, freezes patient animator
-- `PatientExamViewpoints` — per-`BodyRegion` camera + hotspot marker transforms
-- `ExamHotspot` + `ExamHotspotClickHandler` — raycast clicks move camera between body regions
-- Entered via PatientAction "Examine (bedside)" or examine key
-
-**Gap:** `ExaminationTemplate.requiredTool` and `ExamAction` enum are **not enforced** at runtime.
-
-### 6.5 Labs & Investigations
-
-**Collection flow:**
-```
-PatientAction → Draw Sample → Sample Source (Blood/Urine/…)
-    → Panel list (filtered by source)
-    → KitRequirementChecker.Check(panel.requiredKitItems, inventory)
-        → RequiredToProceed: blocks if missing
-        → SafetyRequired / BestPractice: flags set but not consumed (see flaws)
-    → SampleInstance added to tube GameObject
-    → stageIndexAtCollection = patient.currentStageIndex
-    → PlayerLabOrders.MarkOrdered()
-```
-
-**Processing flow:**
-```
-Interact with LabMachineStation
-    → Find compatible SampleInstance in inventory
-    → IK drop animation (sample destroyed)
-    → ProcessSample():
-        → Lookup authored LabPanelResult in sample's captured stage
-        → Fill missing components with random normal values (sex-aware via NamedRange)
-        → PlayerLabResults.AddResult()
-```
-
-**Kit requirement types:**
-
-| Type | Intended behavior | Current behavior |
-|------|-------------------|------------------|
-| `RequiredToProceed` | Block collection | ✅ Works |
-| `SafetyRequired` | Allow but penalize (no gloves) | ⚠️ Flag set, no penalty |
-| `BestPractice` | Allow but lower score | ⚠️ Flag set, no penalty |
-
-### 6.6 Imaging
-
-**Flow:**
-```
-Patient at ImagingBay
-    → Interact with ImagingMachineInteract
-    → Region select → Request select (filtered by modality + region)
-    → ImagingProcessor.StartImaging() [coroutine]
-        → ProcessingIndicatorUI for request.processingDuration seconds
-        → Lookup authored ImagingResult in current stage
-        → OR BuildNormalResult() from ImagingNormalDatabase
-        → PlayerImagingResults.AddResult()
-        → WarningUI notification
-```
-
-**Remote console:** UI stays open when player walks away from patient (only imaging states exempt from auto-close).
-
-### 6.7 Clinical Tablet
-
-**File:** `UI/Panels/TabletViewer.cs`
-
-Toggle via input action. Four tabs reading from singleton services:
-
-| Tab | Data source | Display |
-|-----|-------------|---------|
-| History | `PlayerTabletHistory` | Positives / Negatives grouped |
-| Exam | `PlayerTabletExam` | Positives / Negatives grouped |
-| Labs | `PlayerLabResults` | Panel results with component values |
-| Imaging | `PlayerImagingResults` | Study list → image + radiology report |
-
-### 6.8 Inventory & Items
-
-**Files:** `Systems/PlayerInventory.cs`, `UI/Panels/InventoryUI.cs`, `Interactables/WorldItem.cs`, `Interactables/DropZone.cs`
-
-| Feature | Detail |
-|---------|--------|
-| Capacity | 3 slots |
-| Selection | Cycle selected slot; visual highlight |
-| Pickup | `WorldItem.Interact()` → IK animation → add to inventory |
-| Drop | Q key → `DropAtFeet` spawns world item |
-| Dispose | Drop in bin filtered by `DisposalMethod` |
-| Item states | Unused → InUse → Used / Contaminated |
-| Sample tubes | Get `SampleInstance` component when filled; `filledIcon` in UI |
-
-**Gap:** Sterility (`requiresSterility`) and contamination (`SampleState.Contaminated`) are modeled but not enforced.
-
-### 6.9 Hospital Stations
-
-**File:** `World/HospitalStation.cs`
-
-| Station | Patient state on arrival |
-|---------|-------------------------|
-| Chair | Sitting |
-| Bed | Sleeping |
-| Billing | Idle |
-| ImagingBay | Idle (required for imaging orders) |
-
-One patient per station via `TryReserve` / `Release`.
-
-### 6.10 Diagnosis System (Incomplete)
-
-**File:** `Systems/PlayerDiagnosisLogic.cs`
-
-Logic exists:
-- `AddDifferential(data)` — add to working list
-- `RemoveDifferential(data)` — remove from working list
-- `AddReasonTo(data, findingText, isPositive)` — log supporting/ruling evidence
-
-**Missing:** No UI panel calls any of these methods. No scoring. No case completion check.
-
-### 6.11 Interventions & Treatment (Data Only)
-
-**Files:** `Data/CaseLogic/InterventionData.cs`, `InterventionDatabase.cs`, `DrugInteractionRule.cs`
-
-Fully modeled:
-- Drug routes, dosages, kit requirements, vital modifiers, adverse effects
-- Stage-linked outcomes (cure, halt, worsen, no effect)
-- Drug-drug interaction rules
-
-**Missing:** Zero runtime code applies interventions, checks kits, modifies vitals, triggers adverse effects, or advances stages.
-
-### 6.12 Hand Hygiene
-
-**File:** `Interactables/WashingStation.cs` + `Player/States/WashingHandsState.cs`
-
-Timed interaction with progress bar. Transitions player to washing state, blocks movement, returns to idle on completion.
-
----
-
-## 7. UI & Navigation Flows
-
-### 7.1 Patient Action Menu Tree
-
-```
-HUD
-└── PatientActionUI
-    ├── Take History
-    │   └── HistoryCategorySelect
-    │       ├── [Direct questions for category]
-    │       └── [ROS] → HistorySystemSelect → HistoryQuestionSelect
-    ├── Physical Exam (chart)
-    │   └── ExamSystemSelect → ExamTypeSelect → ExamSiteSelect
-    ├── Examine (bedside) → PlayerExaminingState (bypasses UI)
-    ├── Draw Sample
-    │   └── DrawSampleSourceSelect → DrawSamplePanelSelect
-    └── Send to Station
-        └── StationSelect
-```
-
-### 7.2 Imaging Console Tree
-
-```
-ImagingMachineInteract (patient must be at ImagingBay)
-└── ImagingRegionSelect → ImagingRequestSelect
-    → async processing → results on tablet
-```
-
-### 7.2 UI Auto-Close Behavior
-
-When the player walks beyond `interactRadius` from `contextPatient`, all UI closes **except** when operating the remote imaging console (region/request select states).
-
-### 7.3 UI State Stack
-
-`UIStateMachine.ChangeState(newState)` pushes current state onto a stack. `GoBack()` pops. This enables nested navigation (e.g., History → ROS → Cardiovascular → Question → Back → Back → Back → PatientAction).
-
-**Potential issue:** Re-entering the same flow may push duplicate entries onto the stack.
-
----
-
-## 8. Interaction Model
-
-### 8.1 `IInteractable` Contract
-
-```csharp
-public interface IInteractable
-{
-    string GetInteractPrompt();
-    void Interact(PlayerController player);
-}
-```
-
-### 8.2 Implementations
-
-| Class | File | Behavior |
-|-------|------|----------|
-| `PatientInteract` | `Patient/PatientInteractable.cs` | Opens patient action menu |
-| `WorldItem` | `Interactables/WorldItem.cs` | Pick up item (IK animation) |
-| `LabMachineStation` | `Interactables/LabMachineStation.cs` | Process sample from inventory |
-| `ImagingMachineInteract` | `Interactables/ImagingMachineInteractable.cs` | Open imaging console |
-| `DropZone` | `Interactables/DropZone.cs` | Dispose item by type |
-| `WashingStation` | `Interactables/WashingStation.cs` | Start hand wash |
-
-### 8.3 Detection
-
-`PlayerController.UpdateInteractUI()` runs every frame:
-1. `Physics.OverlapSphereNonAlloc` on interactable layer
-2. Find closest valid `IInteractable`
-3. Show/hide prompt text
-4. On interact press → `cachedInteractable.Interact(this)`
-
----
-
-## 9. Implemented vs Planned
-
-| System | Data Model | Runtime Logic | UI | Content |
-|--------|-----------|---------------|-----|---------|
-| Player movement | — | ✅ | — | — |
-| Patient NavMesh | — | ✅ | — | — |
-| History taking | ✅ | ✅ | ✅ | Partial (CVS questions exist) |
-| Chart exam | ✅ | ✅ | ✅ | Partial |
-| Bedside exam | ✅ | ✅ | — | Partial (hotspots) |
-| Lab collection | ✅ | ✅ | ✅ | CBC panel exists |
-| Lab processing | ✅ | ✅ | — | — |
-| Imaging | ✅ | ✅ | ✅ | Partial |
-| Clinical tablet | — | ✅ | ✅ | — |
-| Inventory | ✅ | ✅ | ✅ | Gloves, syringe, tubes |
-| Hand washing | — | ✅ | ✅ | — |
-| Station routing | ✅ | ✅ | ✅ | — |
-| Differential dx | ✅ | ⚠️ Logic only | ❌ | MI case exists |
-| Interventions | ✅ | ❌ | ❌ | — |
-| Disease progression | ✅ | ❌ | ❌ | — |
-| Vital monitor | ✅ | ❌ | ❌ | — |
-| Drug interactions | ✅ | ❌ | — | — |
-| Scoring / burnout | ✅ (fields) | ❌ | ❌ | — |
-| Case win/loss | — | ❌ | ❌ | — |
-| Editor case tool | — | ❌ (commented) | — | — |
-
----
-
-## 10. Known Flaws & Technical Debt
-
-### 10.1 Critical / Functional Bugs
-
-| # | Issue | Location | Impact |
-|---|-------|----------|--------|
-| 1 | **Examine key without patient target** | `IdleState.cs:13`, `MovingState.cs` | Pressing examine with no `currentPatientTarget` set → null reference in `ExaminingPatientState.EnterState` |
-| 2 | **Disease progression never runs** | `PatientController.currentStageIndex` | Read everywhere, never incremented. Stages, vitals, thresholds, duration — all dead data |
-| 3 | **Intervention system unimplemented** | All of `InterventionData` / `StageIntervention` | Treatment gameplay doesn't exist despite full data model |
-| 4 | **Diagnosis UI missing** | `PlayerDiagnosisLogic.cs` | Never called from any panel; differential building impossible for player |
-| 5 | **Drug interactions unused** | `DrugInteractionRule.cs`, `PatientProfile.currentHomeMedications` | Home meds stored but never checked against ordered drugs |
-
-### 10.2 Architectural Concerns
-
-| # | Issue | Impact |
-|---|-------|--------|
-| 6 | **Singleton proliferation** (10+) | Hard to test, hard to support multi-scene, no DI/service locator |
-| 7 | **UIManager is a god object (✅Fixed)**| Holds 4 databases, 12+ panel refs, 12+ state refs, 10+ context fields. High coupling |
-| 8 | **Duplicate per-patient dictionary pattern** | `PlayerLabOrders`, `PlayerLabResults`, `PlayerImagingResults`, `PlayerTabletHistory`, `PlayerTabletExam` all repeat the same `Dictionary<PatientController, …>` pattern with no shared base |
-| 9 | **Duplicate UI logic (✅Fixed)** | `HistoryQuestionSelectUI` and `ExamSiteSelectUI` share nearly identical "ask → answer → +/- buttons" flow with no shared base class or component |
-| 10 | **UIStateMachine stack bug potential(✅Fixed by removing state machine)** | `ChangeState` always pushes, including re-entering same flow; deep navigation may produce unexpected back behavior |
-| 11 | **Orphaned `InvestigationsSelectUI`(✅Fixed by removing state machine)** | Not registered in `UIManager`; superseded by `DrawSamplePanelSelectUI` |
-| 12 | **`ExaminationIconsToggle` is a stub** | Only logs to console; `UIManager.ExaminationBoxes` list unused |
-
-### 10.3 Code Quality Issues
-
-| # | Issue | Location |
-|---|-------|----------|
-| 13 | **Runtime ScriptableObject creation** | `WorldItem.cs` — `ScriptableObject.CreateInstance<ItemData>()` for fallback items leaks assets |
-| 14 | **Kit safety flags ignored** | `KitRequirementChecker` sets `hasSafetyIssue` but nothing consumes it for penalties |
-| 15 | **History negative chart note bug** | When saving as negative, may pass positive `chartNote` text instead of `defaultNegativeChartNote` |
-| 16 | **Lab machine timing race** | `ProcessSample()` runs immediately while IK drop coroutine still playing; sample destroyed mid-animation |
-| 17 | **Patient starts in MovingState** | `PatientController.Awake()` → `patientMovingState` — likely unintended |
-| 18 | **Large commented-out dead code** | `PatientController.ApplyPatientMovement()`, `IdleState.ApplyMovement()`, entire `CaseCreatorWindow.cs` |
-| 19 | **Inconsistent null-safe singleton access** | Mix of `?.` and direct `.Instance` — `WarningUI.Instance.ShowWarning` throws if missing |
-| 20 | **Debug logs in production paths** | `HospitalStation.CheckPatientArrived`, diagnosis logic, etc. |
-
-### 10.4 Naming Inconsistencies (file vs class)
-
-| File | Actual Class Name |
-|------|-------------------|
-| `PatientInteractable.cs` | `PatientInteract` |
-| `ImagingMachineInteractable.cs` | `ImagingMachineInteract` |
-| `PlayerUseConsumable.cs` | `UseConsumable` |
-| `PlayerDropAtFeet.cs` | `DropAtFeet` |
-| `WarningTextUI.cs` | `WarningUI` |
-| `ProcessIndicatorUI.cs` | `ProcessingIndicatorUI` |
-| `PatientExamViewports.cs` | `PatientExamViewpoints` |
-
-### 10.5 Missing Feature Enforcement
-
-These are modeled in data/enums but have **zero runtime enforcement**:
-
-- `ExaminationTemplate.requiredTool` — bedside exam doesn't check inventory
-- `ExamAction` enum — no exam actions triggered at runtime
-- `requiresSterility` / `SampleState.Contaminated` — contamination never applied
-- `DiseaseStage` vital variance fields — no vital monitor exists
-- `AdverseTrigger` conditions — no intervention executor
-- `TriageUrgency` — no triage gameplay
-
----
-
-## 11. Future Plans — Making This Game Awesome
-
-### Phase 1: Complete the Clinical Loop (High Priority)
-
-These turn the current "investigation sandbox" into an actual game with win/loss.
-
-#### 1.1 Differential Diagnosis UI
-- Panel accessible from patient action menu and tablet
-- Browse `caseSpecificDifferentials` pool
-- Add/remove diagnoses; drag findings from tablet as +/- reasons
-- Visual rank indicator (most likely → least likely)
-- Wire to existing `PlayerDiagnosisLogic`
-
-#### 1.2 Case Evaluation & Scoring
-- "Submit Diagnosis" button when player is confident
-- Score against `trueDiagnoses`:
-  - Correct primary dx → win
-  - Close differential (same system) → partial credit
-  - Dangerous miss (red flags ignored) → fail + debrief
-- Track: time to diagnosis, unnecessary tests ordered, hygiene violations, missed red flags
-
-#### 1.3 Disease Progression Engine
-- `DiseaseProgressionManager` singleton:
-  - Tick `durationInSeconds` per stage
-  - Monitor vital thresholds (`StageProgressionType`)
-  - Advance `currentStageIndex` → new clues/results become active
-  - Fatal end states trigger game over
-  - Healed end states trigger win (if correct treatment given)
-- This creates **urgency** — the game's core tension
-
-#### 1.4 Vital Sign Monitor
-- Bedside monitor UI showing live vitals from current stage
-- Physiological variance simulation (HR ± variance, BP drift)
-- Visual/audio alarms when vitals cross thresholds
-- Vitals react to interventions (via `VitalModifier`)
-
-### Phase 2: Treatment & Consequences (Medium Priority)
-
-#### 2.1 Intervention System
-- `InterventionExecutor` service:
-  - Validate kit requirements (reuse `KitRequirementChecker`)
-  - Check allergies against `InterventionData.containsAllergens`
-  - Check drug interactions via `DrugInteractionRule`
-  - Apply `VitalModifier` over time (coroutine-based drift)
-  - Roll `AdverseEffect` based on `AdverseTrigger`
-  - Resolve `InterventionOutcome` → advance/sustain/regress stage
-- UI: intervention menu from patient action panel, filtered by `availableInterventions` on current stage
-
-#### 2.2 Consequence Systems
-- **Reputation meter** — starts at 100; drops on errors, rises on good care
-- **Burnout meter** — rises with overtime, patient deaths, adverse events; affects movement speed / UI clarity at high levels
-- **Patient trust** — affects history answer quality (vague if trust is low)
-
-#### 2.3 Contamination & Sterility
-- Enforce `requiresSterility` on exam and sample collection
-- Missing gloves → `ItemState.Contaminated` on tools
-- Contaminated sample → false lab results or processing rejection
-- Forces hand washing between patients
-
-### Phase 3: Depth & Replayability (Medium Priority)
-
-#### 3.1 Multiple Cases & Progression
-- Case select screen with difficulty tiers (Routine → Urgent → Critical)
-- Unlock new cases by completing previous ones
-- "Career mode" with recurring patients, hospital reputation
-- Random case generator pulling from template pools
-
-#### 3.2 Bedside Exam Depth
-- Enforce `requiredTool` — must have stethoscope selected to auscultate
-- Implement `ExamAction` prompts ("Ask patient to breathe deeply", "Percuss here")
-- Audio playback for auscultation findings (`ExaminationClue.auscultationAudio`)
-- Visual evidence display (`ExaminationClue.visualEvidence`)
-
-#### 3.3 Follow-Up & Dynamic History
-- Follow-up questions unlock based on previous answers (partially implemented in templates)
-- Patient demeanor changes with trust and pain level
-- Conditional questions based on stage (new symptoms appear as disease progresses)
-
-#### 3.4 Debrief Screen
-- After case completion, show:
-  - Correct diagnosis and reasoning
-  - What the player got right / wrong
-  - Unnecessary tests and their cost/time
-  - Missed red flags with clinical significance
-  - Comparison to standard workup from `DifferentialData.standardInvestigations`
-
-### Phase 4: Polish & Production (Lower Priority)
-
-#### 4.1 Architecture Refactor
-- Extract `PatientRecordService` base class for the 5 duplicate dictionary singletons
-- Introduce a lightweight service locator or DI container
-- Split `UIManager` into `UIManager` (navigation) + `UIContext` (shared state) + `UIDatabaseRefs`
-- Shared `FindingReviewPanel` base for history/exam +/- flow
-
-#### 4.2 Editor Tooling
-- Restore and extend `CaseCreatorWindow`:
-  - Visual stage editor with clue/result linking
-  - Validation: "Stage 2 references question X but no HistoryClue defined"
-  - Play-test button: jump to stage N with pre-filled tablet
-- Question/exam site bulk import from CSV/JSON
-
-#### 4.3 Audio & Juice
-- Heart sounds, lung sounds, bowel sounds for auscultation
-- Monitor beeping, IV pump sounds, phone ringing (new patient arrival)
-- Haptic feedback on critical findings
-- Screen shake / vignette when patient crashes
-
-#### 4.4 Multiplayer / Co-op (Ambitious)
-- Senior/junior doctor roles: one takes history, other examines
-- Shared tablet with real-time updates
-- Consult system: call specialist for opinion (costs time)
-
-### Phase 5: Educational Integration (Ambitious)
-
-- **Board exam mode** — timed, scored, no hints; mirrors USMLE-style vignettes
-- **Guided tutorial case** — voice-over mentor walks through first case
-- **Reference library** — in-game medical reference unlocked by completing cases
-- **Analytics dashboard** — track weak areas (cardiology vs GI vs neuro) for student self-assessment
-
----
-
-## 12. Content Authoring Guide
-
-### 12.1 Creating a New Case
-
-1. **Create `PatientProfile` asset** — name, age, sex, PMH, allergies, home meds
-2. **Create `PatientCondition` asset** — name, urgency, true diagnoses, differential pool
-3. **Define stages** (at least 2: early + progressed):
-   - Set baseline vitals and duration
-   - Add `HistoryClue` entries linking to global question templates
-   - Add `ExaminationClue` entries linking to global exam templates
-   - Add `LabPanelResult` / `LabResult` for abnormal values
-   - Add `ImagingResult` for abnormal studies
-   - Add `StageIntervention` for available treatments
-4. **Place patient prefab** in scene with `PatientController` referencing both assets
-
-### 12.2 Adding a History Question
-
-1. Create `HistoryQuestionTemplate` asset in `DataBase/HistoryQuestions/`
-2. Set category, ROS systems, question text, default negative answer
-3. Add to `GlobalHistoryDB` asset
-4. For case-specific positives: add `HistoryClue` on the relevant `DiseaseStage`
-
-### 12.3 Adding an Exam Site
-
-1. Create `ExaminationTemplate` asset in `DataBase/ExaminationDB/`
-2. Set body part, exam type, required tool, default negative finding
-3. Add to `GlobalExamDB` asset
-4. For case-specific positives: add `ExaminationClue` on the relevant `DiseaseStage`
-
-### 12.4 Adding a Lab Panel
-
-1. Create component `LabTestTemplate` assets with normal ranges
-2. Create `LabPanelTemplate` — set sample source, kit requirements, component list
-3. Add to `GlobalLabPanelDB`
-4. For abnormal results: add `LabPanelResult` on the relevant `DiseaseStage`
-
-### 12.5 Validation Checklist
-
-Before shipping a case, verify:
-
-- [ ] Every `trueDiagnosis` appears in `caseSpecificDifferentials`
-- [ ] Each stage has at least one history clue and one exam clue
-- [ ] Lab panels referenced in `standardInvestigations` have corresponding `panelResults` if abnormal
-- [ ] At least one `StageIntervention` leads to a healed end state
-- [ ] Fatal progression exists if player does nothing (time pressure)
-- [ ] Red flag clues are marked `isCriticalRedFlag = true`
-- [ ] Follow-up questions have valid parent references
-
----
-
-## 13. Appendix: Script Inventory
-
-### By folder (103 scripts)
-
-| Folder | Count | Key classes |
-|--------|-------|-------------|
-| `Camera/` | 1 | `CameraFramingHelper` |
-| `Data/` | 22 | Enums, case logic, history, exam, imaging, labs, items |
-| `Editor/` | 1 | `CaseCreatorWindow` (commented out) |
-| `Interactables/` | 7 | `IInteractable`, `WorldItem`, `LabMachineStation`, `SampleInstance`, … |
-| `Patient/` | 12 | `PatientController`, `PatientInteract`, exam views, patient FSM |
-| `Player/` | 11 | `PlayerController`, IK/drop/consumables, player FSM |
-| `Systems/` | 8 | Inventory, tablet services, lab/imaging results, diagnosis logic |
-| `UI/Core/` | 5 | `UIManager`, `UIStateMachine`, `IUIState`, `InteractUI`, `UIBackButton` |
-| `UI/Panels/` | 20 | All panel MonoBehaviours + tablet + inventory + warnings |
-| `UI/States/` | 13 | One state class per panel flow + `HUDState` |
-| `World/` | 1 | `HospitalStation` |
-
-### Global databases (ScriptableObject assets)
-
-Located in `Assets/DataBase/GlobalDataBases/`:
-- `GlobalHistoryDB.asset`
-- `GlobalExamDB.asset`
-- `GlobalLabPanelDB.asset`
-- `GlobalInterventionDB.asset`
-- `GlobalImagingDB.asset`
-
-### Sample content
-
-- **Case:** `DataBase/CaseDatabase/MI.asset` (myocardial infarction)
-- **Items:** Gloves, Syringe, Swab, EDTA Tube, Blood Pressure Cuff
-- **Lab panel:** CBC Panel with full component templates
-- **History questions:** CVS questions (Chest Pain, SOB, Palpitations, Leg Swelling)
-
----
-
-*This document should be updated whenever a major system is added, refactored, or when the intended vs actual behavior of a feature changes.*
+*Generated from project discussion — reflects the codebase and design decisions as of this session. Treat §12 and §14 as a living audit: re-check them after any significant refactor.*
