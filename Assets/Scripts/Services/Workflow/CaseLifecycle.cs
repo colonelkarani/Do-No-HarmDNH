@@ -69,6 +69,49 @@ public class CaseLifecycle : ICaseLifecycle
         return score;
     }
 
+    public struct WorkupScore
+    {
+        public List<HistoryQuestionTemplate> missedHistory;
+        public List<ExaminationTemplate> missedExam;
+        public List<HistoryQuestionTemplate> missedRedFlagHistory;
+        public List<ExaminationTemplate> missedRedFlagExam;
+        public List<LabPanelTemplate> missedLabs;
+        public List<ImagingRequestTemplate> missedImaging;
+        public List<BedsideTestData> missedBedside;
+    }
+
+    public WorkupScore EvaluateWorkup(PatientController patient)
+    {
+        var score = new WorkupScore { /* init lists */ };
+        if (patient.condition == null) return score;
+
+        var doneLabs = _labResults.GetResultsFor(patient); // accumulates across whole case, not stage-scoped
+
+        foreach (var trueDiff in patient.condition.trueDiagnoses)
+        {
+            if (trueDiff == null) continue;
+
+            foreach (var q in trueDiff.supportingHistoryQuestions)
+                if (!_tabletHistory.WasAsked(patient, q)) score.missedHistory.Add(q);
+
+            foreach (var e in trueDiff.pathognomonicExamSigns)
+                if (!_tabletExam.WasPerformed(patient, e)) score.missedExam.Add(e);
+
+            foreach (var q in trueDiff.redFlagHistoryRulesOut)
+                if (!_tabletHistory.WasAsked(patient, q)) score.missedRedFlagHistory.Add(q);
+
+            foreach (var e in trueDiff.redFlagExamRulesOut)
+                if (!_tabletExam.WasPerformed(patient, e)) score.missedRedFlagExam.Add(e);
+
+            foreach (var panel in trueDiff.standardInvestigations)
+                if (!doneLabs.Exists(r => r.panelTemplate == panel)) score.missedLabs.Add(panel);
+
+            // once added: standardImaging / standardBedsideTests, same pattern using
+            // _imagingResults.WasOrdered(patient, req) and _bedsideResults.HasPerformed(patient, test)
+        }
+        return score;
+    }
+
     public void CloseCase(PatientController patient)
     {
         PatientCondition endedCondition = patient.condition;
