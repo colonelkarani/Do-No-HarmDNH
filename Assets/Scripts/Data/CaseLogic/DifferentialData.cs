@@ -23,6 +23,8 @@ public class DifferentialData : ScriptableObject
     public List<HistoryQuestionTemplate> redFlagHistoryRulesOut = new List<HistoryQuestionTemplate>();
 
     [Header("Standard Workup")]
-    [Tooltip("What panels do you normally order to prove/disprove this?")]
+    [Tooltip("What do you normally order to prove/disprove this?")]
     public List<LabPanelTemplate> standardInvestigations = new List<LabPanelTemplate>();
+    public List<ImagingRequestTemplate> standardImaging = new List<ImagingRequestTemplate>();
+    public List<BedsideTestData> standardBedsideTests = new List<BedsideTestData>();
 }
