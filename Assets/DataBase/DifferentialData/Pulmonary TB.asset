@@ -12,15 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b045d5fb01b90c4b9c8ee9f90e12804, type: 3}
   m_Name: Pulmonary TB
   m_EditorClassIdentifier: Assembly-CSharp::DifferentialData
-  system: 0
-  diagnosisName: ST Elevation Myocardial Infarction
-  shortDescription: 'STEMI is a severe, life-threatening type of heart attack. It
-    happens when a blood clot completely blocks a coronary artery. This stops blood
-    flow to part of the heart muscle. '
-  pathognomonicExamSigns: []
+  system: 1
+  diagnosisName: Pulmonary TB
+  shortDescription: Any clinically diagnosed or microbiologically confirmed case
+    of TB involving the lung parenchyma or tracheobronchial tree
+  pathognomonicExamSigns:
+  - {fileID: 0}
   supportingHistoryQuestions: []
   redFlagExamRulesOut:
   - {fileID: 0}
   redFlagHistoryRulesOut: []
   standardInvestigations:
   - {fileID: 0}
+  standardImaging: []
+  standardBedsideTests: []

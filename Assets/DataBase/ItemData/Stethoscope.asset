@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f362f97144dffb047bd5f27f30d07eb1, type: 3}
+  m_Name: Stethoscope
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  itemName: Stethoscope
+  icon: {fileID: 21300000, guid: 0faad1d49ed58fd4996c255506ebca02, type: 3}
+  worldPrefab: {fileID: 6553307558716809083, guid: 901632547ea74b04399030ae8ac51a39, type: 3}
+  category: 0
+  usageType: 1
+  maxUses: 3
+  requiresSterility: 0
+  filledIcon: {fileID: 0}
+  usedIcon: {fileID: 0}
+  contaminatedIcon: {fileID: 0}
+  usedTint: {r: 0.55, g: 0.4, b: 0.25, a: 1}
+  contaminatedTint: {r: 0.8, g: 0.2, b: 0.2, a: 1}
+  disposalMethod: 0
+  isConsumable: 0

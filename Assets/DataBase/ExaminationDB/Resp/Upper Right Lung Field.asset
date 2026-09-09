@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8139bea4f0176147bb535a21b19bb20, type: 3}
+  m_Name: Upper Right Lung Field
+  m_EditorClassIdentifier: Assembly-CSharp::ExaminationTemplate
+  system: 1
+  examType: 1
+  specificBodyPart: Upper Right Lung Field
+  requiredTool: {fileID: 11400000, guid: dde5fb16290cc1640924e1ea9ee233cc, type: 2}
+  conditionModifier: 0
+  requiredAction: 0
+  defaultNegativeFinding: S1 S2 heard, no added sounds.
